@@ -1,0 +1,57 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Batch {
+  id                   Int         @id @default(autoincrement())
+  status               String      @default("collecting")
+  mergedPdfPath        String?
+  mergedScreenshotPath String?
+  mergedTextContent    String?
+  contentTypeRequested String      @default("all")
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+  items                BatchItem[]
+}
+
+model BatchItem {
+  id            Int                  @id @default(autoincrement())
+  batchId       Int
+  batch         Batch                @relation(fields: [batchId], references: [id])
+  type          String
+  value         String
+  order         Int                  @default(0)
+  status        String               @default("pending")
+  extractedText String?
+  createdAt     DateTime             @default(now())
+  jobLinks      GenerationJobItem[]
+}
+
+model GenerationJob {
+  id                   Int                  @id @default(autoincrement())
+  status               String               @default("pending")
+  mergedPdfPath        String?
+  mergedScreenshotPath String?
+  mergedTextContent    String?
+  createdAt            DateTime             @default(now())
+  completedAt          DateTime?
+  items                GenerationJobItem[]
+}
+
+model GenerationJobItem {
+  id      Int           @id @default(autoincrement())
+  jobId   Int
+  job     GenerationJob @relation(fields: [jobId], references: [id])
+  itemId  Int
+  item    BatchItem     @relation(fields: [itemId], references: [id])
+}
