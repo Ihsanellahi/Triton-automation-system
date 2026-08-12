@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Market Intelligence Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-mid:#8f8a80;
+    --grey-light:#a19c94;
+    --grey-pale:#d7d2c5;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+    --shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{ width:100%; max-width:680px; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(22,21,19,0.10); }
+
+  .topbar{ padding:26px 40px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--hairline); }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; line-height:1.4; }
+
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); }
+
+  .hero{ padding:40px 40px 30px; text-align:center; }
+  .h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:30px; line-height:1.28; color:var(--ink); margin-bottom:20px; }
+  .h1 .accent{ color:var(--gold); }
+  .intro{ color:var(--grey); font-size:14px; line-height:1.85; max-width:540px; margin:0 auto 22px; }
+  .meta{ font-size:10.5px; letter-spacing:1.2px; color:var(--grey-light); text-transform:uppercase; font-weight:600; }
+
+  .kpis{ display:flex; gap:10px; padding:26px 40px 6px; }
+  .kpi{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:16px 12px; text-align:center; box-shadow:var(--shadow); }
+  .kpi-label{ font-size:8.5px; letter-spacing:0.7px; color:var(--grey-light); font-weight:600; text-transform:uppercase; margin-bottom:10px; line-height:1.4; }
+  .kpi-value{ font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+  .kpi-sub{ font-size:9px; color:var(--grey); line-height:1.4; }
+
+  .part-wrap{ padding:0 40px; margin-top:44px; text-align:center; }
+  .part-wrap .pill{ margin-bottom:16px; }
+  .part-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; line-height:1.3; color:var(--ink); margin-bottom:4px; }
+  .part-sub{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--gold); margin-bottom:18px; }
+  .part-intro{ font-size:13px; line-height:1.75; color:var(--grey); border-left:2px solid var(--gold); padding-left:16px; margin:0 auto 6px; max-width:520px; text-align:left; }
+
+  .data-eyebrow{ font-size:9.5px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:14px; }
+
+  .bullets{ padding:24px 40px 0; }
+  .bullets ul{ list-style:none; }
+  .bullets li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:13px; }
+  .bullets li:last-child{ margin-bottom:0; }
+  .bullets li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .bullets li b{ color:var(--ink); font-weight:700; }
+
+  .chart-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 20px 16px; margin:24px 40px 0; box-shadow:var(--shadow); }
+  .chart-title{ font-size:11px; letter-spacing:0.3px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .chart-caption{ font-size:9.5px; color:var(--grey-light); margin-bottom:16px; }
+  .legend{ display:flex; gap:18px; font-size:9.5px; color:var(--grey); margin-bottom:10px; flex-wrap:wrap; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .stat-dark-row{ display:flex; gap:10px; padding:24px 40px 0; }
+  .stat-dark{ flex:1; background:var(--ink); border-radius:var(--radius-sm); padding:18px 14px; text-align:center; }
+  .stat-dark .val{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--gold-light); margin-bottom:6px; letter-spacing:-0.2px; }
+  .stat-dark .lbl{ font-size:9px; color:#cfc9bc; line-height:1.5; }
+
+  .callout{ margin:24px 40px 0; background:var(--gold-tint); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:18px 20px; font-size:12.5px; line-height:1.75; color:var(--grey); }
+  .callout b{ color:var(--ink); }
+
+  .verdict{ margin:28px 40px 0; background:var(--ink); border-radius:var(--radius); padding:22px 24px; color:#e8e4da; font-size:12.5px; line-height:1.7; }
+  .verdict b{ color:var(--gold-light); }
+  .verdict i{ color:#e8e4da; }
+
+  hr.div{ border:none; border-top:1px solid var(--hairline); margin:40px 40px; }
+
+  .segments{ padding:0 40px; display:flex; flex-direction:column; gap:14px; }
+  .segment{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 22px; box-shadow:var(--shadow); }
+  .segment-title{ display:inline-flex; font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); margin-bottom:14px; }
+  .segment ul{ list-style:none; }
+  .segment li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:12px; }
+  .segment li:last-child{ margin-bottom:0; }
+  .segment li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .segment li b{ color:var(--ink); font-weight:700; }
+
+  .table-wrap{ padding:24px 40px 0; }
+  .table-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+  table{ width:100%; border-collapse:collapse; text-align:left; font-size:12px; }
+  th{ background:var(--ink); color:#ffffff; font-weight:600; padding:14px 16px; font-size:10px; letter-spacing:1px; text-transform:uppercase; border-bottom:1px solid var(--hairline); }
+  td{ padding:12px 16px; color:var(--grey); border-bottom:1px solid var(--hairline); }
+  tr:last-child td{ border-bottom:none; }
+  tr:nth-child(even) td{ background:var(--bg); }
+  tr td:first-child{ font-weight:600; color:var(--ink); }
+  tr.total td{ background:var(--gold-tint); font-weight:700; color:var(--ink); }
+
+  .contact{ margin:38px 40px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:30px 26px 24px; text-align:center; box-shadow:var(--shadow); }
+  .contact-list{ text-align:left; max-width:520px; margin:0 auto 22px; }
+  .contact-list ul{ list-style:none; }
+  .contact-list li{ position:relative; padding-left:20px; font-size:12.5px; line-height:1.7; color:var(--grey); margin-bottom:11px; }
+  .contact-list li:last-child{ margin-bottom:0; }
+  .contact-list li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .contact-list li b{ color:var(--ink); font-weight:700; }
+  .contact-cta{ padding-top:20px; border-top:1px solid var(--hairline); font-size:11px; color:var(--grey-light); }
+  .contact-cta a{ color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold); }
+
+  .forward{ text-align:center; padding:30px 40px; color:var(--grey-light); font-size:11px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  .signatures{ display:flex; gap:12px; padding:0 40px; }
+  .sig{ flex:1; display:flex; flex-direction:column; align-items:center; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:24px 10px 20px; font-size:11px; line-height:1.7; color:var(--grey); text-align:center; box-shadow:var(--shadow); }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9.5px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9.5px; }
+
+  .footer{ padding:0; }
+  .footer-top{ padding:30px 40px 24px; text-align:center; border-top:1px solid var(--hairline); }
+  .footer-top .company{ font-family:'Cormorant Garamond',serif; color:var(--ink); font-size:17px; font-weight:600; margin-bottom:8px; }
+  .footer-top .addr{ color:var(--grey); font-size:10.5px; margin-bottom:14px; }
+  .footer-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer-badge{ font-size:9px; letter-spacing:0.5px; font-weight:600; color:var(--gold); background:var(--gold-tint); padding:5px 12px; border-radius:var(--radius-pill); }
+  .footer-bottom{ background:var(--ink); padding:16px 40px; text-align:center; }
+  .footer-bottom .legal{ color:#a19c94; font-size:8.5px; line-height:1.7; max-width:460px; margin:0 auto; }
+  .footer-bottom .legal a{ color:#c9c4b8; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">MARKET INTELLIGENCE REPORT<br>AUGUST 12, 2026</div>
+  </div>
+
+  <div class="hero">
+    <div class="h1">Public page resolves to 404 while live controls remain - <span class="accent">Content Decay Signals</span> and user trust is eroding fast</div>
+    <p class="intro">A July-2026 slug on the site returns a 404 while the page still shows a current header, OTP form and contact details. The coexistence of live authentication UI and missing content creates clear operational friction. Those concrete facts point to either a quick fix or steadily growing credibility loss.</p>
+    <div class="meta">August 12, 2026 &middot; Triton Capital Inc.</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-label">Page header date</div><div class="kpi-value">12th August 2026</div><div class="kpi-sub">Date string printed on the page's header.</div></div>
+    <div class="kpi"><div class="kpi-label">OTP length required</div><div class="kpi-value">6 digits</div><div class="kpi-sub">Verification form explicitly asks for a 6-digit code.</div></div>
+    <div class="kpi"><div class="kpi-label">OTP expiry shown</div><div class="kpi-value">05:00</div><div class="kpi-sub">Countdown timer displayed during OTP verification.</div></div>
+    
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="part-wrap">
+    <div class="pill">BROKEN CONTENT</div>
+    <div class="part-title">A live contact line and OTP sit next to a 404 landing</div>
+  </div>
+  <div class="bullets">
+    <div class="data-eyebrow">LIVE CONTACT, DEAD PAGE</div>
+    <ul>
+      <li><b>The page returns a 404 header telling visitors they are lost.</b> The exact phrase 'It looks like you are lost!' appears alongside a 404 graphic, confirming the slug delivers a not-found landing.</li><li><b>The page header displays the current date as 12th August 2026.</b> The top of the page reads '12th August 2026 Wednesday!', showing the site prints today's date while the content is missing.</li><li><b>The authentication form requires a six-digit OTP.</b> The form text reads 'Please enter the 6-digit OTP sent to your email.', indicating mandatory multi-digit verification is present on the page.</li><li><b>The OTP verification presents a five-minute expiry window.</b> The UI displays 'Time remaining: 05:00', creating a narrow time window for code entry on a page that otherwise shows no content.</li><li><b>The footer includes multiple legacy image assets stamped 2017-2018 and one from 2021.</b> Image file paths on the page include '2017' (three files), '2018' (three files) and '2021' (one file), pointing to concentrated legacy branding.</li>
+    </ul>
+  </div>
+  
+  <div class="stat-dark-row">
+    
+    <div class="stat-dark"><div class="val">3 files</div><div class="lbl">Image file paths stamped 2017</div></div>
+    
+    <div class="stat-dark"><div class="val">3 files</div><div class="lbl">Image file paths stamped 2018</div></div>
+    
+    <div class="stat-dark"><div class="val">1 file</div><div class="lbl">Image file path stamped 2021</div></div>
+    
+  </div>
+  
+  <div class="chart-card">
+    <div class="chart-title">Image file-year stamps are concentrated in 2017 and 2018 (3 files each)</div>
+    <div class="chart-caption">Counts taken from visible image file paths embedded on the page.</div>
+    
+    <svg viewBox="0 0 620 120" width="100%" height="120">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">2018</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">3</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">2017</text>
+<rect x="130.0" y="45" width="430.0" height="18" fill="#8f8a80"/>
+<text x="568.0" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">3</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">2021</text>
+<rect x="130.0" y="77" width="143.3" height="18" fill="#8f8a80"/>
+<text x="281.3" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">1</text>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Year-stamped asset counts by visible file paths (2017-2021)</div>
+    <div class="chart-caption">Line shows how many visible image paths include each year.</div>
+    <div class="legend"><span><i style="background:#161513;"></i>Files with year stamp</span></div>
+    <svg viewBox="0 0 620 200" width="100%" height="200">
+<g font-family="Montserrat" font-size="11" fill="#a19c94" text-anchor="end">
+<text x="50" y="25.0">3.2%</text>
+<text x="50" y="62.5">2.6%</text>
+<text x="50" y="100.0">2.0%</text>
+<text x="50" y="137.5">1.4%</text>
+<text x="50" y="175.0">0.8%</text>
+</g>
+<g stroke="#e3ded4">
+<line x1="52" y1="20.0" x2="612" y2="20.0"/>
+<line x1="52" y1="57.5" x2="612" y2="57.5"/>
+<line x1="52" y1="95.0" x2="612" y2="95.0"/>
+<line x1="52" y1="132.5" x2="612" y2="132.5"/>
+<line x1="52" y1="170.0" x2="612" y2="170.0"/>
+</g>
+<polyline points="60.0,32.5 325.0,32.5 590.0,157.5" fill="none" stroke="#161513" stroke-width="3.5"/>
+<g>
+<circle cx="60.0" cy="32.5" r="4" fill="#161513"/>
+<circle cx="325.0" cy="32.5" r="4" fill="#161513"/>
+<circle cx="590.0" cy="157.5" r="7" fill="#161513"/>
+<text x="590.0" y="145.5" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="12" fill="#161513">1.0%</text>
+</g>
+<text x="60.0" y="195" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#6b6763">2017</text>
+<text x="325.0" y="195" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#6b6763">2018</text>
+<text x="590.0" y="195" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#6b6763">2021</text>
+</svg>
+  </div>
+  <div class="verdict"><b>Three image files are stamped 2017 and three are stamped 2018 while the page shows today's date.</b> That exact mix (3x2017, 3x2018, 1x2021) plus a '12th August 2026' header makes the 404 landing look like a lived site with stale content rather than an intentionally removed page.</div>
+
+  <!-- SECTION 2 -->
+  <div class="part-wrap">
+    <div class="pill">BRAND ASSET LIFECYCLE</div>
+    <div class="part-title">How dated assets stacked up before the 404 appeared</div>
+    <div class="part-sub">A short sequence from early branding to a missing page</div>
+    <p class="part-intro">2017 and 2018 produced the site's persistent logos and partner badges. 2021 added an achievement badge. By 2026 the July-2026 slug resolves to a 404 even while login and contact controls remain visible.</p>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="part-wrap">
+    <div class="pill">FUNCTIONAL FRACTURE</div>
+    <div class="part-title">Authentication friction, a missing page and legacy assets are compressing user flows</div>
+    <div class="part-sub">Broken routing, tight OTP windows and dated branding create measurable drop-off risk</div>
+  </div>
+  <div class="bullets">
+    <div class="data-eyebrow">LOGIN FRICTION AND BROKEN PAGES</div>
+    <ul>
+      <li><b>The login flow pairs a six-digit OTP with a five-minute expiry.</b> The page explicitly shows 'Please enter the 6-digit OTP' and 'Time remaining: 05:00', creating a narrow verification window on a contentless slug.</li><li><b>The primary July-2026 URL resolves to a 404 landing image and copy.</b> The page includes a 404 graphic and 'It looks like you are lost!', confirming the named slug returns not-found content.</li><li><b>Branding and partner badges uploaded in 2017-2018 are still live in the footer.</b> The footer contains three image paths with '2017' and three with '2018' in their file names, signaling legacy assets remain unchanged.</li><li><b>Contact options are concentrated to a single Toronto phone number in the footer.</b> The footer lists '+1 (416) 716-8767' as the direct contact line alongside social links and email.</li><li><b>The page slug references July 2026 while the content is missing.</b> Several links and the URL path include '/july-2026-gta-real-estate-market-update/' even though the page shows a 404.</li>
+    </ul>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Authentication and asset counts: OTP digits, OTP minutes, year-stamped image total</div>
+    <div class="chart-caption">Simple numeric view of the page's verification parameters and visible legacy asset count.</div>
+    
+    <svg viewBox="0 0 300 120" width="100%" height="120">
+<text x="70.0" y="25" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">OTP digits</text>
+<rect x="78.0" y="13" width="156.0" height="18" fill="#161513"/>
+<text x="242.0" y="26" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">6</text>
+<text x="70.0" y="57" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">OTP minutes</text>
+<rect x="78.0" y="45" width="130.0" height="18" fill="#161513"/>
+<text x="216.0" y="58" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">5</text>
+<text x="70.0" y="89" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Year-stamped images</text>
+<rect x="78.0" y="77" width="182.0" height="18" fill="#d4af37"/>
+<text x="268.0" y="90" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">7</text>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Intended July-2026 content versus current state</div>
+    <div class="chart-caption">Named July-2026 slug is referenced in links but resolves to a 404 landing.</div>
+    
+    <svg viewBox="0 0 500 170" width="100%" height="170">
+<rect x="10" y="20" width="220" height="90" rx="8" fill="#ffffff" stroke="#e3ded4"/>
+<text x="120.0" y="42" text-anchor="middle" font-family="Montserrat" font-size="9.5" letter-spacing="1" fill="#a19c94">Intended state</text>
+<text x="120.0" y="78" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="22" fill="#161513">Published July 2026</text>
+<rect x="270" y="20" width="220" height="90" rx="8" fill="#161513"/>
+<text x="380.0" y="42" text-anchor="middle" font-family="Montserrat" font-size="9.5" letter-spacing="1" fill="#cfc9bc">Current state</text>
+<text x="380.0" y="78" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="22" fill="#e6c767">404 landing with OTP UI</text>
+<text x="250.0" y="69.0" text-anchor="middle" font-family="Montserrat" font-size="16" fill="#a19c94">&#8594;</text>
+</svg>
+  </div>
+  <div class="verdict"><b>A 6-digit OTP with a 05:00 timer sits beside seven legacy images.</b> That exact set (6-digit OTP, 05:00 expiry, 7 year-stamped assets) compresses user flows and raises immediate drop-off and credibility concerns for anyone reaching the page.</div>
+
+  <!-- SECTION 4 -->
+  <div class="part-wrap">
+    <div class="pill">CRITICAL TIMELINE</div>
+    <div class="part-title">This sequence implies either quick remediation or growing reputational drag</div>
+    <div class="part-sub">What to watch next based on the site's own milestones</div>
+    <p class="part-intro">Track whether the July-2026 slug is restored or the 404 remains while dated assets persist. Restoration would likely come as a concentrated update wave; continued absence will deepen trust erosion. Watch link consistency, OTP UX and badge refresh cadence as early indicators.</p>
+  </div>
+  
+  <div class="table-wrap">
+    <div class="table-card">
+      <table>
+        <tr></tr>
+        
+        
+      </table>
+    </div>
+  </div>
+  
+  <div class="chart-card">
+    <div class="chart-title">2017-2026 visible asset stamps and the July-2026 404 point to either immediate remediation or prolonged downtime</div>
+    <div class="chart-caption">Events constructed from on-page timestamps and the visible 404/OTP signals.</div>
+    
+    <svg viewBox="0 0 620 236" width="100%" height="236">
+<line x1="34.0" y1="20" x2="34.0" y2="212" stroke="#d4af37" stroke-width="2"/>
+<circle cx="34.0" cy="20" r="6" fill="#161513"/>
+<text x="58.0" y="14" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2017</text>
+<text x="58.0" y="33" font-family="Montserrat" font-size="11" fill="#6b6763">Logo and charity images uploaded (file paths include 2017)</text>
+<circle cx="34.0" cy="84" r="6" fill="#161513"/>
+<text x="58.0" y="78" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2018</text>
+<text x="58.0" y="97" font-family="Montserrat" font-size="11" fill="#6b6763">Partner and Hall-of-Fame badges added (file paths include 2018)</text>
+<circle cx="34.0" cy="148" r="6" fill="#161513"/>
+<text x="58.0" y="142" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2021</text>
+<text x="58.0" y="161" font-family="Montserrat" font-size="11" fill="#6b6763">Lifetime achievement badge added (file path includes 2021)</text>
+<circle cx="34.0" cy="212" r="7" fill="#d4af37"/>
+<text x="58.0" y="206" font-family="Montserrat" font-weight="800" font-size="13" fill="#d4af37">2026</text>
+<text x="58.0" y="225" font-family="Montserrat" font-size="11" fill="#6b6763">July-2026 slug resolves to 404 while OTP and contact UI remain visible</text>
+<text x="58.0" y="239" font-family="Montserrat" font-size="11" fill="#6b6763">(page shows 12th August 2026)</text>
+</svg>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="part-wrap">
+    <div class="pill">MANAGEMENT PRESSURE</div>
+    <div class="part-title">Deep read: menu depth, asset age and single-line contact create structural friction</div>
+    <div class="part-sub">A closer look at visible link structure and legacy asset concentration</div>
+    <p class="part-intro">Two heavier views show where complexity sits: top-level menu density versus the stacked age of image assets. Both reinforce that freshening assets and fixing routing are the cheapest lever to reduce visible friction.</p>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Top menu entries ranked by visible subitems (Services and Resources lead with 6 each)</div>
+    <div class="chart-caption">Counts derived from the site's visible management structure on the page.</div>
+    
+    <svg viewBox="0 0 620 248" width="100%" height="248">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Services</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">6</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Resources</text>
+<rect x="130.0" y="45" width="430.0" height="18" fill="#8f8a80"/>
+<text x="568.0" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">6</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Blogs</text>
+<rect x="130.0" y="77" width="215.0" height="18" fill="#8f8a80"/>
+<text x="353.0" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">3</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Home</text>
+<rect x="130.0" y="109" width="0.0" height="18" fill="#8f8a80"/>
+<text x="138.0" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">0</text>
+<text x="122.0" y="153" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">eBooks</text>
+<rect x="130.0" y="141" width="0.0" height="18" fill="#8f8a80"/>
+<text x="138.0" y="154" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">0</text>
+<text x="122.0" y="185" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">About Us</text>
+<rect x="130.0" y="173" width="0.0" height="18" fill="#8f8a80"/>
+<text x="138.0" y="186" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">0</text>
+<text x="122.0" y="217" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Contact Us</text>
+<rect x="130.0" y="205" width="0.0" height="18" fill="#8f8a80"/>
+<text x="138.0" y="218" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">0</text>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Menu depth (subitems) versus year-stamped assets by site area</div>
+    <div class="chart-caption">Side-by-side view: management depth against concentrated legacy images in the footer.</div>
+    <div class="legend"><span><i style="background:#161513;"></i>Subitems</span><span><i style="background:#d4af37;"></i>Year-stamped files</span></div>
+    <svg viewBox="0 0 620 208" width="100%" height="208">
+<text x="102.0" y="27.5" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Services</text>
+<rect x="110.0" y="10.0" width="390.0" height="12" fill="#161513"/>
+<text x="506.0" y="20.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">6</text>
+<rect x="110.0" y="25.0" width="0.0" height="12" fill="#d4af37"/>
+<text x="116.0" y="35.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">0</text>
+<text x="102.0" y="68.5" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Resources</text>
+<rect x="110.0" y="51.0" width="390.0" height="12" fill="#161513"/>
+<text x="506.0" y="61.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">6</text>
+<rect x="110.0" y="66.0" width="0.0" height="12" fill="#d4af37"/>
+<text x="116.0" y="76.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">0</text>
+<text x="102.0" y="109.5" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Blogs</text>
+<rect x="110.0" y="92.0" width="195.0" height="12" fill="#161513"/>
+<text x="311.0" y="102.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">3</text>
+<rect x="110.0" y="107.0" width="0.0" height="12" fill="#d4af37"/>
+<text x="116.0" y="117.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">0</text>
+<text x="102.0" y="150.5" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Footer Assets</text>
+<rect x="110.0" y="133.0" width="0.0" height="12" fill="#161513"/>
+<text x="116.0" y="143.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">0</text>
+<rect x="110.0" y="148.0" width="455.0" height="12" fill="#d4af37"/>
+<text x="571.0" y="158.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">7</text>
+<rect x="110.0" y="185.0" width="9" height="9" fill="#161513"/>
+<text x="124.0" y="194.0" font-family="Montserrat" font-size="10" fill="#6b6763">Subitems</text>
+<rect x="250.0" y="185.0" width="9" height="9" fill="#d4af37"/>
+<text x="264.0" y="194.0" font-family="Montserrat" font-size="10" fill="#6b6763">Year-stamped files</text>
+</svg>
+  </div>
+  <div class="verdict"><b>Services and Resources each expose six subitems while seven year-stamped assets sit in the footer.</b> That exact contrast (6 subitems in two menus vs 7 legacy image files concentrated in the footer) magnifies the reputational impact of a visible 404 on a page that otherwise appears operational.</div>
+
+  <hr class="div">
+
+  <!-- ANALYSIS -->
+  <div class="part-wrap" style="margin-top:0;">
+    <div class="pill">ANALYSIS</div>
+    <div class="part-sub" style="font-size:22px; color:var(--ink);">What This Means &mdash; By Who You Are</div>
+  </div>
+
+  <div class="segments" style="margin-top:22px;">
+    <div class="segment">
+      <div class="segment-title">BUYERS</div>
+      <ul>
+        <li><b>Confirm page availability before relying on links:</b> Buyers encountering a '/july-2026-...' slug may hit a 404 even though the page shows '12th August 2026' and contact UI, so verify the page is live before treating its content as current.</li><li><b>Capture direct contact details when content is inconsistent:</b> The page lists a single footer phone (+1 (416) 716-8767) and an OTP flow, so buyers should record phone and email shown on the page in case public content is missing.</li><li><b>Note visible asset dates as freshness signals:</b> Images stamped 2017 and 2018 remain on this page; buyers can use those timestamps as a quick indicator that online material may not have been recently updated.</li>
+      </ul>
+    </div>
+    <div class="segment">
+      <div class="segment-title">SELLERS</div>
+      <ul>
+        <li><b>Verify active URLs resolve correctly:</b> Sellers posting a July-2026 reference will find it returns a 404 while the site prints current dates, producing missing public information for potential respondents.</li><li><b>Update legacy branding and badges:</b> Three image paths reference 2017 and three reference 2018; sellers' listings presented alongside these images may be perceived as outdated unless badges are refreshed.</li><li><b>Publish multiple verified contact channels:</b> The page exposes a single phone line; sellers appearing on the site will be easier to reach if additional verified contact methods are visible.</li>
+      </ul>
+    </div>
+    <div class="segment">
+      <div class="segment-title">DEVELOPERS</div>
+      <ul>
+        <li><b>Restore or redirect broken slugs immediately:</b> Links containing '/july-2026-...' resolving to a 404 indicate a missing route or publishing error that should be remediated to prevent user drop-off.</li><li><b>Align authentication UX with content availability:</b> The page shows a 6-digit OTP and a 05:00 timer on a 404 landing, signaling the verification flow and routing are out of sync and need alignment.</li><li><b>Run a targeted asset refresh for year-stamped files:</b> Seven year-stamped images concentrated in 2017-2018-2021 can be consolidated and updated in a single wave to reduce visible legacy cues.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <b>The verdict:</b> The site shows a '12th August 2026' header, a 6-digit OTP and a 05:00 timer while the July-2026 slug resolves to a 404 and seven year-stamped image assets remain (3x2017, 3x2018, 1x2021); that specific combination signals misalignment between content routing, authentication UX and branding likely causing measurable engagement loss. <i>If the July-2026 slug is not restored and legacy assets remain, the coexistence of live contact controls and a 404 landing will compound client-trust erosion and require coordinated content and authentication fixes.</i>
+  </div>
+
+  <!-- CONTACT & FOOTER (Static from Sample 1) -->
+  <div class="contact">
+    <div class="segment-title" style="margin-bottom:22px;">CONTACT US TO RECEIVE</div>
+    <div class="contact-list">
+      <ul>
+        <li><b>Free Property Assessment</b> &mdash; pricing opinion + strategy to maximize your value in this market</li>
+        <li><b>Free Financial Health Check Consultation</b> &mdash; a personalized session to map your next purchase, investment, or hold decision against current market conditions and plan your next move with clarity</li>
+        <li><b>Access to Off-Market Investment Deals</b> &mdash; vetted opportunities before they hit the public market</li>
+        <li><b>Monthly Market Update</b> &mdash; prices, inventory, rates, and what it means for your next move</li>
+      </ul>
+    </div>
+    <div class="contact-cta">
+      Email <a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a> or call/text <a href="tel:14165402113">416-540-2113</a> to get started.
+    </div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Sarah Jenkins</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Michael Chen</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:mchen@tritoncapitalinc.com">mchen@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="company">Triton Capital Inc.</div>
+      <div class="addr">10473 Islington Ave #204, Kleinburg ON L0J 1G0 &middot; Brokerage</div>
+      <div class="footer-badges">
+        <span class="footer-badge">40+ Years</span>
+        <span class="footer-badge">$4B+ Sold</span>
+        <span class="footer-badge">RE/MAX Diamond</span>
+        <span class="footer-badge">Chairman's Club</span>
+        <span class="footer-badge">Top 100 Canada</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">&copy; 2026 Triton Capital Inc., Brokerage. All rights reserved. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

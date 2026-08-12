@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Market Intelligence Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-mid:#8f8a80;
+    --grey-light:#a19c94;
+    --grey-pale:#d7d2c5;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+    --shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{ width:100%; max-width:680px; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(22,21,19,0.10); }
+
+  .topbar{ padding:26px 40px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--hairline); }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; }
+
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); }
+
+  .hero{ padding:40px 40px 30px; text-align:center; }
+  .h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:30px; line-height:1.28; color:var(--ink); margin-bottom:20px; }
+  .h1 .accent{ color:var(--gold); }
+  .intro{ color:var(--grey); font-size:14px; line-height:1.85; max-width:540px; margin:0 auto 22px; }
+  .meta{ font-size:10.5px; letter-spacing:1.2px; color:var(--grey-light); text-transform:uppercase; font-weight:600; }
+
+  .kpis{ display:flex; gap:10px; padding:26px 40px 6px; }
+  .kpi{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:16px 12px; text-align:center; box-shadow:var(--shadow); }
+  .kpi-label{ font-size:8.5px; letter-spacing:0.7px; color:var(--grey-light); font-weight:600; text-transform:uppercase; margin-bottom:10px; line-height:1.4; }
+  .kpi-value{ font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+  .kpi-sub{ font-size:9px; color:var(--grey); line-height:1.4; }
+
+  .part-wrap{ padding:0 40px; margin-top:44px; text-align:center; }
+  .part-wrap .pill{ margin-bottom:16px; }
+  .part-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; line-height:1.3; color:var(--ink); margin-bottom:4px; }
+  .part-sub{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--gold); margin-bottom:18px; }
+  .part-intro{ font-size:13px; line-height:1.75; color:var(--grey); border-left:2px solid var(--gold); padding-left:16px; margin:0 auto 6px; max-width:520px; text-align:left; }
+
+  .data-eyebrow{ font-size:9.5px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:14px; }
+
+  .bullets{ padding:24px 40px 0; }
+  .bullets ul{ list-style:none; }
+  .bullets li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:13px; }
+  .bullets li:last-child{ margin-bottom:0; }
+  .bullets li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .bullets li b{ color:var(--ink); font-weight:700; }
+
+  .chart-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 20px 16px; margin:24px 40px 0; box-shadow:var(--shadow); }
+  .chart-title{ font-size:11px; letter-spacing:0.3px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .chart-caption{ font-size:9.5px; color:var(--grey-light); margin-bottom:16px; }
+  .legend{ display:flex; gap:18px; font-size:9.5px; color:var(--grey); margin-bottom:10px; flex-wrap:wrap; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .stat-dark-row{ display:flex; gap:10px; padding:24px 40px 0; }
+  .stat-dark{ flex:1; background:var(--ink); border-radius:var(--radius-sm); padding:18px 14px; text-align:center; }
+  .stat-dark .val{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--gold-light); margin-bottom:6px; letter-spacing:-0.2px; }
+  .stat-dark .lbl{ font-size:9px; color:#cfc9bc; line-height:1.5; }
+
+  .callout{ margin:24px 40px 0; background:var(--gold-tint); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:18px 20px; font-size:12.5px; line-height:1.75; color:var(--grey); }
+  .callout b{ color:var(--ink); }
+
+  .verdict{ margin:28px 40px 0; background:var(--ink); border-radius:var(--radius); padding:22px 24px; color:#e8e4da; font-size:12.5px; line-height:1.7; }
+  .verdict b{ color:var(--gold-light); }
+  .verdict i{ color:#e8e4da; }
+
+  hr.div{ border:none; border-top:1px solid var(--hairline); margin:40px 40px; }
+
+  .segments{ padding:0 40px; display:flex; flex-direction:column; gap:14px; }
+  .segment{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 22px; box-shadow:var(--shadow); }
+  .segment-title{ display:inline-flex; font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); margin-bottom:14px; }
+  .segment ul{ list-style:none; }
+  .segment li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:12px; }
+  .segment li:last-child{ margin-bottom:0; }
+  .segment li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .segment li b{ color:var(--ink); font-weight:700; }
+
+  .contact{ margin:38px 40px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:30px 26px 24px; text-align:center; box-shadow:var(--shadow); }
+  .contact-list{ text-align:left; max-width:520px; margin:0 auto 22px; }
+  .contact-list ul{ list-style:none; }
+  .contact-list li{ position:relative; padding-left:20px; font-size:12.5px; line-height:1.7; color:var(--grey); margin-bottom:11px; }
+  .contact-list li:last-child{ margin-bottom:0; }
+  .contact-list li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .contact-list li b{ color:var(--ink); font-weight:700; }
+  .contact-cta{ padding-top:20px; border-top:1px solid var(--hairline); font-size:11px; color:var(--grey-light); }
+  .contact-cta a{ color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold); }
+
+  .forward{ text-align:center; padding:30px 40px; color:var(--grey-light); font-size:11px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  .signatures{ display:flex; gap:12px; padding:0 40px; }
+  .sig{ flex:1; display:flex; flex-direction:column; align-items:center; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:24px 10px 20px; font-size:11px; line-height:1.7; color:var(--grey); text-align:center; box-shadow:var(--shadow); }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9.5px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9.5px; }
+
+  .footer{ padding:0; }
+  .footer-top{ padding:30px 40px 24px; text-align:center; border-top:1px solid var(--hairline); }
+  .footer-top .company{ font-family:'Cormorant Garamond',serif; color:var(--ink); font-size:17px; font-weight:600; margin-bottom:8px; }
+  .footer-top .addr{ color:var(--grey); font-size:10.5px; margin-bottom:14px; }
+  .footer-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer-badge{ font-size:9px; letter-spacing:0.5px; font-weight:600; color:var(--gold); background:var(--gold-tint); padding:5px 12px; border-radius:var(--radius-pill); }
+  .footer-bottom{ background:var(--ink); padding:16px 40px; text-align:center; }
+  .footer-bottom .legal{ color:#a19c94; font-size:8.5px; line-height:1.7; max-width:460px; margin:0 auto; }
+  .footer-bottom .legal a{ color:#c9c4b8; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">MARKET INTELLIGENCE REPORT</div>
+  </div>
+
+  <div class="hero">
+    <div class="h1">Sky-high prices are crushing income - <span class="accent">CITY INCOME DIVIDE</span> and cash returns cluster in lower-cost cities</div>
+    <p class="intro">A widening income gap now separates Canada’s most expensive cities from lower-cost centres. Toronto and Vancouver report negative cash-on-cash while Edmonton posts strong positive cash returns. That split is concentrating immediate income where purchase prices are lowest.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-label">Top gross yield (city)</div><div class="kpi-value">9.2%</div><div class="kpi-sub">Edmonton posts the highest gross yield among the major cities.</div></div>
+    <div class="kpi"><div class="kpi-label">Toronto cash-on-cash</div><div class="kpi-value">-2%</div><div class="kpi-sub">Toronto's reported cash-on-cash is negative after financing is applied.</div></div>
+    <div class="kpi"><div class="kpi-label">Vancouver average purchase price</div><div class="kpi-value">$706,700</div><div class="kpi-sub">Vancouver's high purchase price is the primary barrier to positive cash returns.</div></div>
+  </div>
+
+  <!-- ===================== PART ONE ===================== -->
+  <div class="part-wrap">
+    <div class="pill">CASH FLOW DIVIDE</div>
+    <div class="part-title">Expensive cities squeeze income while affordable centres lead yields</div>
+  </div>
+
+  <div class="bullets">
+    <div class="data-eyebrow">EARNINGS GAP BY CITY WIDENS</div>
+    <ul>
+      
+      <li><b>Edmonton leads the country in both yield and cash returns.</b> The city posts a gross yield of ~9.2% and cash-on-cash of ~14% at a median price of ~$195,000, concentrating immediate income there.</li>
+      
+      <li><b>Toronto posts negative cash-on-cash despite high rents.</b> Toronto shows cash-on-cash near ~-2% while average price is ~$545,000, so financing and price overwhelm headline rent.</li>
+      
+      <li><b>Vancouver combines the highest purchase price with tiny vacancy.</b> Vancouver's price of ~$706,700 and vacancy ~1.6% keep gross yield at ~5.4% and cash-on-cash near ~-5%.</li>
+      
+      <li><b>Mid-cost prairie cities deliver stronger immediate income.</b> Winnipeg, Calgary and Ottawa report gross yields of ~7.9%, ~7.6% and ~7.8% respectively with cash-on-cash around ~7% in Winnipeg and Ottawa.</li>
+      
+      <li><b>Some coastal centres show deeply negative cash returns.</b> Halifax lists an average price of ~$435,500 and a cash-on-cash around ~-8%, illustrating that costs and finance can overwhelm local rents.</li>
+      
+    </ul>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Edmonton's gross yield leads by 1.3 percentage points over Winnipeg</div>
+    <div class="chart-caption">Source: PlaceRealEstate.ca (Adam Chahl) — city-level gross yields, 2026 update</div>
+    
+    <svg viewBox="0 0 620 280" width="100%" height="280">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Edmonton</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">9.2%</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Winnipeg</text>
+<rect x="130.0" y="45" width="369.2" height="18" fill="#8f8a80"/>
+<text x="507.2" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">7.9%</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Ottawa</text>
+<rect x="130.0" y="77" width="364.6" height="18" fill="#8f8a80"/>
+<text x="502.6" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">7.8%</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Calgary</text>
+<rect x="130.0" y="109" width="355.2" height="18" fill="#8f8a80"/>
+<text x="493.2" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">7.6%</text>
+<text x="122.0" y="153" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Toronto</text>
+<rect x="130.0" y="141" width="275.8" height="18" fill="#8f8a80"/>
+<text x="413.8" y="154" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">5.9%</text>
+<text x="122.0" y="185" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Montreal</text>
+<rect x="130.0" y="173" width="257.1" height="18" fill="#8f8a80"/>
+<text x="395.1" y="186" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">5.5%</text>
+<text x="122.0" y="217" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Vancouver</text>
+<rect x="130.0" y="205" width="252.4" height="18" fill="#8f8a80"/>
+<text x="390.4" y="218" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">5.4%</text>
+<text x="122.0" y="249" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Halifax</text>
+<rect x="130.0" y="237" width="224.3" height="18" fill="#8f8a80"/>
+<text x="362.3" y="250" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">4.8%</text>
+</svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Higher purchase prices align with negative cash-on-cash in Toronto and Vancouver</div>
+    <div class="chart-caption">Source: PlaceRealEstate.ca (Adam Chahl) — purchase price vs cash-on-cash, 2026 figures</div>
+    
+    <svg viewBox="0 0 620 260" width="100%" height="260">
+<line x1="58.0" y1="16.0" x2="600.0" y2="16.0" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="80.7" x2="600.0" y2="80.7" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="145.3" x2="600.0" y2="145.3" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="210.0" x2="600.0" y2="210.0" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="16" x2="58.0" y2="210.0" stroke="#c9c4b8"/>
+<line x1="58.0" y1="210.0" x2="600.0" y2="210.0" stroke="#c9c4b8"/>
+<text x="52.0" y="19.0" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">16%</text>
+<text x="52.0" y="83.7" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">7%</text>
+<text x="52.0" y="148.3" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">-1%</text>
+<text x="52.0" y="213.0" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">-10%</text>
+<text x="58.0" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">$144K</text>
+<text x="238.7" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">$349K</text>
+<text x="419.3" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">$553K</text>
+<text x="600.0" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">$758K</text>
+<circle cx="103.2" cy="32.2" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="103.2" y="23.2" text-anchor="middle" font-family="Montserrat" font-size="9" fill="#6b6763">Edmonton</text>
+<circle cx="134.1" cy="83.6" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="134.1" y="74.6" text-anchor="middle" font-family="Montserrat" font-size="9" fill="#6b6763">Winnipeg</text>
+<circle cx="200.3" cy="91.0" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="200.3" y="82.0" text-anchor="middle" font-family="Montserrat" font-size="9" fill="#6b6763">Calgary</text>
+<circle cx="270.6" cy="83.6" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="270.6" y="74.6" text-anchor="middle" font-family="Montserrat" font-size="9" fill="#6b6763">Ottawa</text>
+<circle cx="306.2" cy="164.4" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="306.2" y="155.4" text-anchor="middle" font-family="Montserrat" font-size="9" fill="#6b6763">Montreal</text>
+<circle cx="315.5" cy="193.8" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="315.5" y="184.8" text-anchor="middle" font-family="Montserrat" font-size="9" fill="#6b6763">Halifax</text>
+<circle cx="412.1" cy="149.7" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="412.1" y="140.7" text-anchor="middle" font-family="Montserrat" font-size="9" fill="#6b6763">Toronto</text>
+<circle cx="554.8" cy="171.8" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="554.8" y="162.8" text-anchor="middle" font-family="Montserrat" font-size="9" fill="#6b6763">Vancouver</text>
+<text x="329.0" y="246" text-anchor="middle" font-family="Montserrat" font-size="10" fill="#a19c94">Purchase Price ($)</text>
+<text x="28.0" y="113.0" text-anchor="middle" font-family="Montserrat" font-size="10" fill="#a19c94" transform="rotate(-90 28.0 113.0)">Cash-on-Cash Return (%)</text>
+</svg>
+  </div>
+
+  <div class="callout">
+    <b>Edmonton's 14% cash-on-cash dwarfs losses in Toronto and Vancouver.</b> Edmonton posts ~14% while Toronto and Vancouver show ~-2% and ~-5% respectively, concentrating positive income in lower-priced cities.
+  </div>
+
+  <div class="stat-dark-row">
+    <div class="stat-dark"><div class="val">14%</div><div class="lbl">Cash-on-Cash (Edmonton)</div></div>
+    <div class="stat-dark"><div class="val">1.6%</div><div class="lbl">Vacancy (Vancouver)</div></div>
+    <div class="stat-dark"><div class="val">$545,000</div><div class="lbl">Purchase Price (Toronto)</div></div>
+  </div>
+
+  <!-- ===================== PART TWO ===================== -->
+  <div class="part-wrap">
+    <div class="pill">SURGE TO STABILITY</div>
+    <div class="part-title">How the cycle produced today's income gap</div>
+    <div class="part-sub">Key rate, supply and demand inflection points since 2020</div>
+    <p class="part-intro">2020 saw rental demand fall temporarily. 2021-2022 produced a strong rebound and a rent surge with record-low vacancy. In 2023 interest rate hikes slowed growth and 2024 supply increases pushed vacancy higher. By 2025 conditions stabilized and 2026 shows a gradual recovery and improved balance.</p>
+  </div>
+
+  <!-- ===================== PART THREE ===================== -->
+  <div class="part-wrap">
+    <div class="pill">COSTS EAT RETURNS</div>
+    <div class="part-title">Financing, taxes and vacancy explain the cash squeeze in expensive cities</div>
+    <div class="part-sub">Expenses and rates turn headline rent into an income problem</div>
+  </div>
+
+  <div class="bullets">
+    <div class="data-eyebrow">RATES AND FEES SPLIT CITIES</div>
+    <ul>
+      
+      <li><b>High mortgage costs push Toronto and Vancouver into negative cash-on-cash.</b> Toronto's cash-on-cash is reported near ~-2% and Vancouver near ~-5%, so financing costs can wipe out nominal rent income in those cities.</li>
+      
+      <li><b>Maintenance and taxes reduce net return by multiple percentage points.</b> The article notes maintenance can be 5-10% of rental income and taxes/insurance roughly ~1% of value annually, which cuts into net yield and cap rate.</li>
+      
+      <li><b>Vacancy differences change realized income across locations.</b> Vancouver and Winnipeg have vacancies around ~1.6% and ~1.7% respectively, while Calgary's vacancy is ~4.8%, altering effective rent exposure.</li>
+      
+      <li><b>Cap rates are meaningfully higher where prices are lower.</b> Edmonton reports ~7.5% cap rate and Ottawa ~6.5%, versus ~4% in Vancouver and ~4-4.5% in Toronto, supporting stronger net income in lower-priced centres.</li>
+      
+      <li><b>Condo fees and ongoing charges can push some cities into net losses.</b> Halifax's cash-on-cash around ~-8% highlights how fees and other ongoing charges deepen negative returns in certain coastal centres.</li>
+      
+    </ul>
+  </div>
+
+  <div style="display:flex; gap:12px; padding:24px 40px 0;">
+    <div class="chart-card" style="margin:0; flex:1;">
+      <div class="chart-title">Cash-on-Cash returns swing from Halifax's -8% to Edmonton's +14%</div>
+      <div class="chart-caption">Source: PlaceRealEstate.ca (Adam Chahl) — cash-on-cash by city, 2026</div>
+      
+      <svg viewBox="0 0 300 306" width="100%" height="306">
+<line x1="183.0" y1="4" x2="183.0" y2="290" stroke="#c9c4b8"/>
+<rect x="137.9" y="14" width="45.1" height="14" fill="#161513"/>
+<rect x="154.8" y="48" width="28.2" height="14" fill="#161513"/>
+<rect x="160.4" y="82" width="22.6" height="14" fill="#161513"/>
+<rect x="171.7" y="116" width="11.3" height="14" fill="#161513"/>
+<rect x="183.0" y="150" width="33.9" height="14" fill="#161513"/>
+<rect x="183.0" y="184" width="39.5" height="14" fill="#161513"/>
+<rect x="183.0" y="218" width="39.5" height="14" fill="#161513"/>
+<rect x="183.0" y="252" width="79.0" height="14" fill="#d4af37"/>
+<text x="70.0" y="24" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Halifax</text>
+<text x="131.9" y="25" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-8%</text>
+<text x="70.0" y="58" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Vancouver</text>
+<text x="148.8" y="59" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-5%</text>
+<text x="70.0" y="92" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Montreal</text>
+<text x="154.4" y="93" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-4%</text>
+<text x="70.0" y="126" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Toronto</text>
+<text x="165.7" y="127" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-2%</text>
+<text x="70.0" y="160" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Calgary</text>
+<text x="222.9" y="161" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+6%</text>
+<text x="70.0" y="194" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Ottawa</text>
+<text x="228.5" y="195" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+7%</text>
+<text x="70.0" y="228" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Winnipeg</text>
+<text x="228.5" y="229" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+7%</text>
+<text x="70.0" y="262" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Edmonton</text>
+<text x="268.0" y="263" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+14%</text>
+<line x1="0" y1="290" x2="300" y2="290" stroke="#e3ded4"/>
+</svg>
+    </div>
+    <div class="chart-card" style="margin:0; flex:1;">
+      <div class="chart-title">Edmonton's cap rate leads at ~7.5% versus Vancouver's ~4%</div>
+      <div class="chart-caption">Source: PlaceRealEstate.ca (Adam Chahl) — cap rates by city, 2026</div>
+      
+      <svg viewBox="0 0 300 216" width="100%" height="216">
+<text x="70.0" y="25" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Edmonton</text>
+<rect x="78.0" y="13" width="182.0" height="18" fill="#d4af37"/>
+<text x="268.0" y="26" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">7.5%</text>
+<text x="70.0" y="57" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Ottawa</text>
+<rect x="78.0" y="45" width="157.7" height="18" fill="#161513"/>
+<text x="243.7" y="58" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">6.5%</text>
+<text x="70.0" y="89" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Winnipeg</text>
+<rect x="78.0" y="77" width="157.7" height="18" fill="#161513"/>
+<text x="243.7" y="90" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">6.5%</text>
+<text x="70.0" y="121" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Calgary</text>
+<rect x="78.0" y="109" width="145.6" height="18" fill="#161513"/>
+<text x="231.6" y="122" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">6%</text>
+<text x="70.0" y="153" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Montreal</text>
+<rect x="78.0" y="141" width="109.2" height="18" fill="#161513"/>
+<text x="195.2" y="154" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">4.5%</text>
+<text x="70.0" y="185" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Vancouver</text>
+<rect x="78.0" y="173" width="97.1" height="18" fill="#161513"/>
+<text x="183.1" y="186" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">4%</text>
+</svg>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>Financing and fees flip big-city rent into losses.</b> Halifax at ~-8% and Vancouver at ~-5% cash-on-cash versus Edmonton's +14% shows that mortgage costs, taxes and fees are the primary drivers of today’s return split.
+  </div>
+
+  <!-- ===================== PART FOUR ===================== -->
+  <div class="part-wrap">
+    <div class="pill">NEXT CYCLE RISKS</div>
+    <div class="part-title">Supply, rates and vacancy will determine whether income stays concentrated</div>
+    <div class="part-sub">Watch the next cycle steps for signs of a persistent income shift</div>
+    <p class="part-intro">If supply growth continues and vacancy stabilizes, rent growth may moderate and returns could remain concentrated in lower-cost centres. Mortgage-rate direction is the key swing factor for cash returns. Monitor vacancy and rate moves for signs that income opportunities are spreading or narrowing.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Timeline implies incomes will shift toward cash-focused cities unless rates fall</div>
+    <div class="chart-caption">Source: PlaceRealEstate.ca (Adam Chahl) — key cycle milestones 2020-2026</div>
+    
+    <svg viewBox="0 0 620 364" width="100%" height="364">
+<line x1="34.0" y1="20" x2="34.0" y2="340" stroke="#d4af37" stroke-width="2"/>
+<circle cx="34.0" cy="20" r="6" fill="#161513"/>
+<text x="58.0" y="14" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2020</text>
+<text x="58.0" y="33" font-family="Montserrat" font-size="11" fill="#6b6763">Demand drops temporarily</text>
+<circle cx="34.0" cy="84" r="6" fill="#161513"/>
+<text x="58.0" y="78" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2021-2022</text>
+<text x="58.0" y="97" font-family="Montserrat" font-size="11" fill="#6b6763">Strong rebound and rent surge</text>
+<circle cx="34.0" cy="148" r="6" fill="#161513"/>
+<text x="58.0" y="142" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2023</text>
+<text x="58.0" y="161" font-family="Montserrat" font-size="11" fill="#6b6763">Interest rate hikes slow growth</text>
+<circle cx="34.0" cy="212" r="6" fill="#161513"/>
+<text x="58.0" y="206" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2024</text>
+<text x="58.0" y="225" font-family="Montserrat" font-size="11" fill="#6b6763">Increased supply raises vacancy</text>
+<circle cx="34.0" cy="276" r="6" fill="#161513"/>
+<text x="58.0" y="270" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2025</text>
+<text x="58.0" y="289" font-family="Montserrat" font-size="11" fill="#6b6763">Market stabilizes with moderate rent growth</text>
+<circle cx="34.0" cy="340" r="7" fill="#d4af37"/>
+<text x="58.0" y="334" font-family="Montserrat" font-weight="800" font-size="13" fill="#d4af37">2026</text>
+<text x="58.0" y="353" font-family="Montserrat" font-size="11" fill="#6b6763">Gradual recovery with improved balance</text>
+</svg>
+  </div>
+
+  <hr class="div">
+
+  <!-- ===================== ANALYSIS ===================== -->
+  <div class="part-wrap" style="margin-top:0;">
+    <div class="pill">ANALYSIS</div>
+    <div class="part-title">What This Means — By Who You Are</div>
+  </div>
+
+  <div class="segments" style="margin-top:22px;">
+    <div class="segment">
+      <div class="segment-title">BUYERS</div>
+      <ul>
+        <li><b>Prioritize cash-on-cash positive cities:</b> Edmonton's ~14% and Ottawa's ~7% cash-on-cash versus Toronto's ~-2% indicate immediate income is concentrated in lower-priced centres.</li><li><b>Model financing at current rates:</b> Toronto and Vancouver move to roughly ~-2% and ~-5% cash-on-cash when mortgage costs are applied, so leverage materially changes outcomes.</li><li><b>Check cap rates over headline rents:</b> Cap rates of ~7.5% in Edmonton and ~6.5% in Ottawa show stronger net income than sub-5% cap-rate cities with higher headline rent.</li>
+      </ul>
+    </div>
+
+    <div class="segment">
+      <div class="segment-title">SELLERS</div>
+      <ul>
+        <li><b>Expect buyer attention for cash-flow listings:</b> Listings in Edmonton (gross yield ~9.2%), Calgary (~7.6%) and Winnipeg (~7.9%) will attract different demand than high-price Toronto/Vancouver listings showing negative cash-on-cash.</li><li><b>Price to reflect moderated rent growth:</b> The 2024 supply increase and 2025 stabilization suggest slower rent growth ahead, which affects income-based valuation multiples.</li><li><b>Highlight net-income where present:</b> In markets with cap rates above ~6% and positive cash-on-cash, the income story (not just price) will be a clearer listing differentiator.</li>
+      </ul>
+    </div>
+
+    <div class="segment">
+      <div class="segment-title">DEVELOPERS</div>
+      <ul>
+        <li><b>Delay new supply where vacancy is rising:</b> Calgary's vacancy near ~4.8% after 2024 supply increases shows new projects can quickly pressure rents and returns.</li><li><b>Favor multi-unit or freehold formats:</b> The report links condo fees to deeper negative cash-on-cash in some coastal centres, while multi-unit and freehold formats often avoid those charges.</li><li><b>Focus where cap rates allow yields:</b> Areas with cap rates around ~6-7.5% (Ottawa, Winnipeg, Edmonton) provide more immediate income absorption than sub-5% cap-rate cities.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <b>Bottom line:</b> The data show returns are concentrated in lower-priced cities: Edmonton posts ~9.2% gross yield and ~14% cash-on-cash while Toronto and Vancouver post ~5.9%/~5.4% gross yields with cash-on-cash near ~-2% and ~-5%, indicating financing and high purchase prices are the primary reasons income is unevenly distributed. <i>Unless mortgage rates retreat materially or supply growth reverses, income opportunities are likely to remain concentrated in lower-cost cities and the earnings gap is likely to persist.</i>
+  </div>
+
+  <!-- ===================== CONTACT ===================== -->
+  <div class="contact">
+    <div class="segment-title" style="margin-bottom:22px;">CONTACT US TO RECEIVE</div>
+    <div class="contact-list">
+      <ul>
+        <li><b>Free Property Assessment</b> — pricing opinion + strategy to maximize your value in this market</li>
+        <li><b>Free Financial Health Check Consultation</b> — a personalized one-on-one video call to assess your current and future goals and set a clear investment roadmap tailored to your goals and portfolio</li>
+        <li><b>Access to Off-Market Investment Deals</b> — vetted opportunities before they hit the public market</li>
+        <li><b>Monthly Market Update</b> — prices, inventory, rates, and what it means for your next move</li>
+      </ul>
+    </div>
+    <div class="contact-cta">
+      Email <a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a> or call/text <a href="tel:14165402113">416-540-2113</a> to get started.
+    </div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Jerry Celenza</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Andrew Celenza</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:acelenza@tritoncapitalinc.com">acelenza@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="company">Triton Capital Inc.</div>
+      <div class="addr" style="margin-bottom:4px;">10475 Islington Ave #204, Kleinburg ON L0J 1G0 · Brokerage</div>
+      <div class="addr">Market Intelligence Report · Published July 31, 2026</div>
+      <div class="footer-badges">
+        <span class="footer-badge">40+ Years</span>
+        <span class="footer-badge">$4B+ Sold</span>
+        <span class="footer-badge">RE/MAX Diamond</span>
+        <span class="footer-badge">Chairman's Club</span>
+        <span class="footer-badge">Top 100 Canada</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">© 2026 Triton Capital Inc., Brokerage. All rights reserved. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

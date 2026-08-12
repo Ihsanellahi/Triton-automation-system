@@ -1,0 +1,80 @@
+[
+  {
+    "field": "kpi_1_value",
+    "claim": "Total home equity held by Canadians aged 55 and up",
+    "value": "$2.5 trillion",
+    "unit": "$",
+    "period": "2024",
+    "source": "HomeEquity Bank (reported in Financial Post)",
+    "source_passage": "According to a 2024 HomeEquity Bank study, Canadians 55 and up were collectively sitting on $2.5 trillion in home equity.",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_2_value",
+    "claim": "Share of Canadians aged 75 and over who remain homeowners",
+    "value": "71%",
+    "unit": "%",
+    "period": "unspecified (reported in article)",
+    "source": "Environics Analytics (reported in Financial Post)",
+    "source_passage": "Moreover, a whopping 71 per cent of Canadians in the 75-and-over club are still homeowners, according to Environics Analytics.",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_3_value",
+    "claim": "Typical reverse mortgage rate premium versus similar-term regular mortgage rates",
+    "value": "1\u20132%",
+    "unit": "%",
+    "period": "current (as stated in article)",
+    "source": "Financial Post summary of prevailing pricing",
+    "source_passage": "Canada\u2019s best reverse mortgage rates are usually at least one to two percentage points above regular mortgage rates for a similar term.",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_0",
+    "claim": "Range of maximum loan share available depending on age, property and location",
+    "value": "15%\u201359%",
+    "unit": "%",
+    "period": "current rules (as stated in article)",
+    "source": "Financial Post (lender rules summary)",
+    "source_passage": "Depending on your age, property and location, you can get anywhere from 15 per cent to 59 per cent of your home value.",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_1",
+    "claim": "Typical minimum property value lenders require",
+    "value": "$200,000\u2013$300,000",
+    "unit": "$",
+    "period": "current (as stated in article)",
+    "source": "Financial Post (lender criteria summary)",
+    "source_passage": "The property must be in good repair with a minimum value of $200,000 to $300,000.",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_2",
+    "claim": "Typical lender fee range reported for reverse mortgages",
+    "value": "$995\u2013$2,495",
+    "unit": "$",
+    "period": "current (as stated in article)",
+    "source": "Financial Post (cost examples)",
+    "source_passage": "Plan on at least the following: Independent legal advice: $500 to $750; Appraisal: $300 to $500; Lender fee: $995 to $2495",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  }
+]

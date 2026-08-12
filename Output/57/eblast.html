@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Deal Alert</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-light:#a19c94;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .email{
+    width:100%;
+    max-width:620px;
+    background:var(--bg);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 24px 60px rgba(22,21,19,0.08);
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    padding:26px 36px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--hairline);
+  }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; }
+  .kicker-top .line2{ display:block; margin-top:3px; color:var(--grey-light); }
+
+  /* ---------- pill badge (reused everywhere) ---------- */
+  .pill{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:10px; letter-spacing:2.3px; font-weight:700;
+    color:#ffffff; background:var(--ink);
+    padding:7px 18px; border-radius:var(--radius-pill);
+  }
+  .pill.gold{ background:var(--gold); color:#ffffff; }
+
+  /* ---------- photo / hero ---------- */
+  .photo-wrap{ padding:30px 36px 0; }
+  .photo-area{
+    position:relative;
+    height:220px;
+    background:linear-gradient(135deg, #e7e3d9 0%, #d6d0c2 100%);
+    border-radius:var(--radius);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .photo-placeholder{ text-align:center; color:var(--grey-light); }
+  .photo-placeholder .pp-text{ font-size:10.5px; letter-spacing:2px; font-weight:600; text-transform:uppercase; margin-top:6px; }
+  .photo-tags{ position:absolute; top:14px; left:14px; display:flex; gap:8px; }
+  .photo-tag{ font-size:9.5px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:6px 14px; border-radius:var(--radius-pill); }
+  .photo-tag.deal{ background:var(--gold); color:#ffffff; }
+  .photo-tag.type{ background:var(--ink); color:#ffffff; }
+  .photo-metrics{ position:absolute; bottom:14px; left:14px; right:14px; display:flex; gap:8px; flex-wrap:wrap; }
+  .photo-metric{
+    background:rgba(22,21,19,0.72);
+    color:#ffffff;
+    font-size:9.5px; font-weight:600; letter-spacing:0.2px;
+    padding:7px 13px; border-radius:var(--radius-pill);
+    display:inline-flex; align-items:center; gap:5px;
+  }
+  .photo-metric b{ color:var(--gold-light); font-weight:800; }
+
+  /* ---------- listing info ---------- */
+  .listing-info{ padding:26px 36px 0; }
+  .listing-row{ display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
+  .listing-address{ font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:600; color:var(--ink); line-height:1.15; }
+  .listing-location{ font-size:12.5px; color:var(--grey); margin-top:6px; line-height:1.5; }
+  .listing-mls{ font-size:10px; color:var(--grey-light); white-space:nowrap; margin-top:5px; letter-spacing:0.4px; }
+
+  /* ---------- stats strip ---------- */
+  .stats-strip{
+    display:flex; margin-top:20px;
+    background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius);
+    overflow:hidden; box-shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  .stat-item{ flex:1; text-align:center; padding:16px 6px; border-right:1px solid var(--hairline); }
+  .stat-item:last-child{ border-right:none; }
+  .stat-num{ font-family:'Montserrat',sans-serif; font-size:17px; font-weight:800; color:var(--ink); line-height:1; }
+  .stat-label{ font-size:8.5px; font-weight:600; letter-spacing:1px; color:var(--grey-light); text-transform:uppercase; margin-top:6px; }
+
+  /* ---------- section banner (reused) ---------- */
+  .banner-wrap{ padding:0 36px; margin-top:40px; text-align:center; }
+  .banner-wrap .pill{ margin-bottom:16px; }
+  .banner-wrap h2{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; font-weight:500; color:var(--ink); }
+
+  /* ---------- deal metrics ---------- */
+  .deal-metrics{ display:flex; gap:10px; padding:22px 36px 0; }
+  .deal-metric{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:18px 14px; text-align:center; box-shadow:0 2px 10px rgba(22,21,19,0.045); }
+  .dm-label{ font-size:8.5px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--grey-light); margin-bottom:10px; }
+  .dm-amount{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--ink); line-height:1; }
+  .dm-amount.accent{ color:var(--gold); }
+  .dm-sub{ font-size:9px; color:var(--grey); margin-top:8px; line-height:1.5; }
+
+  .upside-card{
+    margin:12px 36px 0; background:var(--gold-tint); border:1px solid var(--hairline);
+    border-radius:var(--radius); padding:18px 22px;
+    display:flex; align-items:center; justify-content:space-between; gap:14px; box-shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  .ub-label{ font-size:11.5px; color:var(--grey); line-height:1.5; }
+  .ub-label strong{ display:block; font-size:12.5px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .ub-value{ text-align:right; }
+  .ub-num{ font-family:'Montserrat',sans-serif; font-size:22px; font-weight:800; color:var(--gold); }
+  .ub-sub{ font-size:9.5px; color:var(--grey-light); margin-top:2px; }
+
+  /* ---------- CTA (reused) ---------- */
+  .cta-wrap{ padding:28px 36px 6px; text-align:center; }
+  .cta-btn{
+    display:inline-block; background:transparent; color:var(--ink); text-decoration:none;
+    font-size:11px; letter-spacing:3px; font-weight:600; padding:15px 34px;
+    border:1.5px solid var(--ink); border-radius:var(--radius-pill);
+    transition:background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .cta-btn:hover, .cta-btn:active, .cta-btn:focus{ background:var(--gold); border-color:var(--gold); color:#ffffff; }
+
+  /* ---------- investment case (numbered points) ---------- */
+  .points{ padding:0 36px; display:flex; flex-direction:column; gap:16px; margin-top:24px; }
+  .point{ display:flex; gap:14px; align-items:flex-start; }
+  .pt-num{
+    flex-shrink:0; width:26px; height:26px; border-radius:50%;
+    background:var(--ink); color:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Montserrat',sans-serif; font-weight:800; font-size:12px; margin-top:1px;
+  }
+  .pt-text{ font-size:13px; line-height:1.75; color:var(--grey); }
+  .pt-text b{ color:var(--ink); font-weight:600; }
+
+  /* ---------- numbers grid ---------- */
+  .metrics-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 36px; margin-top:24px; }
+  .mc{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:16px 18px; box-shadow:0 2px 10px rgba(22,21,19,0.045); }
+  .mc-label{ font-size:8.5px; font-weight:600; letter-spacing:1px; color:var(--grey-light); text-transform:uppercase; margin-bottom:8px; }
+  .mc-value{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--ink); line-height:1; }
+  .mc-value.gold{ color:var(--gold); }
+  .mc-sub{ font-size:10px; color:var(--grey); margin-top:6px; }
+
+  /* ---------- detail grid ---------- */
+  .detail-card{ margin:24px 36px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); overflow:hidden; box-shadow:0 2px 10px rgba(22,21,19,0.045); }
+  .detail-grid{ display:grid; grid-template-columns:1fr 1fr; }
+  .dc{ padding:14px 18px; border-bottom:1px solid var(--hairline); }
+  .dc:nth-child(odd){ border-right:1px solid var(--hairline); }
+  .dc:nth-last-child(1), .dc:nth-last-child(2){ border-bottom:none; }
+  .dc-k{ font-size:8.5px; font-weight:600; letter-spacing:1px; color:var(--grey-light); text-transform:uppercase; margin-bottom:4px; }
+  .dc-v{ font-size:12.5px; font-weight:500; color:var(--ink); }
+
+  /* ---------- comparison grid (appreciation scenarios) ---------- */
+  .appr-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:0 36px; margin-top:24px; }
+  .appr-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); overflow:hidden; box-shadow:0 2px 10px rgba(22,21,19,0.045); }
+  .appr-card.hot{ border-color:var(--gold); }
+  .appr-head{ background:var(--ink); padding:14px 18px; text-align:center; }
+  .appr-card.hot .appr-head{ background:var(--gold); }
+  .ah-rate{ font-family:'Montserrat',sans-serif; font-size:26px; font-weight:800; color:#ffffff; line-height:1; }
+  .ah-sub{ font-size:9px; color:rgba(255,255,255,0.7); text-transform:uppercase; letter-spacing:1px; margin-top:4px; }
+  .appr-body{ padding:14px 18px; }
+  .ar{ display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--hairline); }
+  .ar:last-child{ border-bottom:none; }
+  .ar-l{ font-size:10.5px; color:var(--grey); }
+  .ar-v{ font-family:'Montserrat',sans-serif; font-size:11.5px; font-weight:700; color:var(--ink); }
+  .ar-v.g{ color:var(--gold); }
+
+  /* ---------- data table (sold comps / lists) ---------- */
+  .sold-list{ padding:0 36px; margin-top:24px; display:flex; flex-direction:column; gap:8px; }
+  .sold-item{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:13px 16px; box-shadow:0 2px 10px rgba(22,21,19,0.045); }
+  .si-comp{ font-size:9.5px; font-weight:700; letter-spacing:0.6px; color:var(--gold); text-transform:uppercase; margin-bottom:9px; }
+  .si-row{ display:flex; justify-content:space-between; align-items:center; }
+  .si-addr{ font-size:12px; font-weight:600; color:var(--ink); }
+  .si-det{ font-size:10.5px; color:var(--grey-light); margin-top:2px; }
+  .si-price{ font-family:'Montserrat',sans-serif; font-size:14px; font-weight:800; color:var(--ink); }
+
+  /* ---------- dynamic paragraph ---------- */
+  .text-paragraph{ padding:0 36px; margin-top:24px; font-size:13px; line-height:1.75; color:var(--grey); text-align:justify; }
+  .text-paragraph h3{ font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:600; color:var(--ink); margin:28px 0 12px; }
+  .text-paragraph h3:first-child{ margin-top:0; }
+  .text-paragraph p{ margin-bottom:16px; }
+  .text-paragraph p:last-child{ margin-bottom:0; }
+  /* ---------- bottom CTA ---------- */
+  .bottom-cta{ margin:40px 36px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:34px 28px; text-align:center; box-shadow:0 2px 10px rgba(22,21,19,0.045); }
+  .bc-head{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; font-weight:500; color:var(--ink); margin-bottom:10px; }
+  .bc-sub{ font-size:12.5px; color:var(--grey); line-height:1.7; margin-bottom:22px; max-width:440px; margin-left:auto; margin-right:auto; }
+  .bc-note{ font-size:10.5px; color:var(--grey-light); margin-top:14px; }
+
+  /* ---------- forward strip ---------- */
+  .forward{ text-align:center; padding:34px 36px; color:var(--grey-light); font-size:11.5px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  /* ---------- signatures ---------- */
+  .signatures{ display:flex; align-items:stretch; gap:12px; padding:0 36px; margin-top:24px; }
+  .sig{
+    flex:1; display:flex; flex-direction:column; align-items:center;
+    background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius);
+    padding:26px 10px 22px; font-size:11px; line-height:1.75; color:var(--grey); text-align:center; box-shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9px; }
+
+  /* ---------- footer ---------- */
+  .footer{ padding:32px 36px 36px; text-align:center; margin-top:20px; }
+  .footer .company{ color:var(--ink); font-size:10.5px; letter-spacing:2.5px; font-weight:600; margin-bottom:10px; }
+  .footer .stats-line{ color:var(--grey-light); font-size:10px; margin-bottom:16px; }
+  .footer .legal{ color:#bdb8ac; font-size:9px; line-height:1.7; max-width:440px; margin:0 auto; }
+  .footer .legal a{ color:var(--grey-light); }
+</style>
+</head>
+<body>
+
+<div class="email">
+
+  <!-- THE DYNAMIC COMPONENT LOOP -->
+  
+
+    <!-- BLOCK: HEADER -->
+    
+    <div class="topbar">
+      <div class="wordmark">TRITON CAPITAL</div>
+      <div class="kicker-top">Triton Capital | Market Brief</div>
+    </div>
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+
+  
+
+    <!-- BLOCK: HEADER -->
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+    <div class="banner-wrap">
+      <div class="pill">Market Update</div>
+      <h2>Rental Property ROI — Canada (2026)</h2>
+    </div>
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+
+  
+
+    <!-- BLOCK: HEADER -->
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+    <div class="photo-wrap">
+      <div class="photo-area" >
+        <div class="photo-tags">
+          
+          <span class="photo-tag type">ROI Snapshot</span>
+          
+        </div>
+        <div class="photo-metrics">
+          
+          <span class="photo-metric">Top Cash-on-Cash <b>14%</b></span>
+          
+        </div>
+        
+        <div class="photo-placeholder">
+          <div class="pp-text">Insert Hero Photo</div>
+        </div>
+        
+      </div>
+    </div>
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+
+  
+
+    <!-- BLOCK: HEADER -->
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+    <div class="text-paragraph"><h3>Quick take</h3><p>Canada's rental market has shifted from rapid post‑pandemic growth to a more balanced 2025–2026 environment. High-priced gateways (Toronto, Vancouver) now show lower yields; mid‑market and prairie cities (Edmonton, Calgary, Winnipeg, Ottawa) are delivering materially stronger income returns. Below we break down the numbers and highlight where cash flow beats appreciation in 2026.</p></div>
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+
+  
+
+    <!-- BLOCK: HEADER -->
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+    <div class="deal-metrics">
+      
+      <div class="deal-metric">
+        <div class="dm-label">Avg Cap Rate</div>
+        <div class="dm-amount accent">5.5%</div>
+        <div class="dm-sub">National average (2026)</div>
+      </div>
+      
+    </div>
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+
+  
+
+    <!-- BLOCK: HEADER -->
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+    <div class="metrics-grid">
+      
+      <div class="mc"><div class="mc-label">Edmonton</div><div class="mc-value gold">Price $195k · Rent $1,493</div><div class="mc-sub">Gross 9.2% · Cap 7.5% · C-o-C 14%</div></div>
+      
+      <div class="mc"><div class="mc-label">Calgary</div><div class="mc-value gold">Price $305k · Rent $1,920</div><div class="mc-sub">Gross 7.6% · Cap 6% · C-o-C 6%</div></div>
+      
+      <div class="mc"><div class="mc-label">Winnipeg</div><div class="mc-value gold">Price $230k · Rent $1,507</div><div class="mc-sub">Gross 7.9% · Cap 6.5% · C-o-C 7%</div></div>
+      
+      <div class="mc"><div class="mc-label">Ottawa</div><div class="mc-value gold">Price $384.7k · Rent $2,490</div><div class="mc-sub">Gross 7.8% · Cap 6.5% · C-o-C 7%</div></div>
+      
+      <div class="mc"><div class="mc-label">Montreal</div><div class="mc-value ">Price $425k · Rent $1,930</div><div class="mc-sub">Gross 5.5% · Cap ~4.5% · C-o-C -4%</div></div>
+      
+      <div class="mc"><div class="mc-label">Toronto</div><div class="mc-value ">Price $545k · Rent $2,690</div><div class="mc-sub">Gross 5.9% · Cap 4–4.5% · C-o-C -2%</div></div>
+      
+      <div class="mc"><div class="mc-label">Vancouver</div><div class="mc-value ">Price $706.7k · Rent $3,170</div><div class="mc-sub">Gross 5.4% · Cap ~4% · C-o-C -5%</div></div>
+      
+      <div class="mc"><div class="mc-label">Halifax</div><div class="mc-value ">Price $435.5k · Rent $1,750</div><div class="mc-sub">Gross 4.8% · Cap ~4% · C-o-C -8%</div></div>
+      
+    </div>
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+
+  
+
+    <!-- BLOCK: HEADER -->
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+    <div class="text-paragraph"><h3>What the grid tells us</h3><p>The metrics grid above shows a clear split: prairie and mid‑market cities (Edmonton, Calgary, Winnipeg, Ottawa) produce the highest gross yields (7.6%–9.2%) and healthier cap rates (6%+), translating to positive cash‑on‑cash returns — Edmonton leads at ~14% C‑o‑C. By contrast, Toronto and Vancouver, despite higher rents, have steep purchase prices that push cash‑on‑cash negative in many financing scenarios. Use the grid to match your strategy: income vs. long‑term appreciation.</p></div>
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+
+  
+
+    <!-- BLOCK: HEADER -->
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+    <div style="padding: 0 36px; margin-top: 24px; text-align: center;">
+      <img src="https://quickchart.io/chart?c=%7Btype%3A%27pie%27%2Cdata%3A%7Blabels%3A%5B%22High-yield%20markets%20%28Edm/Calg/Winnipeg%29%22%2C%20%22Balanced%20markets%20%28Ottawa/Montreal%29%22%2C%20%22Low-yield%20gateways%20%28TO/VAN/Halifax%29%22%5D%2Cdatasets%3A%5B%7Blabel%3A%27Market%20Yield%20Composition%20%28by%20city-group%29%27%2Cdata%3A%5B42%2C%2030%2C%2028%5D%2CbackgroundColor%3A%5B%27%23d4af37%27%2C%27%236b6763%27%2C%27%23a19c94%27%5D%2CborderColor%3A%27%23d4af37%27%7D%5D%7D%2Coptions%3A%7Bplugins%3A%7Bdatalabels%3A%7Bcolor%3A%27%23ffffff%27%2CbackgroundColor%3A%27%236b6763%27%2CborderRadius%3A4%2Cpadding%3A4%2Cfont%3A%7Bweight%3A%27bold%27%7D%7D%7D%7D%7D" alt="AI Generated Chart" style="max-width: 100%; border-radius: var(--radius); box-shadow: 0 2px 10px rgba(22,21,19,0.045); border: 1px solid var(--hairline);" />
+    </div>
+    
+
+  
+
+    <!-- BLOCK: HEADER -->
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+    <div class="text-paragraph"><h3>Chart insight</h3><p>The pie visual groups markets by yield profile: ~42% of the opportunity set falls into high‑yield markets (strongest immediate cash flow), ~30% are balanced (solid cap rates, moderate prices), and ~28% are low‑yield gateways — attractive for appreciation but weaker for near‑term income. If cash flow is the goal, prioritize allocations to that 42% slice.</p></div>
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+
+  
+
+    <!-- BLOCK: HEADER -->
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+    <div class="sold-list">
+      
+      <div class="sold-item">
+        <div class="si-comp">+Strong Cash Flow</div>
+        <div class="si-row"><div><div class="si-addr">Edmonton</div><div class="si-det">Top income performer</div></div><div class="si-price">C-o-C 14% · Cap 7.5%</div></div>
+      </div>
+      
+      <div class="sold-item">
+        <div class="si-comp">+Balanced Upside</div>
+        <div class="si-row"><div><div class="si-addr">Calgary</div><div class="si-det">Yield + growth mix</div></div><div class="si-price">C-o-C 6% · Cap 6%</div></div>
+      </div>
+      
+      <div class="sold-item">
+        <div class="si-comp">+Stability</div>
+        <div class="si-row"><div><div class="si-addr">Ottawa</div><div class="si-det">Steady demand, low vacancy</div></div><div class="si-price">C-o-C 7% · Cap 6.5%</div></div>
+      </div>
+      
+    </div>
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+
+  
+
+    <!-- BLOCK: HEADER -->
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+    <div class="text-paragraph"><h3>Top pick rationale</h3><p>The data table highlights our top picks for income investors. Edmonton’s low entry price and strong rent drive the best cash‑on‑cash; Calgary and Ottawa follow as balanced plays — they combine solid cap rates with stable demand and reasonable vacancy. These selections reflect the underlying numbers in the metrics grid and the yield composition chart above.</p></div>
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+
+  
+
+    <!-- BLOCK: HEADER -->
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+    <div class="points">
+      
+      <div class="point">
+        <div class="pt-num">1</div>
+        <div class="pt-text"><b>Focus on cash flow:</b> Edmonton, Calgary and Winnipeg offer the best immediate returns — prioritize cap rate and C‑o‑C if income is your goal.</div>
+      </div>
+      
+      <div class="point">
+        <div class="pt-num">2</div>
+        <div class="pt-text"><b>Gateways = appreciation plays:</b> Toronto and Vancouver remain growth markets but deliver lower cash yields and often negative C‑o‑C under current financing.</div>
+      </div>
+      
+      <div class="point">
+        <div class="pt-num">3</div>
+        <div class="pt-text"><b>Costs matter:</b> Taxes + insurance (~1% of value) and maintenance (5–10% of rent) materially reduce net yield — model expenses before bidding.</div>
+      </div>
+      
+      <div class="point">
+        <div class="pt-num">4</div>
+        <div class="pt-text"><b>Mortgage rates bite:</b> Higher rates compress cash‑on‑cash; locking favorable financing is one of the fastest ways to improve returns.</div>
+      </div>
+      
+    </div>
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+
+  
+
+    <!-- BLOCK: HEADER -->
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+    <div class="appr-grid">
+      
+      <div class="appr-card ">
+        <div class="appr-head"><div class="ah-rate">Conservative (3%)</div><div class="ah-sub">Low appreciation</div></div>
+        <div class="appr-body">
+          
+          <div class="ar"><span class="ar-l">Value after 5 yrs</span><span class="ar-v ">$565k</span></div>
+          
+          <div class="ar"><span class="ar-l">Cumulative rent growth</span><span class="ar-v ">≈15%</span></div>
+          
+        </div>
+      </div>
+      
+      <div class="appr-card hot">
+        <div class="appr-head"><div class="ah-rate">Base (5%)</div><div class="ah-sub">Moderate growth</div></div>
+        <div class="appr-body">
+          
+          <div class="ar"><span class="ar-l">Value after 5 yrs</span><span class="ar-v g">$697k</span></div>
+          
+          <div class="ar"><span class="ar-l">Cumulative rent growth</span><span class="ar-v g">≈28%</span></div>
+          
+        </div>
+      </div>
+      
+      <div class="appr-card ">
+        <div class="appr-head"><div class="ah-rate">Optimistic (7%)</div><div class="ah-sub">Strong growth</div></div>
+        <div class="appr-body">
+          
+          <div class="ar"><span class="ar-l">Value after 5 yrs</span><span class="ar-v ">$806k</span></div>
+          
+          <div class="ar"><span class="ar-l">Cumulative rent growth</span><span class="ar-v ">≈40%</span></div>
+          
+        </div>
+      </div>
+      
+    </div>
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+
+  
+
+    <!-- BLOCK: HEADER -->
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+    <div class="text-paragraph"><h3>Scenario planning</h3><p>The comparison grid shows how appreciation scenarios change portfolio value while rent growth compounds income. For income-focused investors, the Base case (5%) still yields strong cash flow in high‑yield cities; appreciation amplifies returns but should not be the sole strategy in high‑price gateways where initial yields are low.</p></div>
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+
+  
+
+    <!-- BLOCK: HEADER -->
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+    <div class="upside-card">
+      <div class="ub-label"><strong>Estimated Value</strong></div>
+      <div class="ub-value">
+        <div class="ub-num">$50k</div>
+        <div class="ub-sub">Avg renovation upside (per unit)</div>
+      </div>
+    </div>
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+
+  
+
+    <!-- BLOCK: HEADER -->
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+    <div class="detail-card">
+      <div class="detail-grid">
+        
+        <div class="dc"><div class="dc-k">Best property type</div><div class="dc-v">Multi-family / small multiplex — better unit economics than condos</div></div>
+        
+        <div class="dc"><div class="dc-k">Typical taxes & insurance</div><div class="dc-v">≈1% of property value annually (budget into net yield)</div></div>
+        
+        <div class="dc"><div class="dc-k">Maintenance reserve</div><div class="dc-v">Plan 5–10% of gross rent for ongoing repairs</div></div>
+        
+      </div>
+    </div>
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+
+  
+
+    <!-- BLOCK: HEADER -->
+    
+
+    <!-- BLOCK: HERO IMAGE -->
+    
+
+    <!-- BLOCK: SECTION BANNER -->
+    
+
+    <!-- BLOCK: TEXT PARAGRAPH -->
+    
+    <div class="text-paragraph"><h3>Actionable next steps</h3><p>1) If you need cash flow today, target Edmonton/Calgary/Winnipeg/Ottawa and prioritize cap rate + C‑o‑C. 2) If you want appreciation, allocate a portion to Toronto/Vancouver but expect lower near‑term yield. 3) Stress‑test deals for taxes, maintenance and current mortgage rates — those inputs flip deals quickly. Ready to run tailored pro forma models for your portfolio? Reply and we’ll build a city‑by‑city analysis backed by these numbers.</p></div>
+    
+
+    <!-- BLOCK: DEAL METRICS -->
+    
+
+    <!-- BLOCK: UPSIDE CARD -->
+    
+
+    <!-- BLOCK: BULLET POINTS -->
+    
+
+    <!-- BLOCK: METRICS GRID -->
+    
+
+    <!-- BLOCK: DETAIL GRID -->
+    
+
+    <!-- BLOCK: COMPARISON GRID -->
+    
+
+    <!-- BLOCK: DATA TABLE -->
+    
+
+    <!-- BLOCK: QUICKCHART VISUALIZATION -->
+    
+
+  
+  <!-- END OF DYNAMIC LOOP -->
+
+  <!-- STATIC BOTTOM CTA (Always included) -->
+  <div class="bottom-cta">
+    <div class="bc-head">Interested in Viewing More?</div>
+    <div class="bc-sub">Contact our team for the full investment package — proforma, rent assumptions, ROI breakdown, and how to proceed.</div>
+    <a href="mailto:sales@tritoncapitalinc.com" class="cta-btn">View Full Details</a>
+    <div class="bc-note">416-540-2113 · sales@tritoncapitalinc.com</div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <!-- AGENTS -->
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Jerry Celenza</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Andrew Celenza</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:acelenza@tritoncapitalinc.com">acelenza@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Michael Celenza</div>
+      <div class="role">SALES REPRESENTATIVE</div>
+      <div class="contact-line">+1 (647) 916-2484<br><a href="mailto:mcelenza@tritoncapitalinc.com">mcelenza@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="company">TRITON CAPITAL INC., BROKERAGE</div>
+    <div class="stats-line">10473 Islington Ave #204, Kleinburg ON L0J 1C0 &nbsp;·&nbsp; 40+ Years &nbsp;·&nbsp; $4B+ Sold &nbsp;·&nbsp; RE/MAX Diamond &nbsp;·&nbsp; Chairman's Club &nbsp;·&nbsp; Top 100 Canada</div>
+    <div class="legal">All information and projections are for illustration only. Not guaranteed. Not financial, legal or investment advice. Not intended to solicit individuals currently under contract with another brokerage. <a href="">Unsubscribe</a></div>
+  </div>
+
+</div>
+
+</body>
+</html>

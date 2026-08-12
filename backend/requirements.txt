@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy
+python-multipart
+pypdf
+pymupdf
+Pillow
+aiofiles
+requests

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Market Intelligence Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-mid:#8f8a80;
+    --grey-light:#a19c94;
+    --grey-pale:#d7d2c5;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+    --shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{ width:100%; max-width:680px; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(22,21,19,0.10); }
+
+  .topbar{ padding:26px 40px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--hairline); }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; }
+
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); }
+
+  .hero{ padding:40px 40px 30px; text-align:center; }
+  .h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:30px; line-height:1.28; color:var(--ink); margin-bottom:20px; }
+  .h1 .accent{ color:var(--gold); }
+  .intro{ color:var(--grey); font-size:14px; line-height:1.85; max-width:540px; margin:0 auto 22px; }
+  .meta{ font-size:10.5px; letter-spacing:1.2px; color:var(--grey-light); text-transform:uppercase; font-weight:600; }
+
+  .kpis{ display:flex; gap:10px; padding:26px 40px 6px; }
+  .kpi{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:16px 12px; text-align:center; box-shadow:var(--shadow); }
+  .kpi-label{ font-size:8.5px; letter-spacing:0.7px; color:var(--grey-light); font-weight:600; text-transform:uppercase; margin-bottom:10px; line-height:1.4; }
+  .kpi-value{ font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+  .kpi-sub{ font-size:9px; color:var(--grey); line-height:1.4; }
+
+  .part-wrap{ padding:0 40px; margin-top:44px; text-align:center; }
+  .part-wrap .pill{ margin-bottom:16px; }
+  .part-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; line-height:1.3; color:var(--ink); margin-bottom:4px; }
+  .part-sub{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--gold); margin-bottom:18px; }
+  .part-intro{ font-size:13px; line-height:1.75; color:var(--grey); border-left:2px solid var(--gold); padding-left:16px; margin:0 auto 6px; max-width:520px; text-align:left; }
+
+  .data-eyebrow{ font-size:9.5px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:14px; }
+
+  .bullets{ padding:24px 40px 0; }
+  .bullets ul{ list-style:none; }
+  .bullets li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:13px; }
+  .bullets li:last-child{ margin-bottom:0; }
+  .bullets li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .bullets li b{ color:var(--ink); font-weight:700; }
+
+  .chart-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 20px 16px; margin:24px 40px 0; box-shadow:var(--shadow); }
+  .chart-title{ font-size:11px; letter-spacing:0.3px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .chart-caption{ font-size:9.5px; color:var(--grey-light); margin-bottom:16px; }
+  .legend{ display:flex; gap:18px; font-size:9.5px; color:var(--grey); margin-bottom:10px; flex-wrap:wrap; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .stat-dark-row{ display:flex; gap:10px; padding:24px 40px 0; }
+  .stat-dark{ flex:1; background:var(--ink); border-radius:var(--radius-sm); padding:18px 14px; text-align:center; }
+  .stat-dark .val{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--gold-light); margin-bottom:6px; letter-spacing:-0.2px; }
+  .stat-dark .lbl{ font-size:9px; color:#cfc9bc; line-height:1.5; }
+
+  .callout{ margin:24px 40px 0; background:var(--gold-tint); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:18px 20px; font-size:12.5px; line-height:1.75; color:var(--grey); }
+  .callout b{ color:var(--ink); }
+
+  .verdict{ margin:28px 40px 0; background:var(--ink); border-radius:var(--radius); padding:22px 24px; color:#e8e4da; font-size:12.5px; line-height:1.7; }
+  .verdict b{ color:var(--gold-light); }
+  .verdict i{ color:#e8e4da; }
+
+  hr.div{ border:none; border-top:1px solid var(--hairline); margin:40px 40px; }
+
+  .segments{ padding:0 40px; display:flex; flex-direction:column; gap:14px; }
+  .segment{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 22px; box-shadow:var(--shadow); }
+  .segment-title{ display:inline-flex; font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); margin-bottom:14px; }
+  .segment ul{ list-style:none; }
+  .segment li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:12px; }
+  .segment li:last-child{ margin-bottom:0; }
+  .segment li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .segment li b{ color:var(--ink); font-weight:700; }
+
+  .contact{ margin:38px 40px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:30px 26px 24px; text-align:center; box-shadow:var(--shadow); }
+  .contact-list{ text-align:left; max-width:520px; margin:0 auto 22px; }
+  .contact-list ul{ list-style:none; }
+  .contact-list li{ position:relative; padding-left:20px; font-size:12.5px; line-height:1.7; color:var(--grey); margin-bottom:11px; }
+  .contact-list li:last-child{ margin-bottom:0; }
+  .contact-list li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .contact-list li b{ color:var(--ink); font-weight:700; }
+  .contact-cta{ padding-top:20px; border-top:1px solid var(--hairline); font-size:11px; color:var(--grey-light); }
+  .contact-cta a{ color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold); }
+
+  .forward{ text-align:center; padding:30px 40px; color:var(--grey-light); font-size:11px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  .signatures{ display:flex; gap:12px; padding:0 40px; }
+  .sig{ flex:1; display:flex; flex-direction:column; align-items:center; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:24px 10px 20px; font-size:11px; line-height:1.7; color:var(--grey); text-align:center; box-shadow:var(--shadow); }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9.5px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9.5px; }
+
+  .footer{ padding:0; }
+  .footer-top{ padding:30px 40px 24px; text-align:center; border-top:1px solid var(--hairline); }
+  .footer-top .company{ font-family:'Cormorant Garamond',serif; color:var(--ink); font-size:17px; font-weight:600; margin-bottom:8px; }
+  .footer-top .addr{ color:var(--grey); font-size:10.5px; margin-bottom:14px; }
+  .footer-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer-badge{ font-size:9px; letter-spacing:0.5px; font-weight:600; color:var(--gold); background:var(--gold-tint); padding:5px 12px; border-radius:var(--radius-pill); }
+  .footer-bottom{ background:var(--ink); padding:16px 40px; text-align:center; }
+  .footer-bottom .legal{ color:#a19c94; font-size:8.5px; line-height:1.7; max-width:460px; margin:0 auto; }
+  .footer-bottom .legal a{ color:#c9c4b8; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">MARKET INTELLIGENCE REPORT</div>
+  </div>
+
+  
+  <div class="hero">
+    <div class="h1">The <span class='accent'>Rising Allure</span> of Country Homes</div>
+    <p class="intro">As interest rates hold steady at 2.25%, the country home market is seeing a fascinating dynamic. Despite a 6% decline in sales, the desire for second residences continues to grow, particularly among those seeking serene lakefront properties.</p>
+    <div class="meta">July 23, 2026 · Triton Capital Inc. · Kleinburg, Ontario</div>
+  </div>
+  
+
+  
+  <div class="kpis">
+    
+    <div class="kpi"><div class="kpi-label">Interest Rate</div><div class="kpi-value">2.25%</div><div class="kpi-sub">Current rate held by Bank of Canada</div></div>
+    
+    <div class="kpi"><div class="kpi-label">Sales Change</div><div class="kpi-value">-6%</div><div class="kpi-sub">Decrease in country home sales</div></div>
+    
+    <div class="kpi"><div class="kpi-label">Average Price Increase</div><div class="kpi-value">$15,000</div><div class="kpi-sub">Rise in average price of second residences</div></div>
+    
+    <div class="kpi"><div class="kpi-label">Lakefront Preference</div><div class="kpi-value">67%</div><div class="kpi-sub">Percentage of buyers preferring lakefront properties</div></div>
+    
+  </div>
+  
+
+  
+  <div class="part-wrap">
+    <div class="pill">MARKET DYNAMICS</div>
+    <div class="part-title">Current Trends in Country Homes</div>
+    <div class="part-sub"><i>Understanding buyer motivations</i></div>
+    <p class="part-intro">The current real estate landscape shows a complex interplay of buyer hesitance and rising prices, particularly in the realm of country homes.</p>
+  </div>
+
+  
+    
+    <div class="bullets">
+      <div class="data-eyebrow">WHAT THE DATA SHOWS</div>
+      <ul>
+        
+        <li><b>Interest rates steady:</b> The Bank of Canada maintains a rate of 2.25%, creating a stable borrowing environment.</li>
+        
+        <li><b>Buyer hesitation:</b> A noticeable 6% decline in sales indicates caution among potential buyers.</li>
+        
+        <li><b>Price rise:</b> The average price of second residences has increased by $15,000, signaling ongoing demand despite sales dip.</li>
+        
+      </ul>
+    </div>
+    
+    
+  
+  
+  <div class="part-wrap">
+    <div class="pill">BUYER INSIGHTS</div>
+    <div class="part-title">What Are Buyers Looking For?</div>
+    <div class="part-sub"><i>Key preferences in the market</i></div>
+    <p class="part-intro">Today’s buyers are increasingly drawn to properties that offer tranquility and natural beauty, with a significant preference for lakefront locations.</p>
+  </div>
+
+  
+    
+    <div class="stat-dark-row">
+      
+      <div class="stat-dark"><div class="val">67%</div><div class="lbl">Prefer lakefront properties</div></div>
+      
+      <div class="stat-dark"><div class="val">50%</div><div class="lbl">Capital gains tax on secondary properties</div></div>
+      
+      <div class="stat-dark"><div class="val">33%</div><div class="lbl">Unaware of capital gains tax implications</div></div>
+      
+    </div>
+    
+    
+  
+  
+  <div class="part-wrap">
+    <div class="pill">DEVELOPER CHALLENGES</div>
+    <div class="part-title">Rising Costs in Construction</div>
+    <div class="part-sub"><i>Impact on new developments</i></div>
+    <p class="part-intro">For developers, the increasing costs of construction are a hurdle that complicates the landscape, impacting project feasibility and timelines.</p>
+  </div>
+
+  
+    
+    <div class="callout">
+      <b>Construction costs rising:</b> As material expenses escalate, developers are forced to reassess project budgets, potentially affecting housing supply.
+    </div>
+    
+    
+  
+  
+  <div class="part-wrap">
+    <div class="pill">SELLER STRATEGIES</div>
+    <div class="part-title">Navigating a Soft Demand Market</div>
+    <div class="part-sub"><i>Tips for sellers</i></div>
+    <p class="part-intro">With demand softening, sellers must adopt strategic approaches to attract buyers without compromising on property value.</p>
+  </div>
+
+  
+    
+    <div class="chart-card">
+      <div class="chart-title">Market Composition</div>
+      <div class="chart-caption">Source: Triton Capital Analysis</div>
+      
+      <div class="legend">
+        
+        <span><i style="background:#161513;"></i>Mortgage</span>
+        
+        <span><i style="background:#d4af37;"></i>Consumer</span>
+        
+      </div>
+      
+      <svg viewBox="0 0 300 220" width="100%" height="220">
+      <g transform="translate(150,110)">
+        <circle r="70" fill="none" stroke="#e3ded4" stroke-width="34"/>
+        <circle r="70" fill="none" stroke="#161513" stroke-width="34" stroke-dasharray="110.8 440" stroke-dashoffset="0" transform="rotate(-90)"/>
+        <circle r="70" fill="none" stroke="#d4af37" stroke-width="34" stroke-dasharray="329.0 440" stroke-dashoffset="-110.8" transform="rotate(-90)"/>
+        <text x="0" y="-4" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="24" fill="#161513">74.8%</text>
+        <text x="0" y="16" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="9.5" letter-spacing="0.5" fill="#a19c94">MORTGAGE SHARE</text>
+      </g>
+    </svg>
+    </div>
+    
+    
+  
+  
+
+  
+  <hr class="div">
+  
+  <div class="part-wrap" style="margin-top:0;">
+    <div class="pill">ANALYSIS</div>
+    <div class="part-sub" style="font-size:22px; color:var(--ink);">What This Means — By Who You Are</div>
+  </div>
+
+  <div class="segments" style="margin-top:22px;">
+    
+    <div class="segment">
+      <div class="segment-title">BUYERS</div>
+      <ul>
+        
+        <li><b>Bold strategy:</b> Focus on lakefront properties to capitalize on buyer preferences.</li>
+        
+        <li><b>Investment awareness:</b> Educate potential buyers on capital gains tax to ensure informed decisions.</li>
+        
+        <li><b>Leverage opportunities:</b> Use high leverage to negotiate better purchase terms.</li>
+        
+      </ul>
+    </div>
+    
+    <div class="segment">
+      <div class="segment-title">SELLERS</div>
+      <ul>
+        
+        <li><b>Market readiness:</b> Prepare properties to meet inspection criteria like water quality and septic systems.</li>
+        
+        <li><b>Pricing strategy:</b> Assess market conditions to set competitive prices and attract interest.</li>
+        
+        <li><b>Marketing efforts:</b> Highlight unique features of country homes to stand out in a soft market.</li>
+        
+      </ul>
+    </div>
+    
+    <div class="segment">
+      <div class="segment-title">DEVELOPERS</div>
+      <ul>
+        
+        <li><b>Cost management:</b> Explore cost-effective building methods to offset rising construction costs.</li>
+        
+        <li><b>Market research:</b> Stay informed on buyer preferences to align future developments with demand.</li>
+        
+        <li><b>Collaboration:</b> Partner with local stakeholders to navigate regulatory hurdles effectively.</li>
+        
+      </ul>
+    </div>
+    
+  </div>
+  
+
+  
+  <div class="verdict">
+    <b>Bottom line:</b> The demand for country homes remains resilient despite market challenges. <i>Understanding buyer preferences and market dynamics is essential for success.</i>
+  </div>
+  
+
+  <!-- CONTACT & FOOTER ALWAYS RENDERED -->
+  <div class="contact">
+    <div class="segment-title" style="margin-bottom:22px;">CONTACT US TO RECEIVE</div>
+    <div class="contact-list">
+      <ul>
+        <li><b>Free Property Assessment</b> — pricing opinion + strategy to maximize your value in this market</li>
+        <li><b>Free Financial Health Check Consultation</b> — a personalized session to map your next purchase, investment, or hold decision against current market conditions and plan your next move with clarity</li>
+        <li><b>Access to Off-Market Investment Deals</b> — vetted opportunities before they hit the public market</li>
+        <li><b>Monthly Market Update</b> — prices, inventory, rates, and what it means for your next move</li>
+      </ul>
+    </div>
+    <div class="contact-cta">
+      Email <a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a> or call/text <a href="tel:14165402113">416-540-2113</a> to get started.
+    </div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Jerry Celenza</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Andrew Celenza</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:acelenza@tritoncapitalinc.com">acelenza@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="company">Triton Capital Inc.</div>
+      <div class="addr">10475 Islington Ave #204, Kleinburg ON L0J 1G0 · Brokerage</div>
+      <div class="footer-badges">
+        <span class="footer-badge">40+ Years</span>
+        <span class="footer-badge">$4B+ Sold</span>
+        <span class="footer-badge">RE/MAX Diamond</span>
+        <span class="footer-badge">Chairman's Club</span>
+        <span class="footer-badge">Top 100 Canada</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">© 2026 Triton Capital Inc., Brokerage. All rights reserved. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

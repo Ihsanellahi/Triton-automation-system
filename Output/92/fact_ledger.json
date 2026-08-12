@@ -1,0 +1,80 @@
+[
+  {
+    "field": "kpi_1_value",
+    "claim": "GTA benchmark home price for July 2026",
+    "value": "$934,600",
+    "unit": "$",
+    "period": "July 2026",
+    "source": "WOWA.ca (TRREB data)",
+    "source_passage": "The Greater Toronto Area's benchmark home price for July 2026 was $934,600,down 4.6% year-over-year (YoY) and down 0.7% month-over-month (MoM).",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_2_value",
+    "claim": "GTA average sold price for July 2026",
+    "value": "$1,003,956",
+    "unit": "$",
+    "period": "July 2026",
+    "source": "WOWA.ca (TRREB data)",
+    "source_passage": "The average home sold price in the GTA decreased 4.5% year-over-year to $1,003,956 for July 2026.",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_3_value",
+    "claim": "GTA sales-to-new-listings ratio for July 2026",
+    "value": "41.4%",
+    "unit": "%",
+    "period": "July 2026",
+    "source": "WOWA.ca (TRREB data)",
+    "source_passage": "The GTA's sales-to-new-listings ratio rose to 41.4%, from 39.2% in June 2026 and 34.6% in July 2025.",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_0",
+    "claim": "Months of supply in the GTA for July 2026",
+    "value": "4.4",
+    "unit": "months",
+    "period": "July 2026",
+    "source": "WOWA.ca (TRREB data)",
+    "source_passage": "Months of supply rose from 4.0 in June 2026 to 4.4 in July 2026 because the unadjusted sales count fell seasonally, but it remained below the 4.9 months recorded a year earlier in July 2025.",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_1",
+    "claim": "Active listings in the GTA for July 2026",
+    "value": "26,098",
+    "unit": "",
+    "period": "July 2026",
+    "source": "WOWA.ca (TRREB data)",
+    "source_passage": "Active listings declined to 26,098, down 4.5% from June and 12.1% from a year earlier.",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_2",
+    "claim": "New listings in the GTA for July 2026",
+    "value": "14,484",
+    "unit": "",
+    "period": "July 2026",
+    "source": "WOWA.ca (TRREB data)",
+    "source_passage": "New listings fell much faster, to 14,484, down 16.2% month-over-month and 17.8% year-over-year.",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  }
+]

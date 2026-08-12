@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Market Intelligence Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-mid:#8f8a80;
+    --grey-light:#a19c94;
+    --grey-pale:#d7d2c5;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+    --shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{ width:100%; max-width:680px; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(22,21,19,0.10); }
+
+  .topbar{ padding:26px 40px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--hairline); }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; }
+
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); }
+
+  .hero{ padding:40px 40px 30px; text-align:center; }
+  .h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:30px; line-height:1.28; color:var(--ink); margin-bottom:20px; }
+  .h1 .accent{ color:var(--gold); }
+  .intro{ color:var(--grey); font-size:14px; line-height:1.85; max-width:540px; margin:0 auto 22px; }
+  .meta{ font-size:10.5px; letter-spacing:1.2px; color:var(--grey-light); text-transform:uppercase; font-weight:600; }
+
+  .kpis{ display:flex; gap:10px; padding:26px 40px 6px; }
+  .kpi{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:16px 12px; text-align:center; box-shadow:var(--shadow); }
+  .kpi-label{ font-size:8.5px; letter-spacing:0.7px; color:var(--grey-light); font-weight:600; text-transform:uppercase; margin-bottom:10px; line-height:1.4; }
+  .kpi-value{ font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+  .kpi-sub{ font-size:9px; color:var(--grey); line-height:1.4; }
+
+  .part-wrap{ padding:0 40px; margin-top:44px; text-align:center; }
+  .part-wrap .pill{ margin-bottom:16px; }
+  .part-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; line-height:1.3; color:var(--ink); margin-bottom:4px; }
+  .part-sub{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--gold); margin-bottom:18px; }
+  .part-intro{ font-size:13px; line-height:1.75; color:var(--grey); border-left:2px solid var(--gold); padding-left:16px; margin:0 auto 6px; max-width:520px; text-align:left; }
+
+  .data-eyebrow{ font-size:9.5px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:14px; }
+
+  .bullets{ padding:24px 40px 0; }
+  .bullets ul{ list-style:none; }
+  .bullets li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:13px; }
+  .bullets li:last-child{ margin-bottom:0; }
+  .bullets li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .bullets li b{ color:var(--ink); font-weight:700; }
+
+  .chart-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 20px 16px; margin:24px 40px 0; box-shadow:var(--shadow); }
+  .chart-title{ font-size:11px; letter-spacing:0.3px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .chart-caption{ font-size:9.5px; color:var(--grey-light); margin-bottom:16px; }
+  .legend{ display:flex; gap:18px; font-size:9.5px; color:var(--grey); margin-bottom:10px; flex-wrap:wrap; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .stat-dark-row{ display:flex; gap:10px; padding:24px 40px 0; }
+  .stat-dark{ flex:1; background:var(--ink); border-radius:var(--radius-sm); padding:18px 14px; text-align:center; }
+  .stat-dark .val{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--gold-light); margin-bottom:6px; letter-spacing:-0.2px; }
+  .stat-dark .lbl{ font-size:9px; color:#cfc9bc; line-height:1.5; }
+
+  .callout{ margin:24px 40px 0; background:var(--gold-tint); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:18px 20px; font-size:12.5px; line-height:1.75; color:var(--grey); }
+  .callout b{ color:var(--ink); }
+
+  .verdict{ margin:28px 40px 0; background:var(--ink); border-radius:var(--radius); padding:22px 24px; color:#e8e4da; font-size:12.5px; line-height:1.7; }
+  .verdict b{ color:var(--gold-light); }
+  .verdict i{ color:#e8e4da; }
+
+  hr.div{ border:none; border-top:1px solid var(--hairline); margin:40px 40px; }
+
+  .segments{ padding:0 40px; display:flex; flex-direction:column; gap:14px; }
+  .segment{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 22px; box-shadow:var(--shadow); }
+  .segment-title{ display:inline-flex; font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); margin-bottom:14px; }
+  .segment ul{ list-style:none; }
+  .segment li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:12px; }
+  .segment li:last-child{ margin-bottom:0; }
+  .segment li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .segment li b{ color:var(--ink); font-weight:700; }
+
+  .contact{ margin:38px 40px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:30px 26px 24px; text-align:center; box-shadow:var(--shadow); }
+  .contact-list{ text-align:left; max-width:520px; margin:0 auto 22px; }
+  .contact-list ul{ list-style:none; }
+  .contact-list li{ position:relative; padding-left:20px; font-size:12.5px; line-height:1.7; color:var(--grey); margin-bottom:11px; }
+  .contact-list li:last-child{ margin-bottom:0; }
+  .contact-list li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .contact-list li b{ color:var(--ink); font-weight:700; }
+  .contact-cta{ padding-top:20px; border-top:1px solid var(--hairline); font-size:11px; color:var(--grey-light); }
+  .contact-cta a{ color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold); }
+
+  .forward{ text-align:center; padding:30px 40px; color:var(--grey-light); font-size:11px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  .signatures{ display:flex; gap:12px; padding:0 40px; }
+  .sig{ flex:1; display:flex; flex-direction:column; align-items:center; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:24px 10px 20px; font-size:11px; line-height:1.7; color:var(--grey); text-align:center; box-shadow:var(--shadow); }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9.5px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9.5px; }
+
+  .footer{ padding:0; }
+  .footer-top{ padding:30px 40px 24px; text-align:center; border-top:1px solid var(--hairline); }
+  .footer-top .company{ font-family:'Cormorant Garamond',serif; color:var(--ink); font-size:17px; font-weight:600; margin-bottom:8px; }
+  .footer-top .addr{ color:var(--grey); font-size:10.5px; margin-bottom:14px; }
+  .footer-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer-badge{ font-size:9px; letter-spacing:0.5px; font-weight:600; color:var(--gold); background:var(--gold-tint); padding:5px 12px; border-radius:var(--radius-pill); }
+  .footer-bottom{ background:var(--ink); padding:16px 40px; text-align:center; }
+  .footer-bottom .legal{ color:#a19c94; font-size:8.5px; line-height:1.7; max-width:460px; margin:0 auto; }
+  .footer-bottom .legal a{ color:#c9c4b8; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">MARKET INTELLIGENCE REPORT</div>
+  </div>
+
+  <div class="hero">
+    <div class="h1">Toronto Asking Rents Have Turned - <span class="accent">Bargaining Window Shrinks</span> and tenants face higher all-in bills</div>
+    <p class="intro">Toronto asking rent averages about $2,400/month in mid-2026, roughly 23% above the Canadian average. After 29 months of annual declines the trend flipped to three straight monthly increases. Incentives that doubled in 2024-25 and stayed widespread are now waning.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-label">Average monthly asking rent (Toronto, 2026)</div><div class="kpi-value">$2,400</div><div class="kpi-sub">Mid-2026 average asking rent from Rentdigi verified listings.</div></div>
+    <div class="kpi"><div class="kpi-label">Toronto vs Canadian average (mid-2026)</div><div class="kpi-value">23%</div><div class="kpi-sub">Toronto's average is 23% above the national average.</div></div>
+    <div class="kpi"><div class="kpi-label">Share of total housing spend that is rent</div><div class="kpi-value">80-85%</div><div class="kpi-sub">Rent accounts for roughly 80-85% of total housing costs.</div></div>
+  </div>
+
+  <!-- ===================== PART ONE ===================== -->
+  <div class="part-wrap">
+    <div class="pill">AFFORDABILITY SPLIT</div>
+    <div class="part-title">Downtown premiums vs Scarborough savings create a $500–$800 trade-off</div>
+  </div>
+
+  <div class="bullets">
+    <div class="data-eyebrow">SAVINGS UP TO $800/MONTH</div>
+    <ul>
+      
+      <li><b>Toronto's average asking rent is about $2,400 per month in 2026.</b> That figure is the Rentdigi-reported mid-2026 baseline for comparing affordability across the city.</li>
+      
+      <li><b>A one-bedroom typically runs $1,950–$2,400 in Toronto.</b> Those asking ranges come from live verified listings tracked in July 2026.</li>
+      
+      <li><b>Two-bedroom asking rents sit at $2,500–$2,900.</b> Two-bed ranges push many households toward smaller units or outer neighborhoods.</li>
+      
+      <li><b>Scarborough and north Etobicoke offer one-bedrooms from $1,700–$2,000.</b> The report notes these locations typically save renters roughly $500–$800 a month versus downtown.</li>
+      
+      <li><b>Rents reversed after 29 months of declines to three months of increases by June 2026.</b> Annual declines narrowed to under 2%, signaling the discount phase may be ending.</li>
+      
+    </ul>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Typical asking-rent ranges by unit type: studios to 3-beds (low vs high)</div>
+    <div class="chart-caption">Source: Rentdigi Rent Index, verified listings (July 2026).</div>
+    
+    <div class="legend"><span><i style="background:#161513;"></i>Low end</span><span><i style="background:#d4af37;"></i>High end</span></div>
+    
+    <svg viewBox="0 0 620 200" width="100%" height="200">
+<line x1="50.0" y1="166" x2="610" y2="166" stroke="#161513" stroke-width="1.5"/>
+<rect x="88.8" y="106.2" width="28.0" height="59.8" fill="#161513"/>
+<text x="102.8" y="100.2" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$1,600</text>
+<rect x="120.8" y="96.9" width="28.0" height="69.1" fill="#d4af37"/>
+<text x="134.8" y="90.9" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$1,850</text>
+<text x="118.8" y="188" text-anchor="middle" font-family="Montserrat" font-size="10.5" fill="#6b6763">Studio</text>
+<rect x="226.2" y="93.1" width="28.0" height="72.9" fill="#161513"/>
+<text x="240.2" y="87.1" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$1,950</text>
+<rect x="258.2" y="76.3" width="28.0" height="89.7" fill="#d4af37"/>
+<text x="272.2" y="70.3" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$2,400</text>
+<text x="256.2" y="188" text-anchor="middle" font-family="Montserrat" font-size="10.5" fill="#6b6763">1-bed</text>
+<rect x="363.8" y="72.6" width="28.0" height="93.4" fill="#161513"/>
+<text x="377.8" y="66.6" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$2,500</text>
+<rect x="395.8" y="57.6" width="28.0" height="108.4" fill="#d4af37"/>
+<text x="409.8" y="51.6" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$2,900</text>
+<text x="393.8" y="188" text-anchor="middle" font-family="Montserrat" font-size="10.5" fill="#6b6763">2-bed</text>
+<rect x="501.2" y="42.7" width="28.0" height="123.3" fill="#161513"/>
+<text x="515.2" y="36.7" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$3,300</text>
+<rect x="533.2" y="24.0" width="28.0" height="142.0" fill="#d4af37"/>
+<text x="547.2" y="18.0" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$3,800</text>
+<text x="531.2" y="188" text-anchor="middle" font-family="Montserrat" font-size="10.5" fill="#6b6763">3-bed</text>
+</svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Lower-range one-bedroom by tier: Premium leads at $2,400; Scarborough at $1,700</div>
+    <div class="chart-caption">Based on the lower end of reported 1-bedroom ranges (Rentdigi, July 2026).</div>
+    
+    <svg viewBox="0 0 620 152" width="100%" height="152">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Premium</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$2,400</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Strong value</text>
+<rect x="130.0" y="45" width="376.2" height="18" fill="#8f8a80"/>
+<text x="514.2" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$2,100</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Best value</text>
+<rect x="130.0" y="77" width="304.6" height="18" fill="#8f8a80"/>
+<text x="442.6" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$1,700</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Cheapest</text>
+<rect x="130.0" y="109" width="215.0" height="18" fill="#8f8a80"/>
+<text x="353.0" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$1,200</text>
+</svg>
+  </div>
+
+  <div class="callout">
+    <b>$2,400 average vs $1,700 Scarborough low.</b> That $700 gap explains why many households trade 45–60 minute commutes for monthly savings of $500–$800, shifting demand to transit corridors like Eglinton.
+  </div>
+
+  <div class="stat-dark-row">
+    <div class="stat-dark"><div class="val">$1,950- $2,400</div><div class="lbl">1‑bed typical range</div></div>
+    <div class="stat-dark"><div class="val">$2,500- $2,900</div><div class="lbl">2‑bed typical range</div></div>
+    <div class="stat-dark"><div class="val">2.1%</div><div class="lbl">Ontario 2026 guideline</div></div>
+  </div>
+
+  <!-- ===================== PART TWO ===================== -->
+  <div class="part-wrap">
+    <div class="pill">DISCOUNT TAIL WANE</div>
+    <div class="part-title">How we got here: incentives surged, rents fell, then asking rents rebounded</div>
+    <div class="part-sub">A short chronology from early 2024 incentives to June 2026 asking-rent gains.</div>
+    <p class="part-intro">Early 2024 saw incentive availability begin to climb and it roughly doubled into early 2025. Incentives stayed above 60% through 2025 while rents fell hard across the year. By June 2026 asking rents had risen for three consecutive months and annual declines narrowed to under 2%.</p>
+  </div>
+
+  <!-- ===================== PART THREE ===================== -->
+  <div class="part-wrap">
+    <div class="pill">ALL-IN BURDEN</div>
+    <div class="part-title">Upfront cash and add-ons turn advertised savings into real cost differences</div>
+    <div class="part-sub">Utilities, insurance, first+last month and temporary concessions shape net outcome.</div>
+  </div>
+
+  <div class="bullets">
+    <div class="data-eyebrow">HIDDEN COSTS COMPOUND</div>
+    <ul>
+      
+      <li><b>Rent is roughly 80–85% of what you'll actually spend on housing.</b> Utilities, insurance and other add-ons mean advertised rent understates monthly commitments.</li>
+      
+      <li><b>Utilities and internet commonly add $150–$350 per month.</b> That converts a $2,100 advertised one-bedroom into a $2,250–$2,450 monthly expense when combined with typical fees.</li>
+      
+      <li><b>Tenant insurance typically costs $20–$40 per month.</b> Many leases require it, and it adds directly to the all-in monthly amount.</li>
+      
+      <li><b>First and last month's rent doubles initial cash required to move in.</b> A $2,100 one-bedroom normally needs $4,200 before keys are handed over.</li>
+      
+      <li><b>Incentives availability roughly doubled between early 2024 and early 2025 and stayed above 60%.</b> Two months free was the most common single offer, and concessions are the main remaining lever to lower effective cost.</li>
+      
+    </ul>
+  </div>
+
+  <div style="display:flex; gap:12px; padding:24px 40px 0;">
+    <div class="chart-card" style="margin:0; flex:1;">
+      <div class="chart-title">Monthly savings vs Premium one-bedroom (using lower-range values)</div>
+      <div class="chart-caption">Savings measured from the lower end of each tier's 1-bedroom range versus Premium lower bound ($2,400).</div>
+      
+      <svg viewBox="0 0 300 170" width="100%" height="170">
+<line x1="183.0" y1="4" x2="183.0" y2="154" stroke="#c9c4b8"/>
+<rect x="183.0" y="14" width="0.0" height="14" fill="#161513"/>
+<rect x="183.0" y="48" width="19.8" height="14" fill="#161513"/>
+<rect x="183.0" y="82" width="46.1" height="14" fill="#d4af37"/>
+<rect x="183.0" y="116" width="79.0" height="14" fill="#161513"/>
+<text x="70.0" y="24" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Premium</text>
+<text x="189.0" y="25" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$0</text>
+<text x="70.0" y="58" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Strong value</text>
+<text x="208.8" y="59" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+$300</text>
+<text x="70.0" y="92" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Best value</text>
+<text x="235.1" y="93" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+$700</text>
+<text x="70.0" y="126" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Cheapest</text>
+<text x="268.0" y="127" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+$1,200</text>
+<line x1="0" y1="154" x2="300" y2="154" stroke="#e3ded4"/>
+</svg>
+    </div>
+    <div class="chart-card" style="margin:0; flex:1;">
+      <div class="chart-title">Monthly add-ons as percent of average rent ($2,400): utilities 6.25–14.58% vs insurance 0.83–1.67%</div>
+      <div class="chart-caption">Derived: add-on monthly ranges divided by $2,400 average asking rent (Rentdigi reported add-on ranges, July 2026).</div>
+      
+      <div class="legend"><span><i style="background:#161513;"></i>Low</span><span><i style="background:#d4af37;"></i>High</span></div>
+      
+      <svg viewBox="0 0 300 126" width="100%" height="126">
+<text x="68.0" y="27.5" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">Utilities</text>
+<rect x="76.0" y="10.0" width="78.0" height="12" fill="#161513"/>
+<text x="160.0" y="20.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">6.25%</text>
+<rect x="76.0" y="25.0" width="182.0" height="12" fill="#d4af37"/>
+<text x="264.0" y="35.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">14.58%</text>
+<text x="68.0" y="68.5" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">Insurance</text>
+<rect x="76.0" y="51.0" width="10.4" height="12" fill="#161513"/>
+<text x="92.4" y="61.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">0.83%</text>
+<rect x="76.0" y="66.0" width="20.8" height="12" fill="#d4af37"/>
+<text x="102.8" y="76.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">1.67%</text>
+<rect x="76.0" y="103.0" width="9" height="9" fill="#161513"/>
+<text x="90.0" y="112.0" font-family="Montserrat" font-size="10" fill="#6b6763">Low</text>
+<rect x="143.7" y="103.0" width="9" height="9" fill="#d4af37"/>
+<text x="157.7" y="112.0" font-family="Montserrat" font-size="10" fill="#6b6763">High</text>
+</svg>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>Utilities $150–$350 and insurance $20–$40 materially change monthly affordability.</b> A $2,100 listing commonly becomes a $2,350–$2,450 monthly commitment once add-ons are counted, and upfront first+last month costs magnify short-term cash strain.
+  </div>
+
+  <!-- ===================== PART FOUR ===================== -->
+  <div class="part-wrap">
+    <div class="pill">BARGAINING WINDOW CLOSING</div>
+    <div class="part-title">What happens next: fading concessions point to tighter pricing ahead</div>
+    <div class="part-sub">Watch incentives, asking-rent direction, and lease occupancy dates for change.</div>
+    <p class="part-intro">If incentive availability retreats while asking rents keep rising, the concession window narrows quickly. Key indicators to watch are incentive share, monthly asking-rent trend, and whether a unit is exempt from the guideline based on its occupancy date. Policy changes around exemptions or a rebound in incentives would reverse the tightening.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">From incentive rise in early 2024 to three-month asking-rent rebound by June 2026 - what follows next</div>
+    <div class="chart-caption">Milestones synthesized from Rentdigi reporting and the Rentdigi Rent Index (July 2026).</div>
+    
+    <svg viewBox="0 0 620 300" width="100%" height="300">
+<line x1="34.0" y1="20" x2="34.0" y2="276" stroke="#d4af37" stroke-width="2"/>
+<circle cx="34.0" cy="20" r="6" fill="#161513"/>
+<text x="58.0" y="14" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Early 2024</text>
+<text x="58.0" y="33" font-family="Montserrat" font-size="11" fill="#6b6763">Incentive availability begins to climb</text>
+<circle cx="34.0" cy="84" r="6" fill="#161513"/>
+<text x="58.0" y="78" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Early 2025</text>
+<text x="58.0" y="97" font-family="Montserrat" font-size="11" fill="#6b6763">Incentives roughly doubled and stayed above 60%</text>
+<circle cx="34.0" cy="148" r="6" fill="#161513"/>
+<text x="58.0" y="142" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2025</text>
+<text x="58.0" y="161" font-family="Montserrat" font-size="11" fill="#6b6763">Rents fell hard; Toronto led declines among six largest cities</text>
+<circle cx="34.0" cy="212" r="6" fill="#161513"/>
+<text x="58.0" y="206" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Early 2026</text>
+<text x="58.0" y="225" font-family="Montserrat" font-size="11" fill="#6b6763">29 straight months of annual rent declines</text>
+<circle cx="34.0" cy="276" r="7" fill="#d4af37"/>
+<text x="58.0" y="270" font-family="Montserrat" font-weight="800" font-size="13" fill="#d4af37">June 2026</text>
+<text x="58.0" y="289" font-family="Montserrat" font-size="11" fill="#6b6763">Three consecutive monthly asking-rent increases; annual declines <2%</text>
+</svg>
+  </div>
+
+  <hr class="div">
+
+  <!-- ===================== ANALYSIS ===================== -->
+  <div class="part-wrap" style="margin-top:0;">
+    <div class="pill">ANALYSIS</div>
+    <div class="part-title">What This Means — By Who You Are</div>
+  </div>
+
+  <div class="segments" style="margin-top:22px;">
+    <div class="segment">
+      <div class="segment-title">BUYERS</div>
+      <ul>
+        <li><b>Include utilities and insurance in affordability tests:</b> Utilities add $150–$350 and insurance $20–$40, turning a $2,100 rent into a $2,350–$2,450 all-in monthly commitment.</li><li><b>Check unit occupancy date for guideline exposure:</b> Units first occupied after Nov 15, 2018 are exempt from the 2.1% guideline, which affects the potential for future rent increases.</li><li><b>Act while concessions remain visible:</b> Incentive availability roughly doubled between early 2024 and early 2025 and stayed above 60%, so some listings still carry negotiating leverage.</li>
+      </ul>
+    </div>
+
+    <div class="segment">
+      <div class="segment-title">SELLERS</div>
+      <ul>
+        <li><b>Know which units are guideline-exempt:</b> The 2026 guideline is 2.1% and applies only to units first occupied on or before Nov 15, 2018; newer units can be repriced without that limit.</li><li><b>Do not request illegal security deposits:</b> Ontario allows only first and last months' rent plus a refundable key deposit; damage or cleaning deposits are unlawful.</li><li><b>Use temporary concessions tactically:</b> Purpose-built listings saw incentives top 60% in 2024-25, suggesting short-term offers remain an effective absorption tool in segments with excess supply.</li>
+      </ul>
+    </div>
+
+    <div class="segment">
+      <div class="segment-title">DEVELOPERS</div>
+      <ul>
+        <li><b>Price new units knowing they are guideline-exempt:</b> Units first occupied after Nov 15, 2018 are not subject to the 2.1% guideline, giving initial-pricing flexibility for new supply.</li><li><b>Target transit corridors for faster rent catch-up:</b> Construction concentrated along the Eglinton Crosstown corridor is seeing rents converge toward transit value.</li><li><b>Plan for temporary incentive programs:</b> Incentives roughly doubled between early 2024 and early 2025 and often exceeded 60% availability, so short-term concessions may be necessary for absorption.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <b>Bottom line:</b> Toronto's asking rents average $2,400/month in mid-2026 - 23% above the Canadian average - and after 29 months of declines have recorded three straight monthly increases while incentives that doubled in 2024-25 and stayed above 60% are now receding, which narrows bargaining leverage as utilities ($150–$350) and insurance ($20–$40) keep all-in costs materially higher. <i>Absent a renewed surge in incentives or a policy change on guideline exemptions, expect fewer broadly available concessions and tighter pricing pressure over the coming months.</i>
+  </div>
+
+  <!-- ===================== CONTACT ===================== -->
+  <div class="contact">
+    <div class="segment-title" style="margin-bottom:22px;">CONTACT US TO RECEIVE</div>
+    <div class="contact-list">
+      <ul>
+        <li><b>Free Property Assessment</b> — pricing opinion + strategy to maximize your value in this market</li>
+        <li><b>Free Financial Health Check Consultation</b> — a personalized one-on-one video call to assess your current and future goals and set a clear investment roadmap tailored to your goals and portfolio</li>
+        <li><b>Access to Off-Market Investment Deals</b> — vetted opportunities before they hit the public market</li>
+        <li><b>Monthly Market Update</b> — prices, inventory, rates, and what it means for your next move</li>
+      </ul>
+    </div>
+    <div class="contact-cta">
+      Email <a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a> or call/text <a href="tel:14165402113">416-540-2113</a> to get started.
+    </div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Jerry Celenza</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Andrew Celenza</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:acelenza@tritoncapitalinc.com">acelenza@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="company">Triton Capital Inc.</div>
+      <div class="addr" style="margin-bottom:4px;">10475 Islington Ave #204, Kleinburg ON L0J 1G0 · Brokerage</div>
+      <div class="addr">Market Intelligence Report · Published August 12, 2026</div>
+      <div class="footer-badges">
+        <span class="footer-badge">40+ Years</span>
+        <span class="footer-badge">$4B+ Sold</span>
+        <span class="footer-badge">RE/MAX Diamond</span>
+        <span class="footer-badge">Chairman's Club</span>
+        <span class="footer-badge">Top 100 Canada</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">© 2026 Triton Capital Inc., Brokerage. All rights reserved. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

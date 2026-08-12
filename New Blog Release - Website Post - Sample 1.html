@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — GTA Rental Market Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-mid:#8f8a80;
+    --grey-light:#a19c94;
+    --grey-pale:#d7d2c5;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+    --shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{ width:100%; max-width:680px; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(22,21,19,0.10); }
+
+  .topbar{ padding:26px 40px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--hairline); }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; }
+
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); }
+
+  .hero{ padding:40px 40px 30px; text-align:center; }
+  .h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:32px; line-height:1.28; color:var(--ink); margin-bottom:20px; }
+  .h1 .accent{ color:var(--gold); }
+  .intro{ color:var(--grey); font-size:14px; line-height:1.85; max-width:540px; margin:0 auto 22px; }
+  .meta{ font-size:10.5px; letter-spacing:1.2px; color:var(--grey-light); text-transform:uppercase; font-weight:600; }
+
+  .kpis{ display:flex; gap:10px; padding:26px 40px 6px; }
+  .kpi{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:16px 12px; text-align:center; box-shadow:var(--shadow); }
+  .kpi-label{ font-size:8.5px; letter-spacing:0.7px; color:var(--grey-light); font-weight:600; text-transform:uppercase; margin-bottom:10px; line-height:1.4; }
+  .kpi-value{ font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+  .kpi-sub{ font-size:9px; color:var(--grey); line-height:1.4; }
+
+  .part-wrap{ padding:0 40px; margin-top:44px; text-align:center; }
+  .part-wrap .pill{ margin-bottom:16px; }
+  .part-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; line-height:1.3; color:var(--ink); margin-bottom:4px; }
+  .part-sub{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--gold); margin-bottom:18px; }
+  .part-intro{ font-size:13px; line-height:1.75; color:var(--grey); border-left:2px solid var(--gold); padding-left:16px; margin:0 auto 6px; max-width:520px; text-align:left; }
+
+  .data-eyebrow{ font-size:9.5px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:14px; }
+
+  .bullets{ padding:24px 40px 0; }
+  .bullets ul{ list-style:none; }
+  .bullets li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:13px; }
+  .bullets li:last-child{ margin-bottom:0; }
+  .bullets li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .bullets li b{ color:var(--ink); font-weight:700; }
+
+  .chart-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 20px 16px; margin:24px 40px 0; box-shadow:var(--shadow); }
+  .chart-title{ font-size:11px; letter-spacing:0.3px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .chart-caption{ font-size:9.5px; color:var(--grey-light); margin-bottom:16px; }
+  .legend{ display:flex; gap:18px; font-size:9.5px; color:var(--grey); margin-bottom:10px; flex-wrap:wrap; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .stat-dark-row{ display:flex; gap:10px; padding:24px 40px 0; }
+  .stat-dark{ flex:1; background:var(--ink); border-radius:var(--radius-sm); padding:18px 14px; text-align:center; }
+  .stat-dark .val{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--gold-light); margin-bottom:6px; letter-spacing:-0.2px; }
+  .stat-dark .lbl{ font-size:9px; color:#cfc9bc; line-height:1.5; }
+
+  .table-wrap{ padding:24px 40px 0; }
+  .table-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+  table{ width:100%; border-collapse:collapse; font-size:10.5px; }
+  th{ text-align:left; font-size:8.5px; letter-spacing:0.5px; color:#ffffff; background:var(--ink); padding:10px 12px; text-transform:uppercase; font-weight:700; }
+  th:last-child{ text-align:right; }
+  td{ padding:9px 12px; border-bottom:1px solid var(--hairline); color:var(--grey); }
+  td:last-child{ text-align:right; font-weight:700; color:var(--ink); }
+  tr:last-child td{ border-bottom:none; }
+  tr.total td{ font-weight:700; color:var(--ink); background:var(--gold-tint); padding-top:11px; padding-bottom:11px; }
+
+  .verdict{ margin:28px 40px 0; background:var(--ink); border-radius:var(--radius); padding:22px 24px; color:#e8e4da; font-size:12.5px; line-height:1.7; }
+  .verdict b{ color:var(--gold-light); }
+  .verdict i{ color:#e8e4da; }
+
+  hr.div{ border:none; border-top:1px solid var(--hairline); margin:40px 40px; }
+
+  .segments{ padding:0 40px; display:flex; flex-direction:column; gap:14px; }
+  .segment{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 22px; box-shadow:var(--shadow); }
+  .segment-title{ display:inline-flex; font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); margin-bottom:14px; }
+  .segment ul{ list-style:none; }
+  .segment li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:12px; }
+  .segment li:last-child{ margin-bottom:0; }
+  .segment li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .segment li b{ color:var(--ink); font-weight:700; }
+
+  .contact{ margin:38px 40px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:30px 26px 24px; text-align:center; box-shadow:var(--shadow); }
+  .contact-list{ text-align:left; max-width:520px; margin:0 auto 22px; }
+  .contact-list ul{ list-style:none; }
+  .contact-list li{ position:relative; padding-left:20px; font-size:12.5px; line-height:1.7; color:var(--grey); margin-bottom:11px; }
+  .contact-list li:last-child{ margin-bottom:0; }
+  .contact-list li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .contact-list li b{ color:var(--ink); font-weight:700; }
+  .contact-cta{ padding-top:20px; border-top:1px solid var(--hairline); font-size:11px; color:var(--grey-light); }
+  .contact-cta a{ color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold); }
+
+  .forward{ text-align:center; padding:30px 40px; color:var(--grey-light); font-size:11px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  .signatures{ display:flex; gap:12px; padding:0 40px; }
+  .sig{ flex:1; display:flex; flex-direction:column; align-items:center; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:24px 10px 20px; font-size:11px; line-height:1.7; color:var(--grey); text-align:center; box-shadow:var(--shadow); }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:15px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9px; }
+
+  .footer{ padding:0; }
+  .footer-top{ padding:30px 40px 24px; text-align:center; border-top:1px solid var(--hairline); }
+  .footer-top .company{ font-family:'Cormorant Garamond',serif; color:var(--ink); font-size:17px; font-weight:600; margin-bottom:8px; }
+  .footer-top .addr{ color:var(--grey); font-size:10.5px; margin-bottom:14px; }
+  .footer-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer-badge{ font-size:9px; letter-spacing:0.5px; font-weight:600; color:var(--gold); background:var(--gold-tint); padding:5px 12px; border-radius:var(--radius-pill); }
+  .footer-bottom{ background:var(--ink); padding:16px 40px; text-align:center; }
+  .footer-bottom .legal{ color:#a19c94; font-size:8.5px; line-height:1.7; max-width:460px; margin:0 auto; }
+  .footer-bottom .legal a{ color:#c9c4b8; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">GTA RENTAL MARKET REPORT<br>MAY 2026</div>
+  </div>
+
+  <div class="hero">
+    <div class="h1">GTA Rents Are <span class="accent">Quietly Fracturing.</span><br>Here's What the Numbers Actually Say.</div>
+    <p class="intro">On the surface, asking rents look stable. Dig into the data and a more unsettling story emerges: condo rents bleeding 13% from peak, units shrinking year-over-year to disguise PSF erosion, and free-rent incentives papering over demand gaps that won't close on their own.</p>
+    <div class="meta">May 2026 · Triton Capital Inc. · Based on GTA PBR &amp; Condo Listing Data 2022–2026</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-label">Condo Rent From Peak</div><div class="kpi-value">−13%</div><div class="kpi-sub">$3,044 → $2,636/mo</div></div>
+    <div class="kpi"><div class="kpi-label">PBR PSF Premium vs. Condos</div><div class="kpi-value">+9%</div><div class="kpi-sub">$4.48 vs. $4.06 psf</div></div>
+    <div class="kpi"><div class="kpi-label">Median Suite Shrinkage</div><div class="kpi-value">−112 sf</div><div class="kpi-sub">783 sf → 671 sf since 2022</div></div>
+    <div class="kpi"><div class="kpi-label">GTA Rent Growth (2 Yrs)</div><div class="kpi-value">$9</div><div class="kpi-sub">$3,148 (2024) → $3,157 (2026)</div></div>
+  </div>
+
+  <!-- ===================== PART ONE ===================== -->
+  <div class="part-wrap">
+    <div class="pill">PART ONE — THE CONDO RENTAL BLOODBATH</div>
+    <div class="part-title">Condo Investors Are Losing the Rent War.</div>
+    <div class="part-sub">Purpose-Built Is Winning It.</div>
+    <p class="part-intro">The split between investor-owned condos and purpose-built rentals is no longer a rounding error — it's a structural divergence with real consequences for every landlord in the GTA.</p>
+  </div>
+
+  <div class="bullets">
+    <div class="data-eyebrow">KEY DATA POINTS — CONDO VS. PBR</div>
+    <ul>
+      <li><b>Condo asking rents peaked at $3,044/month in 2023</b> and have declined every year since, hitting $2,636 in early 2026 — a drop of $408/month (−13.4%) in three years.</li>
+      <li>On a PSF basis, condos sit at $4.06 — <b>down from a peak of $4.27 in 2023</b> as supply pressure compresses margins.</li>
+      <li><b>Purpose-built rents have held in a tight $3,104–$3,367 band</b> since 2022, landing at $3,163 in early 2026 — demonstrating structural resilience the condo segment simply cannot match.</li>
+      <li>PBR PSF has actually climbed from $4.01 in 2022 to $4.48 today — while condo PSF has slipped. <b>The PBR premium over condos stands at 9% PSF</b> from 2023 to 2026.</li>
+      <li>Institutional operators are winning on amenities, professional leasing, and concessions that <b>individual condo investors structurally cannot replicate at scale.</b></li>
+    </ul>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Average Asking Rent — Condo vs. Purpose-Built Rental (2022–2026)</div>
+    <div class="chart-caption">GTA buildings completed since 2022 · Source: Multiple listing sources</div>
+    <div class="legend"><span><i style="background:var(--grey-mid);"></i>Condo Apartment</span><span><i style="background:var(--gold);"></i>Purpose-Built Rental</span></div>
+    <svg viewBox="0 0 620 210" width="100%" height="210">
+      <g font-family="Montserrat" font-size="9" fill="#a19c94" text-anchor="end">
+        <text x="48" y="14">$3,600</text><text x="48" y="56">$3,200</text><text x="48" y="98">$2,800</text><text x="48" y="140">$2,400</text>
+      </g>
+      <g stroke="#e3ded4"><line x1="52" y1="10" x2="612" y2="10"/><line x1="52" y1="52" x2="612" y2="52"/><line x1="52" y1="94" x2="612" y2="94"/><line x1="52" y1="136" x2="612" y2="136"/></g>
+      <line x1="52" y1="180" x2="612" y2="180" stroke="#161513" stroke-width="1"/>
+      <g>
+        <rect x="62" y="70" width="22" height="110" fill="#8f8a80"/><text x="73" y="65" text-anchor="middle" font-family="Montserrat" font-size="8" fill="#6b6763">$3,020</text>
+        <rect x="87" y="61" width="22" height="119" fill="#d4af37"/><text x="98" y="56" text-anchor="middle" font-family="Montserrat" font-size="8" fill="#a3823f" font-weight="700">$3,104</text>
+        <rect x="152" y="60" width="22" height="120" fill="#8f8a80"/><text x="163" y="55" text-anchor="middle" font-family="Montserrat" font-size="8" fill="#6b6763">$3,044</text>
+        <rect x="177" y="28" width="22" height="152" fill="#d4af37"/><text x="188" y="23" text-anchor="middle" font-family="Montserrat" font-size="8" fill="#a3823f" font-weight="700">$3,367</text>
+        <rect x="242" y="90" width="22" height="90" fill="#8f8a80"/><text x="253" y="85" text-anchor="middle" font-family="Montserrat" font-size="8" fill="#6b6763">$2,830</text>
+        <rect x="267" y="64" width="22" height="116" fill="#d4af37"/><text x="278" y="59" text-anchor="middle" font-family="Montserrat" font-size="8" fill="#a3823f" font-weight="700">$3,140</text>
+        <rect x="332" y="112" width="22" height="68" fill="#8f8a80"/><text x="343" y="107" text-anchor="middle" font-family="Montserrat" font-size="8" fill="#6b6763">$2,700</text>
+        <rect x="357" y="42" width="22" height="138" fill="#d4af37"/><text x="368" y="37" text-anchor="middle" font-family="Montserrat" font-size="8" fill="#a3823f" font-weight="700">$3,290</text>
+        <rect x="422" y="128" width="22" height="52" fill="#8f8a80"/><text x="433" y="123" text-anchor="middle" font-family="Montserrat" font-size="8" fill="#6b6763">$2,636</text>
+        <rect x="447" y="58" width="22" height="122" fill="#d4af37"/><text x="458" y="53" text-anchor="middle" font-family="Montserrat" font-size="8" fill="#a3823f" font-weight="700">$3,163</text>
+      </g>
+      <g font-family="Montserrat" font-size="9.5" fill="#6b6763" text-anchor="middle">
+        <text x="95" y="198">2022</text><text x="185" y="198">2023</text><text x="275" y="198">2024</text><text x="365" y="198">2025</text><text x="455" y="198">2026</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Average Rent Per-Square-Foot — Condo vs. Purpose-Built Rental (2022–2026)</div>
+    <div class="chart-caption">GTA buildings completed since 2022 · Source: Multiple listing sources</div>
+    <div class="legend"><span><i style="background:var(--grey-mid);"></i>Condo PSF</span><span><i style="background:var(--gold);"></i>PBR PSF</span></div>
+    <svg viewBox="0 0 620 200" width="100%" height="200">
+      <g font-family="Montserrat" font-size="9" fill="#a19c94" text-anchor="end">
+        <text x="48" y="14">$4.90</text><text x="48" y="56">$4.50</text><text x="48" y="98">$4.10</text><text x="48" y="140">$3.70</text>
+      </g>
+      <g stroke="#e3ded4"><line x1="52" y1="10" x2="612" y2="10"/><line x1="52" y1="52" x2="612" y2="52"/><line x1="52" y1="94" x2="612" y2="94"/><line x1="52" y1="136" x2="612" y2="136"/></g>
+      <polyline points="72,150 190,63 310,84 430,56 550,72" fill="none" stroke="#d4af37" stroke-width="2.5"/>
+      <polyline points="72,150 190,92 310,108 430,116 550,120" fill="none" stroke="#8f8a80" stroke-width="2.5"/>
+      <g fill="#d4af37"><circle cx="72" cy="150" r="3.5"/><circle cx="190" cy="63" r="3.5"/><circle cx="310" cy="84" r="3.5"/><circle cx="430" cy="56" r="3.5"/><circle cx="550" cy="72" r="3.5"/></g>
+      <g fill="#8f8a80"><circle cx="72" cy="150" r="3.5"/><circle cx="190" cy="92" r="3.5"/><circle cx="310" cy="108" r="3.5"/><circle cx="430" cy="116" r="3.5"/><circle cx="550" cy="120" r="3.5"/></g>
+      <g font-family="Montserrat" font-size="8" fill="#a3823f" font-weight="700" text-anchor="middle">
+        <text x="72" y="142">$4.01</text><text x="190" y="55">$4.55</text><text x="310" y="76">$4.40</text><text x="430" y="48">$4.61</text><text x="550" y="64">$4.48</text>
+      </g>
+      <g font-family="Montserrat" font-size="8" fill="#6b6763" text-anchor="middle">
+        <text x="72" y="164">$4.01</text><text x="190" y="106">$4.27</text><text x="310" y="122">$4.15</text><text x="430" y="130">$4.08</text><text x="550" y="134">$4.06</text>
+      </g>
+      <g font-family="Montserrat" font-size="9.5" fill="#6b6763" text-anchor="middle">
+        <text x="72" y="188">2022</text><text x="190" y="188">2023</text><text x="310" y="188">2024</text><text x="430" y="188">2025</text><text x="550" y="188">2026</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="verdict">
+    <b>The gap is widening, not closing.</b> As more condo supply arrives, investor landlords are forced to discount asking rents to compete with institutional PBR operators. This is a structural disadvantage — not a temporary softening — and it compounds with every new completion.
+  </div>
+
+  <!-- ===================== PART TWO ===================== -->
+  <div class="part-wrap">
+    <div class="pill">PART TWO — FLAT RENTS, SMALLER UNITS, REAL EROSION</div>
+    <div class="part-title">The Headline Says Rents Are Flat.</div>
+    <div class="part-sub">The Fine Print Says You're Getting Less.</div>
+    <p class="part-intro">Grand total average rent moved from $3,148 in 2024 to just $3,157 in early 2026 — up $9 in two years. That sounds like stability. It isn't.</p>
+  </div>
+
+  <div class="bullets">
+    <div class="data-eyebrow">THE THREE LAYERS OF HIDDEN EROSION</div>
+    <ul>
+      <li><b>Units are shrinking year-over-year.</b> Median suite size fell from 783 sf in 2022 to 684 sf in 2024 to 671 sf in early 2026 — a loss of 112 square feet in four years. Operators are delivering smaller suites to manufacture PSF stability while absolute dollar rents stall.</li>
+      <li><b>Free-rent concessions are now the market standard.</b> Most new GTA projects are offering 1–3 months of free rent. On a $3,157/month unit, 3 months free = a 25% effective discount in year one. The data shown does NOT net these incentives — meaning asking rents overstate what landlords actually receive.</li>
+      <li><b>Bedroom-level data tells a fractured story.</b> 3BR rents fell from $4,946 → $4,457 (the steepest drop in any category). Studios grew from 2% → 8% of all listings. 1BR+Den was the only notable winner, rising from $2,765 → $2,895. The market is bifurcating at the extremes.</li>
+      <li><b>Two-year rent growth of $9</b> — combined with 112 sf of unit shrinkage and 1–3 months of free rent — means the effective value delivered to tenants has actually declined materially since 2022.</li>
+    </ul>
+  </div>
+
+  <div class="stat-dark-row">
+    <div class="stat-dark"><div class="val">−112 sf</div><div class="lbl">Median suite shrinkage since 2022 while PSF held flat</div></div>
+    <div class="stat-dark"><div class="val">~25%</div><div class="lbl">Effective year-one discount with 3 months free on $3,157/mo</div></div>
+    <div class="stat-dark"><div class="val">$9</div><div class="lbl">Total rent growth over 2 full years. Effectively zero.</div></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Average Rent by Bedroom Type</div>
+    <div class="chart-caption">New rentals completed since 2022, GTA</div>
+    <div class="legend"><span><i style="background:var(--grey-pale);"></i>2022</span><span><i style="background:var(--ink);"></i>2024</span><span><i style="background:var(--gold);"></i>2026</span></div>
+    <svg viewBox="0 0 620 230" width="100%" height="230">
+      <g font-family="Montserrat" font-size="11" fill="#a19c94" text-anchor="end">
+        <text x="52" y="14">$5,000</text><text x="52" y="60">$3,750</text><text x="52" y="106">$2,500</text><text x="52" y="152">$1,250</text><text x="52" y="196">$0</text>
+      </g>
+      <g stroke="#e3ded4"><line x1="58" y1="10" x2="612" y2="10"/><line x1="58" y1="56" x2="612" y2="56"/><line x1="58" y1="102" x2="612" y2="102"/><line x1="58" y1="148" x2="612" y2="148"/></g>
+      <line x1="58" y1="194" x2="612" y2="194" stroke="#161513" stroke-width="1.5"/>
+      <g>
+        <rect x="76" y="176" width="16" height="18" fill="#d7d2c5"/><rect x="94" y="170" width="16" height="24" fill="#121110"/><rect x="112" y="173" width="16" height="21" fill="#d4af37"/>
+        <rect x="176" y="164" width="16" height="30" fill="#d7d2c5"/><rect x="194" y="167" width="16" height="27" fill="#121110"/><rect x="212" y="163" width="16" height="31" fill="#d4af37"/>
+        <rect x="276" y="166" width="16" height="28" fill="#d7d2c5"/><rect x="294" y="154" width="16" height="40" fill="#121110"/><rect x="312" y="148" width="16" height="46" fill="#d4af37"/>
+        <rect x="376" y="129" width="16" height="65" fill="#d7d2c5"/><rect x="394" y="127" width="16" height="67" fill="#121110"/><rect x="412" y="124" width="16" height="70" fill="#d4af37"/>
+        <rect x="476" y="102" width="16" height="92" fill="#d7d2c5"/><rect x="494" y="12" width="16" height="182" fill="#121110"/><rect x="512" y="52" width="16" height="142" fill="#d4af37"/>
+      </g>
+      <g font-family="Montserrat" font-size="10.5" fill="#6b6763" font-weight="700" text-anchor="middle">
+        <text x="94" y="167">$1,950</text>
+        <text x="194" y="161">$2,550</text>
+        <text x="294" y="151">$2,830</text>
+        <text x="394" y="124">$3,280</text>
+        <text x="494" y="9">$4,946</text>
+      </g>
+      <g font-family="Montserrat" font-size="11.5" fill="#6b6763" text-anchor="middle">
+        <text x="94" y="212">Studio</text><text x="194" y="212">1BR</text><text x="294" y="212">1BR+Den</text><text x="394" y="212">2BR</text><text x="494" y="212">3BR</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Median Unit Size — Shrinking Every Year</div>
+    <div class="chart-caption">Overall market median in square feet, GTA</div>
+    <svg viewBox="0 0 620 220" width="100%" height="220">
+      <g font-family="Montserrat" font-size="11" fill="#a19c94" text-anchor="end">
+        <text x="52" y="14">850 sf</text><text x="52" y="98">725 sf</text><text x="52" y="182">600 sf</text>
+      </g>
+      <g stroke="#e3ded4"><line x1="58" y1="10" x2="612" y2="10"/><line x1="58" y1="94" x2="612" y2="94"/></g>
+      <line x1="58" y1="178" x2="612" y2="178" stroke="#161513" stroke-width="1.5"/>
+      <rect x="130" y="24" width="100" height="154" fill="#121110"/>
+      <rect x="280" y="98" width="100" height="80" fill="#8f8a80"/>
+      <rect x="430" y="110" width="100" height="68" fill="#d4af37"/>
+      <g font-family="Montserrat" font-size="15" fill="#161513" text-anchor="middle" font-weight="800">
+        <text x="180" y="16">783 sf</text><text x="330" y="90">684 sf</text><text x="480" y="102">671 sf</text>
+      </g>
+      <g font-family="Montserrat" font-size="12" fill="#6b6763" text-anchor="middle"><text x="180" y="196">2022</text><text x="330" y="196">2024</text><text x="480" y="196">2026</text></g>
+    </svg>
+  </div>
+
+  <!-- ===================== PART THREE ===================== -->
+  <div class="part-wrap">
+    <div class="pill">PART THREE — WHAT YOU ACTUALLY GET AT WHAT SIZE</div>
+    <div class="part-title">The Sweet Spots. The Traps.</div>
+    <div class="part-sub">Every Square Foot Has a Price.</div>
+    <p class="part-intro">Not all square footage is priced equally — and the distribution data reveals exactly where the market concentrates supply and where renters quietly pay a premium they never see on a listing sheet.</p>
+  </div>
+
+  <div class="bullets">
+    <div class="data-eyebrow">UNIT SIZE DISTRIBUTION — WHERE SUPPLY IS ACTUALLY CONCENTRATED</div>
+    <ul>
+      <li><b>Studios cluster in the 400–450 sf range.</b> The 450 sf bin accounts for 57% of all studio listings at $2,509/month ($5.51 psf). The 400 sf bin represents 41% at $2,325/month — but commands the highest PSF in the market at $5.63/sf.</li>
+      <li><b>One-bedroom units concentrate in the 500–600 sf range.</b> The 550 sf bin leads at 31% of listings ($2,662/mo · $4.71 psf), followed by the 500 sf bin at 30% ($2,512/mo · $4.77 psf). Together these two bins represent 61% of all 1BR supply.</li>
+      <li><b>Two-bedroom units are most common in the 700–900 sf band.</b> The 750 sf bin (24%) averages $3,212/month at $4.14 psf; the 850 sf bin (20%) averages $3,592 at $4.13 psf.</li>
+      <li><b>The PSF paradox:</b> Studios command the highest rent per square foot ($5.09 median psf in 2026) but the lowest total rent. Operators love them. Tenants who do the math don't.</li>
+    </ul>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Median Rent PSF by Bedroom Type (2022, 2024, 2026)</div>
+    <div class="chart-caption">GTA purpose-built rental apartments completed since 2022</div>
+    <div class="legend"><span><i style="background:var(--grey-pale);"></i>2022</span><span><i style="background:var(--ink);"></i>2024</span><span><i style="background:var(--gold);"></i>2026</span></div>
+    <svg viewBox="0 0 620 220" width="100%" height="220">
+      <g font-family="Montserrat" font-size="9" fill="#a19c94" text-anchor="end">
+        <text x="48" y="14">$6.60</text><text x="48" y="56">$5.50</text><text x="48" y="98">$4.40</text><text x="48" y="140">$3.30</text><text x="48" y="182">$2.40</text>
+      </g>
+      <g stroke="#e3ded4"><line x1="52" y1="10" x2="612" y2="10"/><line x1="52" y1="52" x2="612" y2="52"/><line x1="52" y1="94" x2="612" y2="94"/><line x1="52" y1="136" x2="612" y2="136"/></g>
+      <line x1="52" y1="180" x2="612" y2="180" stroke="#161513"/>
+      <g>
+        <rect x="68" y="14" width="15" height="166" fill="#d7d2c5"/><rect x="85" y="30" width="15" height="150" fill="#121110"/><rect x="102" y="74" width="15" height="106" fill="#d4af37"/>
+        <rect x="182" y="94" width="15" height="86" fill="#d7d2c5"/><rect x="199" y="84" width="15" height="96" fill="#121110"/><rect x="216" y="80" width="15" height="100" fill="#d4af37"/>
+        <rect x="296" y="132" width="15" height="48" fill="#d7d2c5"/><rect x="313" y="94" width="15" height="86" fill="#121110"/><rect x="330" y="64" width="15" height="116" fill="#d4af37"/>
+        <rect x="410" y="102" width="15" height="78" fill="#d7d2c5"/><rect x="427" y="88" width="15" height="92" fill="#121110"/><rect x="444" y="94" width="15" height="86" fill="#d4af37"/>
+        <rect x="486" y="152" width="15" height="28" fill="#d7d2c5"/><rect x="503" y="96" width="15" height="84" fill="#121110"/><rect x="520" y="86" width="15" height="94" fill="#d4af37"/>
+        <rect x="556" y="130" width="15" height="50" fill="#d7d2c5"/><rect x="573" y="82" width="15" height="98" fill="#121110"/><rect x="590" y="90" width="15" height="90" fill="#d4af37"/>
+      </g>
+      <g font-family="Montserrat" font-size="9" fill="#6b6763" text-anchor="middle">
+        <text x="92" y="198">Studio</text><text x="206" y="198">1BR</text><text x="320" y="198">1BR+Den</text><text x="434" y="198">2BR</text><text x="500" y="198">2BR+Den</text><text x="581" y="198">3BR</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ===================== PART FOUR ===================== -->
+  <div class="part-wrap">
+    <div class="pill">PART FOUR — TORONTO VS. THE REST OF ONTARIO</div>
+    <div class="part-title">Toronto Operators Are Charging Double</div>
+    <div class="part-sub">What Kitchener Can Get.</div>
+    <p class="part-intro">Within Ontario's newest purpose-built rental inventory (completed since mid-2025), the spread between top and bottom performers is not a gap — it's a chasm.</p>
+  </div>
+
+  <div class="bullets">
+    <div class="data-eyebrow">THE PROVINCIAL DIVIDE — KEY NUMBERS</div>
+    <ul>
+      <li><b>West House (Toronto) leads the province at $5.46 psf and $3,504/month average</b> — more than double the psf of bottom-ranked Vertikal ($2.34 psf) in Kitchener.</li>
+      <li><b>Station House on Bloor - II follows at $5.09 psf and $3,332/month.</b> Core Toronto projects operating above $4.65 psf include Bridge ($4.69) and SVNTY ($4.67).</li>
+      <li><b>Sylk Tower (Kitchener) averages just $1,785/month</b> — the lowest in the entire Ontario sample and less than half of Toronto's top performers in absolute rent.</li>
+      <li>The provincial grand total ($2,762/mo · $3.72 psf) is <b>heavily weighted down by secondary markets.</b> This single headline figure — widely cited — masks a 133% PSF spread between top and bottom performers.</li>
+      <li><b>Hamilton is the swing market:</b> 500 Upper Wellington achieves $3.66 psf while Roxy Apartments sits at $3.01 psf — a 22% intra-city spread driven entirely by location and product quality.</li>
+    </ul>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-card">
+      <table>
+        <tr><th>Project</th><th>Market</th><th>Avg Rent/mo</th><th>Avg Rent PSF</th></tr>
+        <tr><td>West House</td><td>Toronto</td><td>$3,504</td><td>$5.46</td></tr>
+        <tr><td>Station House on Bloor - II</td><td>Toronto</td><td>$3,332</td><td>$5.09</td></tr>
+        <tr><td>SVNTY</td><td>Toronto</td><td>$3,820</td><td>$4.67</td></tr>
+        <tr><td>Bridge</td><td>Toronto</td><td>$2,963</td><td>$4.69</td></tr>
+        <tr><td>The Markwood</td><td>Etobicoke</td><td>$3,068</td><td>$4.28</td></tr>
+        <tr><td>500 Upper Wellington</td><td>Hamilton</td><td>$2,389</td><td>$3.66</td></tr>
+        <tr><td>Vision at Pat Bayly Square 4</td><td>Ajax</td><td>$2,049</td><td>$3.34</td></tr>
+        <tr><td>Evoke</td><td>Kitchener</td><td>$1,986</td><td>$3.03</td></tr>
+        <tr><td>Roxy Apartments</td><td>Hamilton</td><td>$1,957</td><td>$3.01</td></tr>
+        <tr><td>Sylk Tower</td><td>Kitchener</td><td>$1,785</td><td>$2.53</td></tr>
+        <tr><td>Vertikal</td><td>Kitchener</td><td>$2,372</td><td>$2.34</td></tr>
+        <tr class="total"><td colspan="2">Grand Total (All Projects)</td><td>$2,762</td><td>$3.72</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Avg Asking Rent PSF by Project — Select Ontario PBR Buildings (Jan–May 2026)</div>
+    <div class="chart-caption">Completed since mid-2025</div>
+    <div class="legend"><span><i style="background:var(--gold);"></i>≥ $4.50 psf</span><span><i style="background:var(--ink);"></i>$3.50–4.49</span><span><i style="background:var(--grey-pale);"></i>&lt; $3.50</span></div>
+    <svg viewBox="0 0 640 570" width="100%" height="570">
+      <g font-family="Montserrat" font-size="11" fill="#57534c" text-anchor="end">
+        <text x="175" y="15">West House</text>
+        <text x="175" y="37">Station House on Bloor - II</text>
+        <text x="175" y="59">Bridge</text>
+        <text x="175" y="81">SVNTY</text>
+        <text x="175" y="103">Cherry House</text>
+        <text x="175" y="125">The Markwood</text>
+        <text x="175" y="147">The Spoke</text>
+        <text x="175" y="169">Akoya</text>
+        <text x="175" y="191">500 Upper Wellington</text>
+        <text x="175" y="213">Sixty-Five Broadway</text>
+        <text x="175" y="235">Vision Pat Bayly 4</text>
+        <text x="175" y="257">Southam Lofts</text>
+        <text x="175" y="279">The Grove</text>
+        <text x="175" y="301">Evoke</text>
+        <text x="175" y="323">Roxy Apartments</text>
+        <text x="175" y="345">Brightwood</text>
+        <text x="175" y="367">Silvercreek</text>
+        <text x="175" y="389">The Grindstone</text>
+        <text x="175" y="411">Harvest View</text>
+        <text x="175" y="433">Terra Apartments</text>
+        <text x="175" y="455">Lore Apartments</text>
+        <text x="175" y="477">Sylk Tower</text>
+        <text x="175" y="499">Vertikal</text>
+      </g>
+      <g>
+        <rect x="184" y="4"   width="284" height="15" fill="#d4af37"/><text x="474" y="15" font-family="Montserrat" font-size="11.5" fill="#161513" font-weight="800">$5.46</text>
+        <rect x="184" y="26"  width="265" height="15" fill="#d4af37"/><text x="455" y="37" font-family="Montserrat" font-size="11.5" fill="#161513" font-weight="800">$5.09</text>
+        <rect x="184" y="48"  width="244" height="15" fill="#d4af37"/><text x="434" y="59" font-family="Montserrat" font-size="11.5" fill="#161513" font-weight="800">$4.69</text>
+        <rect x="184" y="70"  width="243" height="15" fill="#d4af37"/><text x="433" y="81" font-family="Montserrat" font-size="11.5" fill="#161513" font-weight="800">$4.67</text>
+        <rect x="184" y="92"  width="237" height="15" fill="#121110"/><text x="427" y="103" font-family="Montserrat" font-size="11.5" fill="#57534c">$4.55</text>
+        <rect x="184" y="114" width="223" height="15" fill="#121110"/><text x="413" y="125" font-family="Montserrat" font-size="11.5" fill="#57534c">$4.28</text>
+        <rect x="184" y="136" width="218" height="15" fill="#121110"/><text x="408" y="147" font-family="Montserrat" font-size="11.5" fill="#57534c">$4.20</text>
+        <rect x="184" y="158" width="211" height="15" fill="#121110"/><text x="401" y="169" font-family="Montserrat" font-size="11.5" fill="#57534c">$4.05</text>
+        <rect x="184" y="180" width="190" height="15" fill="#121110"/><text x="380" y="191" font-family="Montserrat" font-size="11.5" fill="#57534c">$3.66</text>
+        <rect x="184" y="202" width="186" height="15" fill="#121110"/><text x="376" y="213" font-family="Montserrat" font-size="11.5" fill="#57534c">$3.58</text>
+        <rect x="184" y="224" width="174" height="15" fill="#d7d2c5"/><text x="364" y="235" font-family="Montserrat" font-size="11.5" fill="#57534c">$3.34</text>
+        <rect x="184" y="246" width="171" height="15" fill="#d7d2c5"/><text x="361" y="257" font-family="Montserrat" font-size="11.5" fill="#57534c">$3.28</text>
+        <rect x="184" y="268" width="164" height="15" fill="#d7d2c5"/><text x="354" y="279" font-family="Montserrat" font-size="11.5" fill="#57534c">$3.15</text>
+        <rect x="184" y="290" width="158" height="15" fill="#d7d2c5"/><text x="348" y="301" font-family="Montserrat" font-size="11.5" fill="#57534c">$3.03</text>
+        <rect x="184" y="312" width="157" height="15" fill="#d7d2c5"/><text x="347" y="323" font-family="Montserrat" font-size="11.5" fill="#57534c">$3.01</text>
+        <rect x="184" y="334" width="153" height="15" fill="#d7d2c5"/><text x="343" y="345" font-family="Montserrat" font-size="11.5" fill="#57534c">$2.95</text>
+        <rect x="184" y="356" width="150" height="15" fill="#d7d2c5"/><text x="340" y="367" font-family="Montserrat" font-size="11.5" fill="#57534c">$2.88</text>
+        <rect x="184" y="378" width="146" height="15" fill="#d7d2c5"/><text x="336" y="389" font-family="Montserrat" font-size="11.5" fill="#57534c">$2.80</text>
+        <rect x="184" y="400" width="141" height="15" fill="#d7d2c5"/><text x="331" y="411" font-family="Montserrat" font-size="11.5" fill="#57534c">$2.72</text>
+        <rect x="184" y="422" width="138" height="15" fill="#d7d2c5"/><text x="328" y="433" font-family="Montserrat" font-size="11.5" fill="#57534c">$2.65</text>
+        <rect x="184" y="444" width="134" height="15" fill="#d7d2c5"/><text x="324" y="455" font-family="Montserrat" font-size="11.5" fill="#57534c">$2.58</text>
+        <rect x="184" y="466" width="132" height="15" fill="#d7d2c5"/><text x="322" y="477" font-family="Montserrat" font-size="11.5" fill="#57534c">$2.53</text>
+        <rect x="184" y="488" width="122" height="15" fill="#d7d2c5"/><text x="312" y="499" font-family="Montserrat" font-size="11.5" fill="#57534c">$2.34</text>
+      </g>
+      <g stroke="#e3ded4"><line x1="184" y1="512" x2="184" y2="518"/><line x1="288" y1="512" x2="288" y2="518"/><line x1="392" y1="512" x2="392" y2="518"/><line x1="496" y1="512" x2="496" y2="518"/></g>
+      <line x1="184" y1="512" x2="600" y2="512" stroke="#161513" stroke-width="1.5"/>
+      <g font-family="Montserrat" font-size="11" fill="#a19c94" text-anchor="middle">
+        <text x="184" y="534">$0.00</text><text x="288" y="534">$2.00</text><text x="392" y="534">$4.00</text><text x="496" y="534">$6.00</text>
+      </g>
+    </svg>
+  </div>
+
+  <hr class="div">
+
+  <!-- ===================== ANALYSIS ===================== -->
+  <div class="part-wrap" style="margin-top:0;">
+    <div class="pill">ANALYSIS</div>
+    <div class="part-sub" style="font-size:22px; color:var(--ink);">What This Means — By Who You Are</div>
+  </div>
+
+  <div class="segments" style="margin-top:22px;">
+    <div class="segment">
+      <div class="segment-title">BUYERS</div>
+      <ul>
+        <li><b>Negotiating leverage exists right now — and most people aren't using it.</b> Condo landlords are under pressure and virtually every new PBR building is offering free rent. If you're not asking for 1–3 months free or a rate reduction, you are paying above effective market rate.</li>
+        <li><b>Suites are getting smaller every year while PSF holds flat.</b> The 671 sf median today would have been a compact 1-bedroom in 2022. Always scrutinize actual square footage and usable layout — not just bedroom count and asking rent.</li>
+        <li><b>Secondary markets offer 40–50% lower rents for comparable new institutional product.</b> Hamilton, Waterloo, and Ajax now have professionally managed, purpose-built rental options at dramatically lower cost. If remote work flexibility exists, the math has decisively shifted in their favour.</li>
+      </ul>
+    </div>
+
+    <div class="segment">
+      <div class="segment-title">SELLERS</div>
+      <ul>
+        <li><b>Your unit is now competing against institutional operators</b> who offer amenity packages, professional leasing, and 1–3 months free rent that you structurally cannot match — price aggressively or face prolonged vacancy and real income loss.</li>
+        <li><b>The 13% rent drop from peak is a structural reset, not a blip.</b> If your pro forma was built on 2023 rent assumptions, it is wrong. Refinance your underwriting assumptions before your next renewal conversation.</li>
+        <li><b>Smaller units command higher PSF but operate in the most crowded segment.</b> If your unit is under 600 sf, you're in a 61%-supply-concentrated market. Renovations, furnishing, and flexible leasing terms are now your only real differentiators.</li>
+      </ul>
+    </div>
+
+    <div class="segment">
+      <div class="segment-title">DEVELOPERS</div>
+      <ul>
+        <li><b>Purpose-built continues to outperform condos on PSF</b> — the sustained 9% premium validates the PBR model, but location selection is everything. Toronto core delivers $5.46 psf; Kitchener delivers $2.34. That decision is made at land acquisition.</li>
+        <li><b>Free rent is no longer a concession — it's a cost of doing business.</b> 1–3 months of free rent across a 200-unit building represents $630K–$1.9M in year-one revenue giveaways. Build it into your pro forma from day one or your absorption projections will be structurally wrong.</li>
+        <li><b>Suite shrinkage has reached its functional floor.</b> The median 1BR is now 559 sf — down from 602 sf in 2022. Further compression risks tenant rejection. Operators who hold size and compete on quality will have a differentiated product in an increasingly undifferentiated market.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <b>The verdict:</b> The GTA rental market is not crashing — but it is correcting, quietly, across multiple dimensions simultaneously. Asking rents are flat. Effective rents (net of incentives) are falling. Units are shrinking. Condo investors are absorbing losses. And purpose-built operators in Toronto's core are the only players holding strong. <i>Understanding which side of this fracture your asset sits on is the only analysis that matters right now.</i>
+  </div>
+
+  <!-- ===================== CONTACT ===================== -->
+  <div class="contact">
+    <div class="segment-title" style="margin-bottom:22px;">CONTACT US TO RECEIVE</div>
+    <div class="contact-list">
+      <ul>
+        <li><b>Free Property Assessment</b> — pricing opinion + strategy to maximize your value in this market</li>
+        <li><b>Free Financial Health Check Consultation</b> — a personalized session to map your next purchase, investment, or hold decision against current market conditions and plan your next move with clarity</li>
+        <li><b>Access to Off-Market Investment Deals</b> — vetted opportunities before they hit the public market</li>
+        <li><b>Monthly Market Update</b> — prices, inventory, rates, and what it means for your next move</li>
+      </ul>
+    </div>
+    <div class="contact-cta">
+      Email <a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a> or call/text <a href="tel:14165402113">416-540-2113</a> to get started.
+    </div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Jerry</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Andrew</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:acelenza@tritoncapitalinc.com">acelenza@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="company">Triton Capital Inc.</div>
+      <div class="addr">10473 Islington Ave #204, Kleinburg ON L0J 1G0 · Brokerage</div>
+      <div class="footer-badges">
+        <span class="footer-badge">40+ Years</span>
+        <span class="footer-badge">$4B+ Sold</span>
+        <span class="footer-badge">RE/MAX Diamond</span>
+        <span class="footer-badge">Chairman's Club</span>
+        <span class="footer-badge">Top 100 Canada</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">© 2026 Triton Capital Inc., Brokerage. All rights reserved. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

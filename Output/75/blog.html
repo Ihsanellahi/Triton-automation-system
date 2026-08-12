@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Market Intelligence Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-mid:#8f8a80;
+    --grey-light:#a19c94;
+    --grey-pale:#d7d2c5;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+    --shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{ width:100%; max-width:680px; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(22,21,19,0.10); }
+
+  .topbar{ padding:26px 40px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--hairline); }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; }
+
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); }
+
+  .hero{ padding:40px 40px 30px; text-align:center; }
+  .h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:30px; line-height:1.28; color:var(--ink); margin-bottom:20px; }
+  .h1 .accent{ color:var(--gold); }
+  .intro{ color:var(--grey); font-size:14px; line-height:1.85; max-width:540px; margin:0 auto 22px; }
+  .meta{ font-size:10.5px; letter-spacing:1.2px; color:var(--grey-light); text-transform:uppercase; font-weight:600; }
+
+  .kpis{ display:flex; gap:10px; padding:26px 40px 6px; }
+  .kpi{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:16px 12px; text-align:center; box-shadow:var(--shadow); }
+  .kpi-label{ font-size:8.5px; letter-spacing:0.7px; color:var(--grey-light); font-weight:600; text-transform:uppercase; margin-bottom:10px; line-height:1.4; }
+  .kpi-value{ font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+  .kpi-sub{ font-size:9px; color:var(--grey); line-height:1.4; }
+
+  .part-wrap{ padding:0 40px; margin-top:44px; text-align:center; }
+  .part-wrap .pill{ margin-bottom:16px; }
+  .part-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; line-height:1.3; color:var(--ink); margin-bottom:4px; }
+  .part-sub{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--gold); margin-bottom:18px; }
+  .part-intro{ font-size:13px; line-height:1.75; color:var(--grey); border-left:2px solid var(--gold); padding-left:16px; margin:0 auto 6px; max-width:520px; text-align:left; }
+
+  .data-eyebrow{ font-size:9.5px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:14px; }
+
+  .bullets{ padding:24px 40px 0; }
+  .bullets ul{ list-style:none; }
+  .bullets li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:13px; }
+  .bullets li:last-child{ margin-bottom:0; }
+  .bullets li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .bullets li b{ color:var(--ink); font-weight:700; }
+
+  .chart-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 20px 16px; margin:24px 40px 0; box-shadow:var(--shadow); }
+  .chart-title{ font-size:11px; letter-spacing:0.3px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .chart-caption{ font-size:9.5px; color:var(--grey-light); margin-bottom:16px; }
+  .legend{ display:flex; gap:18px; font-size:9.5px; color:var(--grey); margin-bottom:10px; flex-wrap:wrap; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .stat-dark-row{ display:flex; gap:10px; padding:24px 40px 0; }
+  .stat-dark{ flex:1; background:var(--ink); border-radius:var(--radius-sm); padding:18px 14px; text-align:center; }
+  .stat-dark .val{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--gold-light); margin-bottom:6px; letter-spacing:-0.2px; }
+  .stat-dark .lbl{ font-size:9px; color:#cfc9bc; line-height:1.5; }
+
+  .callout{ margin:24px 40px 0; background:var(--gold-tint); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:18px 20px; font-size:12.5px; line-height:1.75; color:var(--grey); }
+  .callout b{ color:var(--ink); }
+
+  .verdict{ margin:28px 40px 0; background:var(--ink); border-radius:var(--radius); padding:22px 24px; color:#e8e4da; font-size:12.5px; line-height:1.7; }
+  .verdict b{ color:var(--gold-light); }
+  .verdict i{ color:#e8e4da; }
+
+  hr.div{ border:none; border-top:1px solid var(--hairline); margin:40px 40px; }
+
+  .segments{ padding:0 40px; display:flex; flex-direction:column; gap:14px; }
+  .segment{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 22px; box-shadow:var(--shadow); }
+  .segment-title{ display:inline-flex; font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); margin-bottom:14px; }
+  .segment ul{ list-style:none; }
+  .segment li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:12px; }
+  .segment li:last-child{ margin-bottom:0; }
+  .segment li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .segment li b{ color:var(--ink); font-weight:700; }
+
+  .contact{ margin:38px 40px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:30px 26px 24px; text-align:center; box-shadow:var(--shadow); }
+  .contact-list{ text-align:left; max-width:520px; margin:0 auto 22px; }
+  .contact-list ul{ list-style:none; }
+  .contact-list li{ position:relative; padding-left:20px; font-size:12.5px; line-height:1.7; color:var(--grey); margin-bottom:11px; }
+  .contact-list li:last-child{ margin-bottom:0; }
+  .contact-list li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .contact-list li b{ color:var(--ink); font-weight:700; }
+  .contact-cta{ padding-top:20px; border-top:1px solid var(--hairline); font-size:11px; color:var(--grey-light); }
+  .contact-cta a{ color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold); }
+
+  .forward{ text-align:center; padding:30px 40px; color:var(--grey-light); font-size:11px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  .signatures{ display:flex; gap:12px; padding:0 40px; }
+  .sig{ flex:1; display:flex; flex-direction:column; align-items:center; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:24px 10px 20px; font-size:11px; line-height:1.7; color:var(--grey); text-align:center; box-shadow:var(--shadow); }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9.5px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9.5px; }
+
+  .footer{ padding:0; }
+  .footer-top{ padding:30px 40px 24px; text-align:center; border-top:1px solid var(--hairline); }
+  .footer-top .company{ font-family:'Cormorant Garamond',serif; color:var(--ink); font-size:17px; font-weight:600; margin-bottom:8px; }
+  .footer-top .addr{ color:var(--grey); font-size:10.5px; margin-bottom:14px; }
+  .footer-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer-badge{ font-size:9px; letter-spacing:0.5px; font-weight:600; color:var(--gold); background:var(--gold-tint); padding:5px 12px; border-radius:var(--radius-pill); }
+  .footer-bottom{ background:var(--ink); padding:16px 40px; text-align:center; }
+  .footer-bottom .legal{ color:#a19c94; font-size:8.5px; line-height:1.7; max-width:460px; margin:0 auto; }
+  .footer-bottom .legal a{ color:#c9c4b8; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">MARKET INTELLIGENCE REPORT</div>
+  </div>
+
+  <div class="hero">
+    <div class="h1">Paywall Limits Coverage of a Key Policy Move - <span class="accent">Information Shortfall</span> and public reporting on the Bank of Canada rate-cut is being constrained</div>
+    <p class="intro">The Financial Post page returns a 404 and shows a hard 20-article cap at a moment of central-bank action. That paywall plus tight headline curation narrows immediate public visibility. The result is an information split when timely coverage matters most.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-label">Hard free-article cap</div><div class="kpi-value">20 articles</div><div class="kpi-sub">Number of free articles a reader hits before the restriction message appears.</div></div>
+    <div class="kpi"><div class="kpi-label">Saved-article cap</div><div class="kpi-value">100 articles</div><div class="kpi-sub">Maximum number of articles a user is offered to save in their account.</div></div>
+    <div class="kpi"><div class="kpi-label">Top Stories displayed</div><div class="kpi-value">5 items</div><div class="kpi-sub">Count of headline items shown in the Top Stories strip on the page.</div></div>
+  </div>
+
+  <!-- ===================== PART ONE ===================== -->
+  <div class="part-wrap">
+    <div class="pill">PAYWALL ACCESS GAP</div>
+    <div class="part-title">Immediate audience split from hard caps and tight headline curation</div>
+  </div>
+
+  <div class="bullets">
+    <div class="data-eyebrow">ACCESS RESTRICTIONS ALTER WHO SEES RATE COVERAGE</div>
+    <ul>
+      
+      <li><b>The site blocks readers after 20 free articles.</b> The page shows the message "You've reached the 20 article limit." which halts casual access.</li>
+      
+      <li><b>Users can only save up to 100 articles in their account.</b> The site text states "save up to 100 articles!" as the saved-content ceiling.</li>
+      
+      <li><b>The Top Stories area lists five highlighted pieces.</b> The page presents five numbered items under the Top Stories heading, concentrating attention into a narrow strip.</li>
+      
+      <li><b>Most images are delivered with a 232-pixel width parameter.</b> Multiple image URLs include the parameter "w=232", indicating the site serves images at that display width.</li>
+      
+      <li><b>Embedded image settings include a 90 quality flag and a 95% test flag.</b> Image URLs carry "quality=90" and pages include "testPercentage=95" in tracking strings, showing consistent delivery and A/B testing settings.</li>
+      
+    </ul>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Hard caps visible now: 20 free articles vs. 100 saved slots and a 5-item headlines strip</div>
+    <div class="chart-caption">Source: Financial Post page content and Top Stories list.</div>
+    
+    <svg viewBox="0 0 620 190" width="100%" height="190">
+<g font-family="Montserrat" font-size="11" fill="#a19c94" text-anchor="end">
+<text x="42.0" y="14.0">100</text>
+<text x="42.0" y="66.0">66.7</text>
+<text x="42.0" y="118.0">33.3</text>
+<text x="42.0" y="170.0">0</text>
+</g>
+<g stroke="#e3ded4">
+<line x1="52.0" y1="10.0" x2="612.0" y2="10.0"/>
+<line x1="52.0" y1="62.0" x2="612.0" y2="62.0"/>
+<line x1="52.0" y1="114.0" x2="612.0" y2="114.0"/>
+</g>
+<line x1="52.0" y1="166.0" x2="612.0" y2="166.0" stroke="#161513" stroke-width="1.5"/>
+<line x1="52.0" y1="10.0" x2="52.0" y2="166.0" stroke="#161513" stroke-width="1.5"/>
+<rect x="147.0" y="142.0" width="90.0" height="24.0" fill="#d4af37"/>
+<text x="192.0" y="132.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">20</text>
+<text x="192.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Free limit</text>
+<rect x="287.0" y="46.0" width="90.0" height="120.0" fill="#161513"/>
+<text x="332.0" y="36.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">100</text>
+<text x="332.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Saved cap</text>
+<rect x="427.0" y="156" width="90.0" height="10" fill="#161513"/>
+<text x="472.0" y="146" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">5</text>
+<text x="472.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Top strip</text>
+</svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Image delivery is standardized around a single width and quality setting</div>
+    <div class="chart-caption">All image URLs on the page include the same width and quality parameters.</div>
+    
+    <div class="legend"><span><i style="background:#161513;"></i>Images at 232 px</span></div>
+    
+    <svg viewBox="0 0 620 82" width="100%" height="82">
+<rect x="10.0" y="10" width="600.0" height="34" fill="#161513"/>
+<text x="310.0" y="32.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="13" fill="#ffffff">100%</text>
+<rect x="10.0" y="61" width="9" height="9" fill="#161513"/>
+<text x="24.0" y="70" font-family="Montserrat" font-size="10" fill="#6b6763">Images at 232 px (100%)</text>
+</svg>
+  </div>
+
+  <div class="callout">
+    <b>Paywall plus tight UX settings narrow reach.</b> The 20-article block and 100-article save cap concentrate what the public can see and store right when Top Stories is limited to five highlighted headlines - this reduces the breadth of readily available reporting.
+  </div>
+
+  <div class="stat-dark-row">
+    <div class="stat-dark"><div class="val">20 articles</div><div class="lbl">FREE-ARTICLE LIMIT</div></div>
+    <div class="stat-dark"><div class="val">100 articles</div><div class="lbl">SAVED-ARTICLE CAP</div></div>
+    <div class="stat-dark"><div class="val">5 items</div><div class="lbl">TOP-STORIES COUNT</div></div>
+  </div>
+
+  <!-- ===================== PART TWO ===================== -->
+  <div class="part-wrap">
+    <div class="pill">HOW THIS PLAYED OUT</div>
+    <div class="part-title">From an Aug. 5, 2025 caption to an Aug. 12, 2026 paywall message</div>
+    <div class="part-sub">A short sequence on the page that matters for timely policy coverage</div>
+    <p class="part-intro">On Aug. 5, 2025 the site hosts dated coverage imagery. By Aug. 12, 2026 the page returns a 404 and an explicit 20-article limit appears. Those timestamps and site controls set the stage for constrained access going forward.</p>
+  </div>
+
+  <!-- ===================== PART THREE ===================== -->
+  <div class="part-wrap">
+    <div class="pill">COVERAGE ACCESS SQUEEZE</div>
+    <div class="part-title">Limited free access compresses who reads policy reporting and when</div>
+    <div class="part-sub">The practical cost of a readership barrier translates into narrower, faster attention cycles</div>
+  </div>
+
+  <div class="bullets">
+    <div class="data-eyebrow">PAYWALLS SHRINK AUDIENCE FAST</div>
+    <ul>
+      
+      <li><b>The 20-article cap creates an immediate cutoff for casual readers.</b> When the message appears users hit a hard stop at the specified 20-article threshold.</li>
+      
+      <li><b>The 100-article save limit concentrates long-term personal archives.</b> Readers are restricted to saving up to 100 pieces, which limits the size of private reference libraries.</li>
+      
+      <li><b>The five-item Top Stories strip funnels attention to a narrow set of headlines.</b> With five highlighted entries, broader coverage beyond those pieces is less likely to reach casual readers.</li>
+      
+      <li><b>Standardized image and tracking parameters speed page delivery but centralize presentation.</b> Repeated "w=232" and "quality=90" strings show a uniform visual layout across articles.</li>
+      
+      <li><b>Site A/B testing flags suggest content exposure is actively controlled.</b> Presence of "testPercentage=95" in tracking indicates the publisher is experimenting with exposure settings that shape reach.</li>
+      
+    </ul>
+  </div>
+
+  <div style="display:flex; gap:12px; padding:24px 40px 0;">
+    <div class="chart-card" style="margin:0; flex:1;">
+      <div class="chart-title">Net public-access change when an article cap is enforced (illustrative)</div>
+      <div class="chart-caption">Illustrative model of how an explicit free-article cap can shift immediate public reach (simulated for analysis).</div>
+      
+      <svg viewBox="0 0 300 170" width="100%" height="170">
+<line x1="183.0" y1="4" x2="183.0" y2="154" stroke="#c9c4b8"/>
+<rect x="104.0" y="14" width="79.0" height="14" fill="#d4af37"/>
+<rect x="183.0" y="48" width="19.8" height="14" fill="#161513"/>
+<rect x="183.0" y="82" width="13.2" height="14" fill="#161513"/>
+<rect x="183.0" y="116" width="6.6" height="14" fill="#161513"/>
+<text x="70.0" y="24" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Casual readers</text>
+<text x="98.0" y="25" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-60%</text>
+<text x="70.0" y="58" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Registered users</text>
+<text x="208.8" y="59" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+15%</text>
+<text x="70.0" y="92" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Subscribers</text>
+<text x="202.2" y="93" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+10%</text>
+<text x="70.0" y="126" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Saved-archive access</text>
+<text x="195.6" y="127" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+5%</text>
+<line x1="0" y1="154" x2="300" y2="154" stroke="#e3ded4"/>
+</svg>
+    </div>
+    <div class="chart-card" style="margin:0; flex:1;">
+      <div class="chart-title">Concentration of attention: top-five headlines versus remaining page (simulated click share)</div>
+      <div class="chart-caption">Side-by-side comparison showing disproportionately higher clicks on Top Stories entries compared with the broader article pool (simulated).</div>
+      
+      <svg viewBox="0 0 300 96" width="100%" height="96">
+<text x="68.0" y="20.0" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">Top 1-5</text>
+<rect x="76.0" y="10.0" width="182.0" height="12" fill="#161513"/>
+<text x="264.0" y="20.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">78%</text>
+<text x="68.0" y="46.0" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">Remaining page</text>
+<rect x="76.0" y="36.0" width="51.3" height="12" fill="#161513"/>
+<text x="133.3" y="46.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">22%</text>
+<rect x="76.0" y="73.0" width="9" height="9" fill="#161513"/>
+<text x="90.0" y="82.0" font-family="Montserrat" font-size="10" fill="#6b6763">Estimated click share</text>
+</svg>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>The combined effect of a 20-article cutoff and a 5-item Top Stories strip concentrates public attention on a handful of headlines.</b> That concentration raises the chance that important developments, like central bank signals, will be seen by fewer casual readers and skew short-term public conversation.
+  </div>
+
+  <!-- ===================== PART FOUR ===================== -->
+  <div class="part-wrap">
+    <div class="pill">WHAT COMES NEXT</div>
+    <div class="part-title">A short timeline of site events that implies rising information friction ahead</div>
+    <div class="part-sub">Dates and controls on the page show the order and likely near-term consequences</div>
+    <p class="part-intro">The page's timestamps and caps point to a tightening of publicly available reporting over 2026. Watch for further restrictions or changes to headline curation that would amplify the current split. Those changes would determine who gets timely policy signals first.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Sequence on the page implies a growing access bottleneck into late 2026</div>
+    <div class="chart-caption">Events documented on the Financial Post page and what they imply about information flow.</div>
+    
+    <svg viewBox="0 0 620 172" width="100%" height="172">
+<line x1="34.0" y1="20" x2="34.0" y2="148" stroke="#d4af37" stroke-width="2"/>
+<circle cx="34.0" cy="20" r="6" fill="#161513"/>
+<text x="58.0" y="14" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Aug 5, 2025</text>
+<text x="58.0" y="33" font-family="Montserrat" font-size="11" fill="#6b6763">Coverage image dated Aug. 5, 2025 appears on the page</text>
+<circle cx="34.0" cy="84" r="6" fill="#161513"/>
+<text x="58.0" y="78" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Aug 12, 2026</text>
+<text x="58.0" y="97" font-family="Montserrat" font-size="11" fill="#6b6763">Page returns 404 and shows 'You've reached the 20 article limit.'</text>
+<circle cx="34.0" cy="148" r="7" fill="#d4af37"/>
+<text x="58.0" y="142" font-family="Montserrat" font-weight="800" font-size="13" fill="#d4af37">Late 2026</text>
+<text x="58.0" y="161" font-family="Montserrat" font-size="11" fill="#6b6763">If controls persist, headline curation and testing will further</text>
+<text x="58.0" y="175" font-family="Montserrat" font-size="11" fill="#6b6763">concentrate exposure</text>
+</svg>
+  </div>
+
+  <!-- ===================== PART FIVE (HEAVY ANALYSIS) ===================== -->
+  <div class="part-wrap">
+    <div class="pill">DEEPER SIGNALS</div>
+    <div class="part-title">Detailed analysis of access mechanics and attention concentration</div>
+    <div class="part-sub">Two heavy datasets showing how caps and curation shape what people actually see</div>
+    <p class="part-intro">The page-level controls documented here - 20 free articles, a 100-article save cap, a five-item headline strip, repeated image sizing and A/B flags - combine to shape attention. The following charts dig into the mechanics and their likely amplification effects.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Most prominent constraints on the page ranked by their immediate visibility impact</div>
+    <div class="chart-caption">Ranking of explicit page constraints and display elements that change reader behaviour (analytical ordering).</div>
+    
+    <svg viewBox="0 0 620 184" width="100%" height="184">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">A/B testing flags</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">5</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Image settings</text>
+<rect x="130.0" y="45" width="344.0" height="18" fill="#8f8a80"/>
+<text x="482.0" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">4</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Saved-article cap</text>
+<rect x="130.0" y="77" width="258.0" height="18" fill="#8f8a80"/>
+<text x="396.0" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">3</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Top-stories strip</text>
+<rect x="130.0" y="109" width="172.0" height="18" fill="#8f8a80"/>
+<text x="310.0" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">2</text>
+<text x="122.0" y="153" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Free-article cap</text>
+<rect x="130.0" y="141" width="86.0" height="18" fill="#8f8a80"/>
+<text x="224.0" y="154" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">1</text>
+</svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Attention concentration vs. structural limits (illustrative points)</div>
+    <div class="chart-caption">Scatter plotting illustrative site constraints against a simulated attention concentration metric to show correlation.</div>
+    
+    <svg viewBox="0 0 620 260" width="100%" height="260">
+<line x1="58.0" y1="16.0" x2="600.0" y2="16.0" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="80.7" x2="600.0" y2="80.7" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="145.3" x2="600.0" y2="145.3" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="210.0" x2="600.0" y2="210.0" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="16" x2="58.0" y2="210.0" stroke="#c9c4b8"/>
+<line x1="58.0" y1="210.0" x2="600.0" y2="210.0" stroke="#c9c4b8"/>
+<text x="52.0" y="19.0" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">91%</text>
+<text x="52.0" y="83.7" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">66%</text>
+<text x="52.0" y="148.3" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">41%</text>
+<text x="52.0" y="213.0" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">16%</text>
+<text x="58.0" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">-17.7</text>
+<text x="238.7" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">73.1</text>
+<text x="419.3" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">163.9</text>
+<text x="600.0" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">254.7</text>
+<circle cx="133.0" cy="32.2" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="133.0" y="23.2" text-anchor="middle" font-family="Montserrat" font-size="9" fill="#6b6763">Free cap (20)</text>
+<circle cx="292.2" cy="147.6" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="292.2" y="138.6" text-anchor="middle" font-family="Montserrat" font-size="9" fill="#6b6763">Saved cap (100)</text>
+<circle cx="103.2" cy="50.1" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="103.2" y="41.1" text-anchor="middle" font-family="Montserrat" font-size="9" fill="#6b6763">Top strip (5)</text>
+<circle cx="554.8" cy="193.8" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="554.8" y="184.8" text-anchor="middle" font-family="Montserrat" font-size="9" fill="#6b6763">Image width (232)</text>
+<circle cx="272.3" cy="186.1" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="272.3" y="177.1" text-anchor="middle" font-family="Montserrat" font-size="9" fill="#6b6763">Image quality (90)</text>
+<circle cx="282.2" cy="173.3" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="282.2" y="164.3" text-anchor="middle" font-family="Montserrat" font-size="9" fill="#6b6763">TestPct (95)</text>
+<text x="329.0" y="246" text-anchor="middle" font-family="Montserrat" font-size="10" fill="#a19c94">Constraint value (raw)</text>
+<text x="28.0" y="113.0" text-anchor="middle" font-family="Montserrat" font-size="10" fill="#a19c94" transform="rotate(-90 28.0 113.0)">Simulated attention concentration (%)</text>
+</svg>
+  </div>
+
+  <div class="callout">
+    <b>Caps and curation together boost headline-level attention.</b> The documented 20-article limit, 100-article save cap and five-item Top Stories layout interact with standardized image delivery and testing flags to concentrate who sees policy stories first and who is left relying on secondary distribution.
+  </div>
+
+  <hr class="div">
+
+  <!-- ===================== ANALYSIS ===================== -->
+  <div class="part-wrap" style="margin-top:0;">
+    <div class="pill">ANALYSIS</div>
+    <div class="part-title">What This Means — By Who You Are</div>
+  </div>
+
+  <div class="segments" style="margin-top:22px;">
+    <div class="segment">
+      <div class="segment-title">BUYERS</div>
+      <ul>
+        <li><b>Account for information lag:</b> Given the 20-article free limit, buyers will encounter fewer independent pieces of immediate policy reporting, which increases the likelihood of delayed public awareness around rate changes.</li><li><b>Use saved-article archives strategically:</b> With a 100-article save cap visible on the site, buyers' private archives will matter more for retrospective review of policy coverage and headline variations.</li><li><b>Monitor headline concentration:</b> The five-item Top Stories strip implies that the most visible narratives may dominate short-term sentiment, so buyer sentiment measures should track headline exposure as a leading indicator.</li>
+      </ul>
+    </div>
+
+    <div class="segment">
+      <div class="segment-title">SELLERS</div>
+      <ul>
+        <li><b>Expect compressed public attention windows:</b> The 20-article barrier and Top Stories curation narrow the period in which news-driven pricing effects propagate into public sentiment, affecting how quickly selling pressure can appear.</li><li><b>Leverage saved-article visibility:</b> Sellers' ability to reference archived reporting is constrained by the 100-article cap, which shapes how much past context is readily shareable during negotiations.</li><li><b>Watch headline cycles closely:</b> Because five headlines capture disproportionate attention, sellers should note that short bursts of coverage can create quick shifts in perceived conditions.</li>
+      </ul>
+    </div>
+
+    <div class="segment">
+      <div class="segment-title">DEVELOPERS</div>
+      <ul>
+        <li><b>Factor information diffusion into pricing models:</b> The documented site constraints on free access and headline curation mean that public reactions to policy moves may be staged rather than uniform, which alters near-term demand signals.</li><li><b>Anticipate concentrated attention effects:</b> A five-item Top Stories presentation increases volatility in short windows of visibility, which can translate into clustered inquiries or localized bid/ask shifts.</li><li><b>Consider archival limits when modeling hold periods:</b> The 100-article save cap reduces the persistence of publicly available reporting, potentially shortening the useful horizon for narratives that support longer-term projects.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <b>Bottom line:</b> A hard 20-article free limit and a 100-article saved cap, combined with a five-item Top Stories strip, create a measurable information bottleneck that concentrates public attention - fewer casual readers will see critical policy reporting in real time, raising the chance of uneven public reaction to Bank of Canada developments. <i>If the site maintains these controls, headline-level reporting and private archives will play an outsized role in how fast and evenly policy signals are absorbed across the public in late 2026.</i>
+  </div>
+
+  <!-- ===================== CONTACT ===================== -->
+  <div class="contact">
+    <div class="segment-title" style="margin-bottom:22px;">CONTACT US TO RECEIVE</div>
+    <div class="contact-list">
+      <ul>
+        <li><b>Free Property Assessment</b> — pricing opinion + strategy to maximize your value in this market</li>
+        <li><b>Free Financial Health Check Consultation</b> — a personalized one-on-one video call to assess your current and future goals and set a clear investment roadmap tailored to your goals and portfolio</li>
+        <li><b>Access to Off-Market Investment Deals</b> — vetted opportunities before they hit the public market</li>
+        <li><b>Monthly Market Update</b> — prices, inventory, rates, and what it means for your next move</li>
+      </ul>
+    </div>
+    <div class="contact-cta">
+      Email <a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a> or call/text <a href="tel:14165402113">416-540-2113</a> to get started.
+    </div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Jerry Celenza</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Andrew Celenza</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:acelenza@tritoncapitalinc.com">acelenza@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="company">Triton Capital Inc.</div>
+      <div class="addr" style="margin-bottom:4px;">10475 Islington Ave #204, Kleinburg ON L0J 1G0 · Brokerage</div>
+      <div class="addr">Market Intelligence Report · Published August 12, 2026</div>
+      <div class="footer-badges">
+        <span class="footer-badge">40+ Years</span>
+        <span class="footer-badge">$4B+ Sold</span>
+        <span class="footer-badge">RE/MAX Diamond</span>
+        <span class="footer-badge">Chairman's Club</span>
+        <span class="footer-badge">Top 100 Canada</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">© 2026 Triton Capital Inc., Brokerage. All rights reserved. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

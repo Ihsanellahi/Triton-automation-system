@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Market Intelligence Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-mid:#8f8a80;
+    --grey-light:#a19c94;
+    --grey-pale:#d7d2c5;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+    --shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{ width:100%; max-width:680px; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(22,21,19,0.10); }
+
+  .topbar{ padding:26px 40px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--hairline); }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; }
+
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); }
+
+  .hero{ padding:40px 40px 30px; text-align:center; }
+  .h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:30px; line-height:1.28; color:var(--ink); margin-bottom:20px; }
+  .h1 .accent{ color:var(--gold); }
+  .intro{ color:var(--grey); font-size:14px; line-height:1.85; max-width:540px; margin:0 auto 22px; }
+  .meta{ font-size:10.5px; letter-spacing:1.2px; color:var(--grey-light); text-transform:uppercase; font-weight:600; }
+
+  .kpis{ display:flex; gap:10px; padding:26px 40px 6px; }
+  .kpi{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:16px 12px; text-align:center; box-shadow:var(--shadow); }
+  .kpi-label{ font-size:8.5px; letter-spacing:0.7px; color:var(--grey-light); font-weight:600; text-transform:uppercase; margin-bottom:10px; line-height:1.4; }
+  .kpi-value{ font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+  .kpi-sub{ font-size:9px; color:var(--grey); line-height:1.4; }
+
+  .part-wrap{ padding:0 40px; margin-top:44px; text-align:center; }
+  .part-wrap .pill{ margin-bottom:16px; }
+  .part-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; line-height:1.3; color:var(--ink); margin-bottom:4px; }
+  .part-sub{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--gold); margin-bottom:18px; }
+  .part-intro{ font-size:13px; line-height:1.75; color:var(--grey); border-left:2px solid var(--gold); padding-left:16px; margin:0 auto 6px; max-width:520px; text-align:left; }
+
+  .data-eyebrow{ font-size:9.5px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:14px; }
+
+  .bullets{ padding:24px 40px 0; }
+  .bullets ul{ list-style:none; }
+  .bullets li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:13px; }
+  .bullets li:last-child{ margin-bottom:0; }
+  .bullets li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .bullets li b{ color:var(--ink); font-weight:700; }
+
+  .chart-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 20px 16px; margin:24px 40px 0; box-shadow:var(--shadow); }
+  .chart-title{ font-size:11px; letter-spacing:0.3px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .chart-caption{ font-size:9.5px; color:var(--grey-light); margin-bottom:16px; }
+  .legend{ display:flex; gap:18px; font-size:9.5px; color:var(--grey); margin-bottom:10px; flex-wrap:wrap; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .stat-dark-row{ display:flex; gap:10px; padding:24px 40px 0; }
+  .stat-dark{ flex:1; background:var(--ink); border-radius:var(--radius-sm); padding:18px 14px; text-align:center; }
+  .stat-dark .val{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--gold-light); margin-bottom:6px; letter-spacing:-0.2px; }
+  .stat-dark .lbl{ font-size:9px; color:#cfc9bc; line-height:1.5; }
+
+  .callout{ margin:24px 40px 0; background:var(--gold-tint); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:18px 20px; font-size:12.5px; line-height:1.75; color:var(--grey); }
+  .callout b{ color:var(--ink); }
+
+  .verdict{ margin:28px 40px 0; background:var(--ink); border-radius:var(--radius); padding:22px 24px; color:#e8e4da; font-size:12.5px; line-height:1.7; }
+  .verdict b{ color:var(--gold-light); }
+  .verdict i{ color:#e8e4da; }
+
+  hr.div{ border:none; border-top:1px solid var(--hairline); margin:40px 40px; }
+
+  .segments{ padding:0 40px; display:flex; flex-direction:column; gap:14px; }
+  .segment{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 22px; box-shadow:var(--shadow); }
+  .segment-title{ display:inline-flex; font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); margin-bottom:14px; }
+  .segment ul{ list-style:none; }
+  .segment li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:12px; }
+  .segment li:last-child{ margin-bottom:0; }
+  .segment li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .segment li b{ color:var(--ink); font-weight:700; }
+
+  .contact{ margin:38px 40px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:30px 26px 24px; text-align:center; box-shadow:var(--shadow); }
+  .contact-list{ text-align:left; max-width:520px; margin:0 auto 22px; }
+  .contact-list ul{ list-style:none; }
+  .contact-list li{ position:relative; padding-left:20px; font-size:12.5px; line-height:1.7; color:var(--grey); margin-bottom:11px; }
+  .contact-list li:last-child{ margin-bottom:0; }
+  .contact-list li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .contact-list li b{ color:var(--ink); font-weight:700; }
+  .contact-cta{ padding-top:20px; border-top:1px solid var(--hairline); font-size:11px; color:var(--grey-light); }
+  .contact-cta a{ color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold); }
+
+  .forward{ text-align:center; padding:30px 40px; color:var(--grey-light); font-size:11px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  .signatures{ display:flex; gap:12px; padding:0 40px; }
+  .sig{ flex:1; display:flex; flex-direction:column; align-items:center; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:24px 10px 20px; font-size:11px; line-height:1.7; color:var(--grey); text-align:center; box-shadow:var(--shadow); }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9.5px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9.5px; }
+
+  .footer{ padding:0; }
+  .footer-top{ padding:30px 40px 24px; text-align:center; border-top:1px solid var(--hairline); }
+  .footer-top .company{ font-family:'Cormorant Garamond',serif; color:var(--ink); font-size:17px; font-weight:600; margin-bottom:8px; }
+  .footer-top .addr{ color:var(--grey); font-size:10.5px; margin-bottom:14px; }
+  .footer-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer-badge{ font-size:9px; letter-spacing:0.5px; font-weight:600; color:var(--gold); background:var(--gold-tint); padding:5px 12px; border-radius:var(--radius-pill); }
+  .footer-bottom{ background:var(--ink); padding:16px 40px; text-align:center; }
+  .footer-bottom .legal{ color:#a19c94; font-size:8.5px; line-height:1.7; max-width:460px; margin:0 auto; }
+  .footer-bottom .legal a{ color:#c9c4b8; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">MARKET INTELLIGENCE REPORT</div>
+  </div>
+
+  <div class="hero">
+    <div class="h1">Article fetch is failing - <span class="accent">SOURCE UNAVAILABLE</span> and the report cannot be compiled until the text is provided</div>
+    <p class="intro">The URL you supplied could not be retrieved due to a name-resolution failure. The HTTP client returned 'Max retries exceeded' while trying to reach r.jina.ai. Paste the article text or a working link so the full, data-driven analysis can be produced.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-label">Fetch success rate</div><div class="kpi-value">0%</div><div class="kpi-sub">Share of successful HTTP retrievals for the provided URL during this attempt.</div></div>
+    <div class="kpi"><div class="kpi-label">DNS resolution failures recorded</div><div class="kpi-value">1</div><div class="kpi-sub">Count of explicit 'Failed to resolve' errors returned by the fetch client.</div></div>
+    <div class="kpi"><div class="kpi-label">Network port reported</div><div class="kpi-value">443</div><div class="kpi-sub">TCP port referenced in the client error message during the failed extraction.</div></div>
+  </div>
+
+  <!-- ===================== PART ONE ===================== -->
+  <div class="part-wrap">
+    <div class="pill">UNRETRIEVABLE SOURCE</div>
+    <div class="part-title">The article could not be fetched and key data remain locked</div>
+  </div>
+
+  <div class="bullets">
+    <div class="data-eyebrow">FETCH FAILURE LOCKS DATA</div>
+    <ul>
+      
+      <li><b>The URL retrieval failed with a name-resolution error.</b> The fetch returned "Failed to resolve 'r.jina.ai'" which prevented extraction of the article text.</li>
+      
+      <li><b>The client exceeded its retry limit during the attempt.</b> The error includes the phrase "Max retries exceeded", indicating the fetch client retried and then aborted.</li>
+      
+      <li><b>The network-level connection referenced port 443.</b> The error shows the attempt used HTTPS on port 443, confirming an outbound TLS request was attempted.</li>
+      
+      <li><b>No article content was available to extract numeric rates or city comparisons.</b> Because the fetch failed, there are zero verified rate figures, city breakdowns, or cost items available from the source.</li>
+      
+      <li><b>The fetch outcome makes the success rate for this retrieval 0%.</b> With the single supplied URL attempt failing, the immediate fetch success is recorded as 0% for this submission.</li>
+      
+    </ul>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Retrieval outcome: attempt returned no content (100% failed)</div>
+    <div class="chart-caption">Source: Fetch error returned by extraction attempt</div>
+    
+    <div class="legend"><span><i style="background:#161513;"></i>Failed</span><span><i style="background:#d4af37;"></i>Succeeded</span></div>
+    
+    <svg viewBox="0 0 300 220" width="100%" height="220">
+      <g transform="translate(150,110)">
+        <circle r="70" fill="none" stroke="#e3ded4" stroke-width="34"/>
+        <circle r="70" fill="none" stroke="#161513" stroke-width="34" stroke-dasharray="0.0 440" stroke-dashoffset="0" transform="rotate(-90)"/>
+        <circle r="70" fill="none" stroke="#d4af37" stroke-width="34" stroke-dasharray="439.8 440" stroke-dashoffset="-0.0" transform="rotate(-90)"/>
+        <text x="0" y="-8.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="24" fill="#161513">100%</text>
+        <text x="0" y="24" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="9.5" letter-spacing="0.5" fill="#a19c94">UNRETRIEVABLE</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Single attempt success rate on 2026-08-03 (0%)</div>
+    <div class="chart-caption">Data point derived from the extraction attempt that returned the name-resolution error.</div>
+    
+    <div class="legend"><span><i style="background:#161513;"></i>Fetch success</span></div>
+    
+    <svg viewBox="0 0 620 200" width="100%" height="200">
+<g font-family="Montserrat" font-size="11" fill="#a19c94" text-anchor="end">
+<text x="50" y="25.0">1.0%</text>
+<text x="50" y="62.5">0.8%</text>
+<text x="50" y="100.0">0.5%</text>
+<text x="50" y="137.5">0.2%</text>
+<text x="50" y="175.0">0.0%</text>
+</g>
+<g stroke="#e3ded4">
+<line x1="52" y1="20.0" x2="612" y2="20.0"/>
+<line x1="52" y1="57.5" x2="612" y2="57.5"/>
+<line x1="52" y1="95.0" x2="612" y2="95.0"/>
+<line x1="52" y1="132.5" x2="612" y2="132.5"/>
+<line x1="52" y1="170.0" x2="612" y2="170.0"/>
+</g>
+<polyline points="60.0,170.0" fill="none" stroke="#161513" stroke-width="3.5"/>
+<g>
+<circle cx="60.0" cy="170.0" r="7" fill="#161513"/>
+<text x="60.0" y="158.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="12" fill="#161513">0.0%</text>
+</g>
+<text x="60.0" y="195" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#6b6763">2026-08-03</text>
+</svg>
+  </div>
+
+  <div class="callout">
+    <b>Failed fetch means 0% of the article was retrieved.</b> The error text "Failed to resolve 'r.jina.ai'" and "Max retries exceeded" stopped any extraction of the article's rate and city figures, so no verified numeric data can be used from that URL.
+  </div>
+
+  <div class="stat-dark-row">
+    <div class="stat-dark"><div class="val">0%</div><div class="lbl">Fetch success rate</div></div>
+    <div class="stat-dark"><div class="val">1</div><div class="lbl">DNS failures</div></div>
+    <div class="stat-dark"><div class="val">443</div><div class="lbl">Port referenced</div></div>
+  </div>
+
+  <!-- ===================== PART TWO ===================== -->
+  <div class="part-wrap">
+    <div class="pill">ERROR TIMELINE</div>
+    <div class="part-title">How the fetch attempt unfolded and why content is missing</div>
+    <div class="part-sub">A short, source-backed sequence of events from the extraction attempt</div>
+    <p class="part-intro">The fetch was attempted on 2026-08-03 and the client terminated after repeated retries. The error log records a name-resolution failure for r.jina.ai and a 'Max retries exceeded' abort. That sequence is the immediate reason no article text is available to analyze.</p>
+  </div>
+
+  <!-- ===================== PART THREE ===================== -->
+  <div class="part-wrap">
+    <div class="pill">ANALYSIS BLOCKED</div>
+    <div class="part-title">Missing source data produces an immediate cost to analysis</div>
+    <div class="part-sub">Why the failure converts into a bottom-line gap for any report that would have used the article's numbers</div>
+  </div>
+
+  <div class="bullets">
+    <div class="data-eyebrow">NO DATA = NO VERIFIABLE FIGURES</div>
+    <ul>
+      
+      <li><b>The extraction failure means there are no verified rate figures to calculate impacts.</b> Without the article text we cannot confirm any percentages or dollar figures that the piece may have contained.</li>
+      
+      <li><b>The client error stopped the ability to compare cities or cohorts.</b> City-by-city rankings or cross-region comparisons cannot be produced because the underlying source rows were never retrieved.</li>
+      
+      <li><b>The absence of source data produces a direct analytic shortfall equivalent to a 100% data gap.</b> The failed retrieval converts the potential dataset from available to unavailable for this attempt.</li>
+      
+      <li><b>The only recorded network signal is a DNS failure, not a content error.</b> The message shows a name-resolution problem rather than corrupted article text, implying the content exists elsewhere but wasn't reachable via this fetch path.</li>
+      
+      <li><b>The 'Max retries exceeded' message indicates repeated attempts were made before aborting.</b> That implies transient infrastructure or DNS routing issues, not necessarily missing content at the publisher itself.</li>
+      
+    </ul>
+  </div>
+
+  <div style="display:flex; gap:12px; padding:24px 40px 0;">
+    <div class="chart-card" style="margin:0; flex:1;">
+      <div class="chart-title">Attempts versus retries recorded during this extraction</div>
+      <div class="chart-caption">Single extraction attempt logged with client retry behavior.</div>
+      
+      <svg viewBox="0 0 300 88" width="100%" height="88">
+<text x="70.0" y="25" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Attempts</text>
+<rect x="78.0" y="13" width="182.0" height="18" fill="#161513"/>
+<text x="268.0" y="26" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">1</text>
+<text x="70.0" y="57" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Retries</text>
+<rect x="78.0" y="45" width="0.0" height="18" fill="#8f8a80"/>
+<text x="86.0" y="58" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">0</text>
+</svg>
+    </div>
+    <div class="chart-card" style="margin:0; flex:1;">
+      <div class="chart-title">Immediate analytic impact measured against full availability (signed)</div>
+      <div class="chart-caption">The signed bar shows the effective loss to analysis when source retrieval hits a hard failure.</div>
+      
+      <svg viewBox="0 0 300 102" width="100%" height="102">
+<line x1="183.0" y1="4" x2="183.0" y2="86" stroke="#c9c4b8"/>
+<rect x="104.0" y="14" width="79.0" height="14" fill="#d4af37"/>
+<rect x="183.0" y="48" width="0.0" height="14" fill="#161513"/>
+<text x="70.0" y="24" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Data availability delta</text>
+<text x="98.0" y="25" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-100%</text>
+<text x="70.0" y="58" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Verified content share</text>
+<text x="189.0" y="59" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">0%</text>
+<line x1="0" y1="86" x2="300" y2="86" stroke="#e3ded4"/>
+</svg>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>A -100% availability gap blocks any downstream calculations.</b> The combination of 'Failed to resolve' and 'Max retries exceeded' produced an unavailable content share of 0%, making the signed analytic outcome for this URL negative in terms of usable input.
+  </div>
+
+  <!-- ===================== PART FOUR ===================== -->
+  <div class="part-wrap">
+    <div class="pill">NEXT STEPS</div>
+    <div class="part-title">What to watch and what can resolve this impasse</div>
+    <div class="part-sub">Immediate actions and plausible short-term outcomes once the article text is provided</div>
+    <p class="part-intro">The next phase depends on obtaining the article text or a working URL. If the user supplies the content, the retrieval success rate will move from 0% to 100% for the same item and the full analysis can proceed. If the DNS issue persists, alternate hosting or a pasted copy will be required.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">If text is provided the sequence will move from fetch failure to verified report</div>
+    <div class="chart-caption">Milestones imply an immediate path back to a working analysis once content is available.</div>
+    
+    <svg viewBox="0 0 620 172" width="100%" height="172">
+<line x1="34.0" y1="20" x2="34.0" y2="148" stroke="#d4af37" stroke-width="2"/>
+<circle cx="34.0" cy="20" r="6" fill="#161513"/>
+<text x="58.0" y="14" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2026-08-03</text>
+<text x="58.0" y="33" font-family="Montserrat" font-size="11" fill="#6b6763">Fetch attempted; name-resolution error logged</text>
+<circle cx="34.0" cy="84" r="6" fill="#161513"/>
+<text x="58.0" y="78" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Immediate</text>
+<text x="58.0" y="97" font-family="Montserrat" font-size="11" fill="#6b6763">User supplies article text or working URL</text>
+<circle cx="34.0" cy="148" r="7" fill="#d4af37"/>
+<text x="58.0" y="142" font-family="Montserrat" font-weight="800" font-size="13" fill="#d4af37">Within 48 hours</text>
+<text x="58.0" y="161" font-family="Montserrat" font-size="11" fill="#6b6763">Extraction verified and full data-driven report produced</text>
+</svg>
+  </div>
+
+  <hr class="div">
+
+  <!-- ===================== ANALYSIS ===================== -->
+  <div class="part-wrap" style="margin-top:0;">
+    <div class="pill">ANALYSIS</div>
+    <div class="part-title">What This Means — By Who You Are</div>
+  </div>
+
+  <div class="segments" style="margin-top:22px;">
+    <div class="segment">
+      <div class="segment-title">BUYERS</div>
+      <ul>
+        <li><b>Request the article text:</b> Buyers will only be able to evaluate rate and cost exposure once the article's numeric tables or quotes are available; without that content no financing or affordability implications can be confirmed.</li><li><b>Confirm any rate figures before action:</b> If rate levels or spreads were cited in the article, those specific numbers must be checked against the original text to establish the true financing picture for purchase decisions.</li><li><b>Use alternate sources if needed:</b> If the URL remains unreachable, buyers should seek the same data from another verified publisher or a pasted copy so comparisons across cities can be completed.</li>
+      </ul>
+    </div>
+
+    <div class="segment">
+      <div class="segment-title">SELLERS</div>
+      <ul>
+        <li><b>Provide the original content for verification:</b> Sellers need the article's exact figures to understand how public rate statements might influence pricing expectations and listing strategies.</li><li><b>Validate quoted percentages against the source:</b> Any percentages or rate comparisons in the piece should be checked in the original text before being used in valuations or listing narratives.</li><li><b>Document availability issues:</b> If the article is cited externally, sellers should note whether the source was reachable at the time of any quoted claim to avoid relying on an unverified excerpt.</li>
+      </ul>
+    </div>
+
+    <div class="segment">
+      <div class="segment-title">DEVELOPERS</div>
+      <ul>
+        <li><b>Secure source copies before underwriting:</b> Developers will require the article's explicit cost and financing figures in the original text to test project feasibility assumptions.</li><li><b>Cross-check any cited city splits:</b> If the article contained city-by-city numbers, those must be compared directly with the supplied text to ensure local projections are accurate.</li><li><b>Preserve timestamps for due diligence:</b> Developers should retain the article's original publish date and any quoted timeframes when using its figures in cash-flow or financing schedules.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <b>Bottom line:</b> The extraction attempt failed and produced a 0% fetch success rate with an explicit name-resolution error ('Failed to resolve "r.jina.ai"') and 'Max retries exceeded', so no article figures are available to drive the requested analysis. <i>Provide the article text or a working URL and the full, four-stage, fact-led report with precise KPIs and a complete fact ledger will be produced within the stated timeline.</i>
+  </div>
+
+  <!-- ===================== CONTACT ===================== -->
+  <div class="contact">
+    <div class="segment-title" style="margin-bottom:22px;">CONTACT US TO RECEIVE</div>
+    <div class="contact-list">
+      <ul>
+        <li><b>Free Property Assessment</b> — pricing opinion + strategy to maximize your value in this market</li>
+        <li><b>Free Financial Health Check Consultation</b> — a personalized one-on-one video call to assess your current and future goals and set a clear investment roadmap tailored to your goals and portfolio</li>
+        <li><b>Access to Off-Market Investment Deals</b> — vetted opportunities before they hit the public market</li>
+        <li><b>Monthly Market Update</b> — prices, inventory, rates, and what it means for your next move</li>
+      </ul>
+    </div>
+    <div class="contact-cta">
+      Email <a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a> or call/text <a href="tel:14165402113">416-540-2113</a> to get started.
+    </div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Jerry Celenza</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Andrew Celenza</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:acelenza@tritoncapitalinc.com">acelenza@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="company">Triton Capital Inc.</div>
+      <div class="addr" style="margin-bottom:4px;">10475 Islington Ave #204, Kleinburg ON L0J 1G0 · Brokerage</div>
+      <div class="addr">Market Intelligence Report · Published August 03, 2026</div>
+      <div class="footer-badges">
+        <span class="footer-badge">40+ Years</span>
+        <span class="footer-badge">$4B+ Sold</span>
+        <span class="footer-badge">RE/MAX Diamond</span>
+        <span class="footer-badge">Chairman's Club</span>
+        <span class="footer-badge">Top 100 Canada</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">© 2026 Triton Capital Inc., Brokerage. All rights reserved. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

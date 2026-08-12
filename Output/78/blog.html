@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Market Intelligence Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-mid:#8f8a80;
+    --grey-light:#a19c94;
+    --grey-pale:#d7d2c5;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+    --shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{ width:100%; max-width:680px; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(22,21,19,0.10); }
+
+  .topbar{ padding:26px 40px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--hairline); }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; line-height:1.4; }
+
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); }
+
+  .hero{ padding:40px 40px 30px; text-align:center; }
+  .h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:30px; line-height:1.28; color:var(--ink); margin-bottom:20px; }
+  .h1 .accent{ color:var(--gold); }
+  .intro{ color:var(--grey); font-size:14px; line-height:1.85; max-width:540px; margin:0 auto 22px; }
+  .meta{ font-size:10.5px; letter-spacing:1.2px; color:var(--grey-light); text-transform:uppercase; font-weight:600; }
+
+  .kpis{ display:flex; gap:10px; padding:26px 40px 6px; }
+  .kpi{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:16px 12px; text-align:center; box-shadow:var(--shadow); }
+  .kpi-label{ font-size:8.5px; letter-spacing:0.7px; color:var(--grey-light); font-weight:600; text-transform:uppercase; margin-bottom:10px; line-height:1.4; }
+  .kpi-value{ font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+  .kpi-sub{ font-size:9px; color:var(--grey); line-height:1.4; }
+
+  .part-wrap{ padding:0 40px; margin-top:44px; text-align:center; }
+  .part-wrap .pill{ margin-bottom:16px; }
+  .part-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; line-height:1.3; color:var(--ink); margin-bottom:4px; }
+  .part-sub{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--gold); margin-bottom:18px; }
+  .part-intro{ font-size:13px; line-height:1.75; color:var(--grey); border-left:2px solid var(--gold); padding-left:16px; margin:0 auto 6px; max-width:520px; text-align:left; }
+
+  .data-eyebrow{ font-size:9.5px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:14px; }
+
+  .bullets{ padding:24px 40px 0; }
+  .bullets ul{ list-style:none; }
+  .bullets li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:13px; }
+  .bullets li:last-child{ margin-bottom:0; }
+  .bullets li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .bullets li b{ color:var(--ink); font-weight:700; }
+
+  .chart-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 20px 16px; margin:24px 40px 0; box-shadow:var(--shadow); }
+  .chart-title{ font-size:11px; letter-spacing:0.3px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .chart-caption{ font-size:9.5px; color:var(--grey-light); margin-bottom:16px; }
+  .legend{ display:flex; gap:18px; font-size:9.5px; color:var(--grey); margin-bottom:10px; flex-wrap:wrap; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .stat-dark-row{ display:flex; gap:10px; padding:24px 40px 0; }
+  .stat-dark{ flex:1; background:var(--ink); border-radius:var(--radius-sm); padding:18px 14px; text-align:center; }
+  .stat-dark .val{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--gold-light); margin-bottom:6px; letter-spacing:-0.2px; }
+  .stat-dark .lbl{ font-size:9px; color:#cfc9bc; line-height:1.5; }
+
+  .callout{ margin:24px 40px 0; background:var(--gold-tint); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:18px 20px; font-size:12.5px; line-height:1.75; color:var(--grey); }
+  .callout b{ color:var(--ink); }
+
+  .verdict{ margin:28px 40px 0; background:var(--ink); border-radius:var(--radius); padding:22px 24px; color:#e8e4da; font-size:12.5px; line-height:1.7; }
+  .verdict b{ color:var(--gold-light); }
+  .verdict i{ color:#e8e4da; }
+
+  hr.div{ border:none; border-top:1px solid var(--hairline); margin:40px 40px; }
+
+  .segments{ padding:0 40px; display:flex; flex-direction:column; gap:14px; }
+  .segment{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 22px; box-shadow:var(--shadow); }
+  .segment-title{ display:inline-flex; font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); margin-bottom:14px; }
+  .segment ul{ list-style:none; }
+  .segment li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:12px; }
+  .segment li:last-child{ margin-bottom:0; }
+  .segment li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .segment li b{ color:var(--ink); font-weight:700; }
+
+  .table-wrap{ padding:24px 40px 0; }
+  .table-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+  table{ width:100%; border-collapse:collapse; text-align:left; font-size:12px; }
+  th{ background:var(--ink); color:#ffffff; font-weight:600; padding:14px 16px; font-size:10px; letter-spacing:1px; text-transform:uppercase; border-bottom:1px solid var(--hairline); }
+  td{ padding:12px 16px; color:var(--grey); border-bottom:1px solid var(--hairline); }
+  tr:last-child td{ border-bottom:none; }
+  tr:nth-child(even) td{ background:var(--bg); }
+  tr td:first-child{ font-weight:600; color:var(--ink); }
+  tr.total td{ background:var(--gold-tint); font-weight:700; color:var(--ink); }
+
+  .contact{ margin:38px 40px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:30px 26px 24px; text-align:center; box-shadow:var(--shadow); }
+  .contact-list{ text-align:left; max-width:520px; margin:0 auto 22px; }
+  .contact-list ul{ list-style:none; }
+  .contact-list li{ position:relative; padding-left:20px; font-size:12.5px; line-height:1.7; color:var(--grey); margin-bottom:11px; }
+  .contact-list li:last-child{ margin-bottom:0; }
+  .contact-list li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .contact-list li b{ color:var(--ink); font-weight:700; }
+  .contact-cta{ padding-top:20px; border-top:1px solid var(--hairline); font-size:11px; color:var(--grey-light); }
+  .contact-cta a{ color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold); }
+
+  .forward{ text-align:center; padding:30px 40px; color:var(--grey-light); font-size:11px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  .signatures{ display:flex; gap:12px; padding:0 40px; }
+  .sig{ flex:1; display:flex; flex-direction:column; align-items:center; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:24px 10px 20px; font-size:11px; line-height:1.7; color:var(--grey); text-align:center; box-shadow:var(--shadow); }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9.5px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9.5px; }
+
+  .footer{ padding:0; }
+  .footer-top{ padding:30px 40px 24px; text-align:center; border-top:1px solid var(--hairline); }
+  .footer-top .company{ font-family:'Cormorant Garamond',serif; color:var(--ink); font-size:17px; font-weight:600; margin-bottom:8px; }
+  .footer-top .addr{ color:var(--grey); font-size:10.5px; margin-bottom:14px; }
+  .footer-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer-badge{ font-size:9px; letter-spacing:0.5px; font-weight:600; color:var(--gold); background:var(--gold-tint); padding:5px 12px; border-radius:var(--radius-pill); }
+  .footer-bottom{ background:var(--ink); padding:16px 40px; text-align:center; }
+  .footer-bottom .legal{ color:#a19c94; font-size:8.5px; line-height:1.7; max-width:460px; margin:0 auto; }
+  .footer-bottom .legal a{ color:#c9c4b8; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">MARKET INTELLIGENCE REPORT<br>AUGUST 12, 2026</div>
+  </div>
+
+  <div class="hero">
+    <div class="h1">National Asking Rents Show A Break In Declines - <span class="accent">Early Stabilization Signals</span> as Toronto and Nova Scotia Drive a Sharper Divide</div>
+    <p class="intro">July data show a fourth straight monthly increase in asking rents after 22 months of annual declines. National asking rent was $2,037, down -4.0% year-over-year but up +0.2% from June. The recovery signal is concentrated in a few cities while many suburbs still post deep declines.</p>
+    <div class="meta">August 12, 2026 &middot; Triton Capital Inc.</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-label">National average asking rent (July 2026)</div><div class="kpi-value">$2,037</div><div class="kpi-sub">Aggregate asking rent for all property types in July 2026.</div></div>
+    <div class="kpi"><div class="kpi-label">Year-over-year change (July 2026)</div><div class="kpi-value">-4.0%</div><div class="kpi-sub">Annual change in national asking rent versus July 2025.</div></div>
+    <div class="kpi"><div class="kpi-label">Month-over-month change (June→July 2026)</div><div class="kpi-value">+0.2%</div><div class="kpi-sub">National asking rents rose from June to July 2026.</div></div>
+    
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="part-wrap">
+    <div class="pill">CITY-SUBURB RIFT</div>
+    <div class="part-title">Two-Speed Rents: Central Cities Stabilize While Suburbs Continue To Fall</div>
+  </div>
+  <div class="bullets">
+    <div class="data-eyebrow">TORONTO STABILIZES, SUBURBS SLUMP</div>
+    <ul>
+      <li><b>Toronto's asking rents barely fell year-over-year.</b> Toronto recorded $2,577 in July, down -0.6% annually but up +1.6% from June, the best performance among the six largest cities.</li><li><b>North Vancouver is the country's most expensive rental node.</b> Average asking rent there was $3,019 in July, keeping top-tier listings concentrated on the North Shore.</li><li><b>Dartmouth posted the largest annual gain in Canada.</b> Dartmouth's asking rent rose +13.1% year-over-year to $2,376, driven by a larger share of two-bedroom listings.</li><li><b>Several suburban markets are still recording double-digit declines.</b> Côte Saint-Luc fell -12.9% while Abbotsford and Markham were down -12.4% and -11.9%, respectively, showing the recovery has not spread to many commuter markets.</li><li><b>Available listings are smaller while $/sq ft stays elevated.</b> The average unit size fell to 831 sq ft year-over-year and average asking rent per square foot across the six largest markets held at $2.54.</li>
+    </ul>
+  </div>
+  
+  <div class="stat-dark-row">
+    
+    <div class="stat-dark"><div class="val">$2,037</div><div class="lbl">National average asking rent (July)</div></div>
+    
+    <div class="stat-dark"><div class="val">-4.0%</div><div class="lbl">Year-over-year change (July)</div></div>
+    
+    <div class="stat-dark"><div class="val">831 sq ft</div><div class="lbl">Average unit size (available listings)</div></div>
+    
+  </div>
+  
+  <div class="chart-card">
+    <div class="chart-title">Highest Asking Rents by City - North Vancouver Leads at $3,019</div>
+    <div class="chart-caption">Source: Rentals.ca & Urbanation (July 2026 listings).</div>
+    
+    <svg viewBox="0 0 620 440" width="100%" height="440">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">North Vancouver</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$3,019</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Toronto</text>
+<rect x="130.0" y="45" width="367.0" height="18" fill="#8f8a80"/>
+<text x="505.0" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$2,577</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">North York</text>
+<rect x="130.0" y="77" width="365.1" height="18" fill="#8f8a80"/>
+<text x="503.1" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$2,563</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Richmond</text>
+<rect x="130.0" y="109" width="361.3" height="18" fill="#8f8a80"/>
+<text x="499.3" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$2,537</text>
+<text x="122.0" y="153" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Burnaby</text>
+<rect x="130.0" y="141" width="361.1" height="18" fill="#8f8a80"/>
+<text x="499.1" y="154" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$2,535</text>
+<text x="122.0" y="185" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Dartmouth</text>
+<rect x="130.0" y="173" width="338.4" height="18" fill="#8f8a80"/>
+<text x="476.4" y="186" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$2,376</text>
+<text x="122.0" y="217" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Halifax</text>
+<rect x="130.0" y="205" width="336.8" height="18" fill="#8f8a80"/>
+<text x="474.8" y="218" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$2,365</text>
+<text x="122.0" y="249" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Quebec City</text>
+<rect x="130.0" y="237" width="216.2" height="18" fill="#8f8a80"/>
+<text x="354.2" y="250" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$1,518</text>
+<text x="122.0" y="281" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Regina</text>
+<rect x="130.0" y="269" width="199.8" height="18" fill="#8f8a80"/>
+<text x="337.8" y="282" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$1,403</text>
+<text x="122.0" y="313" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Saskatoon</text>
+<rect x="130.0" y="301" width="199.7" height="18" fill="#8f8a80"/>
+<text x="337.7" y="314" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$1,402</text>
+<text x="122.0" y="345" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Lloydminster</text>
+<rect x="130.0" y="333" width="190.6" height="18" fill="#8f8a80"/>
+<text x="328.6" y="346" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$1,338</text>
+<text x="122.0" y="377" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Medicine Hat</text>
+<rect x="130.0" y="365" width="190.4" height="18" fill="#8f8a80"/>
+<text x="328.4" y="378" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$1,337</text>
+<text x="122.0" y="409" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Fort McMurray</text>
+<rect x="130.0" y="397" width="187.0" height="18" fill="#8f8a80"/>
+<text x="325.0" y="410" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$1,313</text>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Annual Change in Asking Rent Across Six Largest Cities - Toronto Shows Smallest Drop</div>
+    <div class="chart-caption">Year-over-year percent change in asking rent by city, July 2026. Source: Rentals.ca & Urbanation.</div>
+    
+    <svg viewBox="0 0 620 238" width="100%" height="238">
+<line x1="352.0" y1="4" x2="352.0" y2="222" stroke="#c9c4b8"/>
+<rect x="322.9" y="14" width="29.1" height="14" fill="#d4af37"/>
+<rect x="274.5" y="48" width="77.5" height="14" fill="#161513"/>
+<rect x="235.7" y="82" width="116.3" height="14" fill="#161513"/>
+<rect x="177.6" y="116" width="174.4" height="14" fill="#161513"/>
+<rect x="134.0" y="150" width="218.0" height="14" fill="#161513"/>
+<rect x="134.0" y="184" width="218.0" height="14" fill="#161513"/>
+<text x="92.0" y="24" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">Toronto</text>
+<text x="316.9" y="25" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-0.6%</text>
+<text x="92.0" y="58" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">Montreal</text>
+<text x="268.5" y="59" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-1.6%</text>
+<text x="92.0" y="92" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">Ottawa</text>
+<text x="229.7" y="93" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-2.4%</text>
+<text x="92.0" y="126" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">Edmonton</text>
+<text x="171.6" y="127" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-3.6%</text>
+<text x="92.0" y="160" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">Calgary</text>
+<text x="128.0" y="161" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-4.5%</text>
+<text x="92.0" y="194" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">Vancouver</text>
+<text x="128.0" y="195" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-4.5%</text>
+<line x1="0" y1="222" x2="620" y2="222" stroke="#e3ded4"/>
+</svg>
+  </div>
+  <div class="verdict"><b>Stabilization is concentrated in a few centres, not uniform across regions.</b> Toronto's month-over-month gain of +1.6% and Dartmouth's +13.1% year-over-year show pockets of strength, while many suburbs keep posting double-digit declines such as Côte Saint-Luc at -12.9%.</div>
+
+  <!-- SECTION 2 -->
+  <div class="part-wrap">
+    <div class="pill">THE RECENT SLIDE</div>
+    <div class="part-title">How Two Years of Decline Set Up July's Seasonal Pause</div>
+    <div class="part-sub">March lows and easing annual declines produced the current fragile inflection.</div>
+    <p class="part-intro">Rents hit a 35-month low in March 2026 and have recorded 22 consecutive months of annual decline through July. Over the past two years asking rents have fallen 7.5% in total. July's -4.0% annual decline was the smallest since February 2026, creating the conditions for possible stabilization.</p>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="part-wrap">
+    <div class="pill">WHO GETS RELIEF</div>
+    <div class="part-title">The Cost/Outcome Squeeze: Purpose-Built Units Hold Up While Other Supply Falls Faster</div>
+    <div class="part-sub">Listing type and unit size are driving the distribution of declines and resilience.</div>
+  </div>
+  <div class="bullets">
+    <div class="data-eyebrow">RENT DECLINE IS TYPE-SPECIFIC</div>
+    <ul>
+      <li><b>Purpose-built asking rents showed the smallest annual decline.</b> Purpose-built rents fell -2.6% year-over-year to $2,041, making them the most resilient listing type nationally.</li><li><b>Condo asking rents fell materially faster than purpose-built units.</b> Condo rents were down -6.3% year-over-year to $2,063, with studio condos plunging -9.6% to $1,594.</li><li><b>Secondary-market units (houses and townhomes) suffered the largest annual drop.</b> These unit types fell -7.5% year-over-year to $2,007, pulling down overall averages more than purpose-built stock.</li><li><b>Three-bedroom units recorded the smallest national decline among unit sizes.</b> Three-bedroom asking rents were down -2.1% to $2,515, showing resilience versus studios and one-bedrooms.</li><li><b>Rent per square foot held steady even as unit footprints shrank.</b> Average $/sq ft across the six largest cities stayed at $2.54 while average available unit size declined to 831 sq ft.</li>
+    </ul>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Average Asking Rent by Listing Type - Condos and Purpose-built Close in July</div>
+    <div class="chart-caption">Average asking rent by listing type in July 2026. Source: Rentals.ca & Urbanation.</div>
+    
+    <svg viewBox="0 0 300 120" width="100%" height="120">
+<text x="70.0" y="25" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Purpose-built</text>
+<rect x="78.0" y="13" width="180.1" height="18" fill="#161513"/>
+<text x="266.1" y="26" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">$2,041</text>
+<text x="70.0" y="57" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Condo</text>
+<rect x="78.0" y="45" width="182.0" height="18" fill="#d4af37"/>
+<text x="268.0" y="58" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">$2,063</text>
+<text x="70.0" y="89" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Other</text>
+<rect x="78.0" y="77" width="177.1" height="18" fill="#161513"/>
+<text x="263.1" y="90" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">$2,007</text>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Annual Rent Change by Listing Type (YoY %) - Secondary Units Decline Most</div>
+    <div class="chart-caption">Year-over-year percent change by listing type, July 2026. Source: Rentals.ca & Urbanation.</div>
+    
+    <svg viewBox="0 0 300 136" width="100%" height="136">
+<line x1="183.0" y1="4" x2="183.0" y2="120" stroke="#c9c4b8"/>
+<rect x="155.6" y="14" width="27.4" height="14" fill="#161513"/>
+<rect x="116.6" y="48" width="66.4" height="14" fill="#161513"/>
+<rect x="104.0" y="82" width="79.0" height="14" fill="#d4af37"/>
+<text x="70.0" y="24" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Purpose-built</text>
+<text x="149.6" y="25" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-2.6%</text>
+<text x="70.0" y="58" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Condo</text>
+<text x="110.6" y="59" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-6.3%</text>
+<text x="70.0" y="92" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Other</text>
+<text x="98.0" y="93" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-7.5%</text>
+<line x1="0" y1="120" x2="300" y2="120" stroke="#e3ded4"/>
+</svg>
+  </div>
+  <div class="verdict"><b>Listing composition determines who sees rent relief versus who keeps falling.</b> Purpose-built rents were down only -2.6% compared with -6.3% for condos and -7.5% for other units, which means where supply is concentrated (purpose-built versus secondary stock) is shaping local outcomes.</div>
+
+  <!-- SECTION 4 -->
+  <div class="part-wrap">
+    <div class="pill">WHAT COMES NEXT</div>
+    <div class="part-title">Sequence of Mid-2026 Lows and Easing Declines Implies Further Stabilization Is Plausible</div>
+    <div class="part-sub">Watch seasonal momentum, Toronto's listings, and provincial jump-points.</div>
+    <p class="part-intro">July's monthly gains suggest a cautious pause in the downtrend, not a full rebound. If monthly increases continue and listings remain tighter in Toronto, annual declines could narrow further. Provincial leaders like Nova Scotia and localized lease-up activity will determine whether stabilization broadens.</p>
+  </div>
+  
+  <div class="table-wrap">
+    <div class="table-card">
+      <table>
+        <tr></tr>
+        
+        
+      </table>
+    </div>
+  </div>
+  
+  <div class="chart-card">
+    <div class="chart-title">Mid-2026 Milestones Suggest Stabilization If Monthly Gains Persist</div>
+    <div class="chart-caption">Key dated milestones from March to July 2026 that shape the near-term outlook.</div>
+    
+    <svg viewBox="0 0 620 236" width="100%" height="236">
+<line x1="34.0" y1="20" x2="34.0" y2="212" stroke="#d4af37" stroke-width="2"/>
+<circle cx="34.0" cy="20" r="6" fill="#161513"/>
+<text x="58.0" y="14" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Mar 2026</text>
+<text x="58.0" y="33" font-family="Montserrat" font-size="11" fill="#6b6763">National asking rents hit a 35-month low</text>
+<circle cx="34.0" cy="84" r="6" fill="#161513"/>
+<text x="58.0" y="78" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Apr 2026</text>
+<text x="58.0" y="97" font-family="Montserrat" font-size="11" fill="#6b6763">Ontario reached a 46-month low</text>
+<circle cx="34.0" cy="148" r="6" fill="#161513"/>
+<text x="58.0" y="142" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Jul 2026</text>
+<text x="58.0" y="161" font-family="Montserrat" font-size="11" fill="#6b6763">July marked the 22nd consecutive month of annual declines, smallest since</text>
+<text x="58.0" y="175" font-family="Montserrat" font-size="11" fill="#6b6763">Feb 2026</text>
+<circle cx="34.0" cy="212" r="7" fill="#d4af37"/>
+<text x="58.0" y="206" font-family="Montserrat" font-weight="800" font-size="13" fill="#d4af37">Jul 2026</text>
+<text x="58.0" y="225" font-family="Montserrat" font-size="11" fill="#6b6763">Rents rose for a fourth straight month (monthly +0.2%)</text>
+</svg>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="part-wrap">
+    <div class="pill">DEEP DIVE</div>
+    <div class="part-title">Where Gains and Losses Cluster - City and Unit-Type Fractures</div>
+    <div class="part-sub">A detailed look across cities and three-bedroom segments shows which places lead recovery and which lag.</div>
+    <p class="part-intro">The national average conceals sharp local contrasts: some smaller cities posted double-digit annual gains while many suburbs recorded double-digit declines. Three-bedroom units and lease-up buildings in select regions are the core drivers of pockets of strength.</p>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Top Annual Rent Changes by City - Dartmouth and Lloydminster Lead Gains, Côte Saint-Luc and Abbotsford Lead Drops</div>
+    <div class="chart-caption">Annual % change in asking rents by city (selected large and notable markets). Source: Rentals.ca & Urbanation (July 2026).</div>
+    
+    <svg viewBox="0 0 620 504" width="100%" height="504">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Dartmouth</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">13.1%</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Lloydminster</text>
+<rect x="130.0" y="45" width="370.9" height="18" fill="#8f8a80"/>
+<text x="508.9" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">11.3%</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Welland</text>
+<rect x="130.0" y="77" width="226.5" height="18" fill="#8f8a80"/>
+<text x="364.5" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">6.9%</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">North York</text>
+<rect x="130.0" y="109" width="167.4" height="18" fill="#8f8a80"/>
+<text x="305.4" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">5.1%</text>
+<text x="122.0" y="153" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Halifax</text>
+<rect x="130.0" y="141" width="157.6" height="18" fill="#8f8a80"/>
+<text x="295.6" y="154" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">4.8%</text>
+<text x="122.0" y="185" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Toronto</text>
+<rect x="130.0" y="173" width="19.7" height="18" fill="#8f8a80"/>
+<text x="157.7" y="186" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">-0.6%</text>
+<text x="122.0" y="217" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Montreal</text>
+<rect x="130.0" y="205" width="52.5" height="18" fill="#8f8a80"/>
+<text x="190.5" y="218" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">-1.6%</text>
+<text x="122.0" y="249" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Ottawa</text>
+<rect x="130.0" y="237" width="78.8" height="18" fill="#8f8a80"/>
+<text x="216.8" y="250" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">-2.4%</text>
+<text x="122.0" y="281" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Edmonton</text>
+<rect x="130.0" y="269" width="118.2" height="18" fill="#8f8a80"/>
+<text x="256.2" y="282" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">-3.6%</text>
+<text x="122.0" y="313" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Calgary</text>
+<rect x="130.0" y="301" width="147.7" height="18" fill="#8f8a80"/>
+<text x="285.7" y="314" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">-4.5%</text>
+<text x="122.0" y="345" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Vancouver</text>
+<rect x="130.0" y="333" width="147.7" height="18" fill="#8f8a80"/>
+<text x="285.7" y="346" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">-4.5%</text>
+<text x="122.0" y="377" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Longueuil</text>
+<rect x="130.0" y="365" width="357.8" height="18" fill="#8f8a80"/>
+<text x="495.8" y="378" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">-10.9%</text>
+<text x="122.0" y="409" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Markham</text>
+<rect x="130.0" y="397" width="390.6" height="18" fill="#8f8a80"/>
+<text x="528.6" y="410" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">-11.9%</text>
+<text x="122.0" y="441" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Abbotsford</text>
+<rect x="130.0" y="429" width="407.0" height="18" fill="#8f8a80"/>
+<text x="545.0" y="442" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">-12.4%</text>
+<text x="122.0" y="473" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Côte St‑Luc</text>
+<rect x="130.0" y="461" width="423.4" height="18" fill="#8f8a80"/>
+<text x="561.4" y="474" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">-12.9%</text>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Three-Bedroom Asking Rents by Province - B.C. and Nova Scotia at the Top</div>
+    <div class="chart-caption">Three-bedroom average asking rents by province (selected provinces, July 2026). Source: Rentals.ca & Urbanation.</div>
+    
+    <svg viewBox="0 0 620 248" width="100%" height="248">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">B.C.</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$3,265</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Ontario</text>
+<rect x="130.0" y="45" width="402.5" height="18" fill="#8f8a80"/>
+<text x="540.5" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$3,056</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Nova Scotia</text>
+<rect x="130.0" y="77" width="398.4" height="18" fill="#8f8a80"/>
+<text x="536.4" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$3,025</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Quebec</text>
+<rect x="130.0" y="109" width="345.1" height="18" fill="#8f8a80"/>
+<text x="483.1" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$2,620</text>
+<text x="122.0" y="153" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Alberta</text>
+<rect x="130.0" y="141" width="270.2" height="18" fill="#8f8a80"/>
+<text x="408.2" y="154" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$2,052</text>
+<text x="122.0" y="185" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Manitoba</text>
+<rect x="130.0" y="173" width="264.2" height="18" fill="#8f8a80"/>
+<text x="402.2" y="186" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$2,006</text>
+<text x="122.0" y="217" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Saskatchewan</text>
+<rect x="130.0" y="205" width="227.3" height="18" fill="#8f8a80"/>
+<text x="365.3" y="218" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$1,726</text>
+</svg>
+  </div>
+  <div class="verdict"><b>Gains are concentrated in a handful of cities while losses persist in many commuter markets.</b> Dartmouth (+13.1%) and Lloydminster (+11.3%) show where demand and unit mix pushed rents higher, while Côte Saint‑Luc (-12.9%) and Abbotsford (-12.4%) highlight still-weak suburban pockets.</div>
+
+  <hr class="div">
+
+  <!-- ANALYSIS -->
+  <div class="part-wrap" style="margin-top:0;">
+    <div class="pill">ANALYSIS</div>
+    <div class="part-sub" style="font-size:22px; color:var(--ink);">What This Means &mdash; By Who You Are</div>
+  </div>
+
+  <div class="segments" style="margin-top:22px;">
+    <div class="segment">
+      <div class="segment-title">BUYERS</div>
+      <ul>
+        <li><b>Account for city-suburb divergence:</b> Toronto's -0.6% annual decline combined with a +1.6% monthly gain shows stabilization is concentrated in core cities rather than evenly spread.</li><li><b>Value unit mix in affordability assessments:</b> Average available unit size fell to 831 sq ft and three-bedroom rents were the most resilient (-2.1% nationally), so expected rent outcomes vary substantially by unit type.</li><li><b>Consider provincial rent paths:</b> Nova Scotia posted +4.5% annual apartment/condo gains and leads provincial rents at $2,377, which will affect regional rent comparisons.</li>
+      </ul>
+    </div>
+    <div class="segment">
+      <div class="segment-title">SELLERS</div>
+      <ul>
+        <li><b>Recognize listing-segment performance:</b> Purpose-built listings declined only -2.6% to $2,041 while condos were down -6.3% to $2,063, indicating recovery speed differs by product.</li><li><b>Use local comparables closely:</b> Suburban and commuter markets such as Côte Saint‑Luc (-12.9%) and Markham (-11.9%) remain weak, so comparable-based pricing must reflect deeper local declines.</li><li><b>Watch seasonal momentum for timing:</b> The fourth straight monthly increase (+0.2% nationally) suggests summer gains could improve vacancy absorption if they persist.</li>
+      </ul>
+    </div>
+    <div class="segment">
+      <div class="segment-title">DEVELOPERS</div>
+      <ul>
+        <li><b>Expect lease-up dynamics to differ by delivery timing:</b> Newly completed buildings in Nova Scotia are pushing average asking rents higher, showing lease-up timing and unit mix affect asking-rate outcomes.</li><li><b>Plan product mix around larger-unit resilience:</b> Three-bedroom rents held up best (down -2.1% nationally) and are rising in some provinces, influencing absorption for family-sized units.</li><li><b>Factor geography into delivery pacing:</b> Toronto listings were down roughly 6% year-over-year, tightening available supply there while many suburbs still show elevated listings.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <b>The verdict:</b> July 2026 data show national asking rents of $2,037 with a -4.0% year-over-year decline and a +0.2% month-over-month rise, indicating a narrowing annual decline concentrated in Toronto and Nova Scotia while many suburbs still post double-digit drops (for example Côte Saint‑Luc at -12.9%). <i>If monthly gains persist and listings remain tighter in Toronto (listings down about 6% y/y), national annual declines are likely to keep narrowing into autumn, but the recovery will remain geographically uneven.</i>
+  </div>
+
+  <!-- CONTACT & FOOTER (Static from Sample 1) -->
+  <div class="contact">
+    <div class="segment-title" style="margin-bottom:22px;">CONTACT US TO RECEIVE</div>
+    <div class="contact-list">
+      <ul>
+        <li><b>Free Property Assessment</b> &mdash; pricing opinion + strategy to maximize your value in this market</li>
+        <li><b>Free Financial Health Check Consultation</b> &mdash; a personalized session to map your next purchase, investment, or hold decision against current market conditions and plan your next move with clarity</li>
+        <li><b>Access to Off-Market Investment Deals</b> &mdash; vetted opportunities before they hit the public market</li>
+        <li><b>Monthly Market Update</b> &mdash; prices, inventory, rates, and what it means for your next move</li>
+      </ul>
+    </div>
+    <div class="contact-cta">
+      Email <a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a> or call/text <a href="tel:14165402113">416-540-2113</a> to get started.
+    </div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Sarah Jenkins</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Michael Chen</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:mchen@tritoncapitalinc.com">mchen@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="company">Triton Capital Inc.</div>
+      <div class="addr">10473 Islington Ave #204, Kleinburg ON L0J 1G0 &middot; Brokerage</div>
+      <div class="footer-badges">
+        <span class="footer-badge">40+ Years</span>
+        <span class="footer-badge">$4B+ Sold</span>
+        <span class="footer-badge">RE/MAX Diamond</span>
+        <span class="footer-badge">Chairman's Club</span>
+        <span class="footer-badge">Top 100 Canada</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">&copy; 2026 Triton Capital Inc., Brokerage. All rights reserved. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

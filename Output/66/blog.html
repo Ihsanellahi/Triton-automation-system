@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Market Intelligence Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-mid:#8f8a80;
+    --grey-light:#a19c94;
+    --grey-pale:#d7d2c5;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+    --shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{ width:100%; max-width:680px; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(22,21,19,0.10); }
+
+  .topbar{ padding:26px 40px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--hairline); }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; }
+
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); }
+
+  .hero{ padding:40px 40px 30px; text-align:center; }
+  .h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:30px; line-height:1.28; color:var(--ink); margin-bottom:20px; }
+  .h1 .accent{ color:var(--gold); }
+  .intro{ color:var(--grey); font-size:14px; line-height:1.85; max-width:540px; margin:0 auto 22px; }
+  .meta{ font-size:10.5px; letter-spacing:1.2px; color:var(--grey-light); text-transform:uppercase; font-weight:600; }
+
+  .kpis{ display:flex; gap:10px; padding:26px 40px 6px; }
+  .kpi{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:16px 12px; text-align:center; box-shadow:var(--shadow); }
+  .kpi-label{ font-size:8.5px; letter-spacing:0.7px; color:var(--grey-light); font-weight:600; text-transform:uppercase; margin-bottom:10px; line-height:1.4; }
+  .kpi-value{ font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+  .kpi-sub{ font-size:9px; color:var(--grey); line-height:1.4; }
+
+  .part-wrap{ padding:0 40px; margin-top:44px; text-align:center; }
+  .part-wrap .pill{ margin-bottom:16px; }
+  .part-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; line-height:1.3; color:var(--ink); margin-bottom:4px; }
+  .part-sub{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--gold); margin-bottom:18px; }
+  .part-intro{ font-size:13px; line-height:1.75; color:var(--grey); border-left:2px solid var(--gold); padding-left:16px; margin:0 auto 6px; max-width:520px; text-align:left; }
+
+  .data-eyebrow{ font-size:9.5px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:14px; }
+
+  .bullets{ padding:24px 40px 0; }
+  .bullets ul{ list-style:none; }
+  .bullets li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:13px; }
+  .bullets li:last-child{ margin-bottom:0; }
+  .bullets li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .bullets li b{ color:var(--ink); font-weight:700; }
+
+  .chart-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 20px 16px; margin:24px 40px 0; box-shadow:var(--shadow); }
+  .chart-title{ font-size:11px; letter-spacing:0.3px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .chart-caption{ font-size:9.5px; color:var(--grey-light); margin-bottom:16px; }
+  .legend{ display:flex; gap:18px; font-size:9.5px; color:var(--grey); margin-bottom:10px; flex-wrap:wrap; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .stat-dark-row{ display:flex; gap:10px; padding:24px 40px 0; }
+  .stat-dark{ flex:1; background:var(--ink); border-radius:var(--radius-sm); padding:18px 14px; text-align:center; }
+  .stat-dark .val{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--gold-light); margin-bottom:6px; letter-spacing:-0.2px; }
+  .stat-dark .lbl{ font-size:9px; color:#cfc9bc; line-height:1.5; }
+
+  .callout{ margin:24px 40px 0; background:var(--gold-tint); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:18px 20px; font-size:12.5px; line-height:1.75; color:var(--grey); }
+  .callout b{ color:var(--ink); }
+
+  .verdict{ margin:28px 40px 0; background:var(--ink); border-radius:var(--radius); padding:22px 24px; color:#e8e4da; font-size:12.5px; line-height:1.7; }
+  .verdict b{ color:var(--gold-light); }
+  .verdict i{ color:#e8e4da; }
+
+  hr.div{ border:none; border-top:1px solid var(--hairline); margin:40px 40px; }
+
+  .segments{ padding:0 40px; display:flex; flex-direction:column; gap:14px; }
+  .segment{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 22px; box-shadow:var(--shadow); }
+  .segment-title{ display:inline-flex; font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); margin-bottom:14px; }
+  .segment ul{ list-style:none; }
+  .segment li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:12px; }
+  .segment li:last-child{ margin-bottom:0; }
+  .segment li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .segment li b{ color:var(--ink); font-weight:700; }
+
+  .contact{ margin:38px 40px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:30px 26px 24px; text-align:center; box-shadow:var(--shadow); }
+  .contact-list{ text-align:left; max-width:520px; margin:0 auto 22px; }
+  .contact-list ul{ list-style:none; }
+  .contact-list li{ position:relative; padding-left:20px; font-size:12.5px; line-height:1.7; color:var(--grey); margin-bottom:11px; }
+  .contact-list li:last-child{ margin-bottom:0; }
+  .contact-list li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .contact-list li b{ color:var(--ink); font-weight:700; }
+  .contact-cta{ padding-top:20px; border-top:1px solid var(--hairline); font-size:11px; color:var(--grey-light); }
+  .contact-cta a{ color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold); }
+
+  .forward{ text-align:center; padding:30px 40px; color:var(--grey-light); font-size:11px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  .signatures{ display:flex; gap:12px; padding:0 40px; }
+  .sig{ flex:1; display:flex; flex-direction:column; align-items:center; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:24px 10px 20px; font-size:11px; line-height:1.7; color:var(--grey); text-align:center; box-shadow:var(--shadow); }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9.5px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9.5px; }
+
+  .footer{ padding:0; }
+  .footer-top{ padding:30px 40px 24px; text-align:center; border-top:1px solid var(--hairline); }
+  .footer-top .company{ font-family:'Cormorant Garamond',serif; color:var(--ink); font-size:17px; font-weight:600; margin-bottom:8px; }
+  .footer-top .addr{ color:var(--grey); font-size:10.5px; margin-bottom:14px; }
+  .footer-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer-badge{ font-size:9px; letter-spacing:0.5px; font-weight:600; color:var(--gold); background:var(--gold-tint); padding:5px 12px; border-radius:var(--radius-pill); }
+  .footer-bottom{ background:var(--ink); padding:16px 40px; text-align:center; }
+  .footer-bottom .legal{ color:#a19c94; font-size:8.5px; line-height:1.7; max-width:460px; margin:0 auto; }
+  .footer-bottom .legal a{ color:#c9c4b8; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">MARKET INTELLIGENCE REPORT</div>
+  </div>
+
+  <div class="hero">
+    <div class="h1">Reverse mortgage pricing is climbing - <span class="accent">equity erosion risk</span> and decades of savings can be consumed</div>
+    <p class="intro">Reverse mortgage rates now sit roughly 1–2% above comparable loans, and that premium compounds. With $2.5 trillion in tappable equity held by Canadians 55+, the scale of potential erosion is large.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-label">Home equity held by Canadians aged 55+</div><div class="kpi-value">$2.5 trillion</div><div class="kpi-sub">Size of the latent wealth older households could access.</div></div>
+    <div class="kpi"><div class="kpi-label">Share of Canadians 75+ who still own homes</div><div class="kpi-value">71%</div><div class="kpi-sub">Portion of the oldest cohort remaining in owner-occupied housing.</div></div>
+    <div class="kpi"><div class="kpi-label">Typical reverse rate premium vs similar-term loans</div><div class="kpi-value">1–2%</div><div class="kpi-sub">Extra annual percentage points charged relative to regular mortgages.</div></div>
+  </div>
+
+  <!-- ===================== PART ONE ===================== -->
+  <div class="part-wrap">
+    <div class="pill">SENIOR EQUITY ACCESS</div>
+    <div class="part-title">Age rules create a split in how much value older owners can tap</div>
+  </div>
+
+  <div class="bullets">
+    <div class="data-eyebrow">WHO CAN TAP THE MOST EQUITY RIGHT NOW</div>
+    <ul>
+      
+      <li><b>Homeowners over age 70 can access much larger loan shares than younger eligible owners.</b> The article shows maximum allowable draws rise from about 15% at age 55 to as much as 59% for older applicants, concentrating balance growth in later life.</li>
+      
+      <li><b>There is a very large pool of tappable equity among older households.</b> HomeEquity Bank’s 2024 study estimates $2.5 trillion held by Canadians 55 and up, creating a vast addressable base for equity-release options.</li>
+      
+      <li><b>Most people 75 and older still live in their homes, keeping equity in place longer.</b> Environics Analytics reports that 71% of Canadians 75+ remain homeowners, extending exposure to long-duration lending.</li>
+      
+      <li><b>Provider footprint and provincial limits restrict access in many communities -</b> Equitable, Bloom and Home Trust each limit provinces they serve while HomeEquity operates nationwide, so eligibility often depends on location.</li>
+      
+      <li><b>Lenders screen for minimum value and condition, excluding many lower-value houses.</b> Typical minimums run between $200,000 and $300,000 and homes must be owner-occupied and in sound repair.</li>
+      
+    </ul>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Maximum loan share by borrower age shows a wide gap (15% vs 59%)</div>
+    <div class="chart-caption">Source: Financial Post summary of lender rules and examples</div>
+    
+    <svg viewBox="0 0 620 190" width="100%" height="190">
+<g stroke="#e3ded4"><line x1="52.0" y1="10" x2="612.0" y2="10"/><line x1="52.0" y1="62" x2="612.0" y2="62"/><line x1="52.0" y1="114" x2="612.0" y2="114"/></g>
+<line x1="52.0" y1="166" x2="612.0" y2="166" stroke="#161513" stroke-width="1.5"/>
+<rect x="217.0" y="135.49152542372883" width="90.0" height="30.508474576271183" fill="#161513"/>
+<text x="262.0" y="125.49152542372883" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">15%</text>
+<text x="262.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Age 55</text>
+<rect x="357.0" y="46.0" width="90.0" height="120.0" fill="#d4af37"/>
+<text x="402.0" y="36.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">59%</text>
+<text x="402.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Age 70+</text>
+</svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Sample points: age versus maximum allowable loan share</div>
+    <div class="chart-caption">Points reflect the article's age-based maximums</div>
+    
+    <svg viewBox="0 0 620 260" width="100%" height="260">
+<line x1="58.0" y1="16.0" x2="600.0" y2="16.0" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="80.7" x2="600.0" y2="80.7" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="145.3" x2="600.0" y2="145.3" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="210.0" x2="600.0" y2="210.0" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="16" x2="58.0" y2="210.0" stroke="#c9c4b8"/>
+<line x1="58.0" y1="210.0" x2="600.0" y2="210.0" stroke="#c9c4b8"/>
+<text x="52.0" y="19.0" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">63%</text>
+<text x="52.0" y="83.7" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">46%</text>
+<text x="52.0" y="148.3" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">28%</text>
+<text x="52.0" y="213.0" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">11%</text>
+<text x="58.0" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">53.5</text>
+<text x="238.7" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">59.5</text>
+<text x="419.3" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">65.5</text>
+<text x="600.0" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">71.5</text>
+<circle cx="103.2" cy="193.8" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="103.2" y="184.8" text-anchor="middle" font-family="Montserrat" font-size="9" fill="#6b6763">Age 55</text>
+<circle cx="554.8" cy="32.2" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="554.8" y="23.2" text-anchor="middle" font-family="Montserrat" font-size="9" fill="#6b6763">Age 70+</text>
+<text x="329.0" y="246" text-anchor="middle" font-family="Montserrat" font-size="10" fill="#a19c94">Age (years)</text>
+<text x="28.0" y="113.0" text-anchor="middle" font-family="Montserrat" font-size="10" fill="#a19c94" transform="rotate(-90 28.0 113.0)">Max loan share (%)</text>
+</svg>
+  </div>
+
+  <div class="callout">
+    <b>Older owners can tap far larger shares of their home's value.</b> A 55-year-old might access about 15% while a borrower over 70 can reach up to 59%; that disparity concentrates long-term balance growth in the oldest households.
+  </div>
+
+  <div class="stat-dark-row">
+    <div class="stat-dark"><div class="val">$2.5 trillion</div><div class="lbl">Equity held by Canadians 55+</div></div>
+    <div class="stat-dark"><div class="val">71%</div><div class="lbl">Share of Canadians 75+ who remain homeowners</div></div>
+    <div class="stat-dark"><div class="val">15%–59%</div><div class="lbl">Range of maximum loan share by age</div></div>
+  </div>
+
+  <!-- ===================== PART TWO ===================== -->
+  <div class="part-wrap">
+    <div class="pill">SECTOR RISE</div>
+    <div class="part-title">How the product set grew from CHIP to multiple entrants</div>
+    <div class="part-sub">Key steps that created today's competitive field</div>
+    <p class="part-intro">CHIP (now HomeEquity) launched the modern sector in 1986. New competitors began arriving after 2018 and HomeEquity reported $2.5 trillion in tappable equity in 2024. Home Trust entered in October 2025 and is expanding through 2026.</p>
+  </div>
+
+  <!-- ===================== PART THREE ===================== -->
+  <div class="part-wrap">
+    <div class="pill">COST PRESSURE</div>
+    <div class="part-title">Interest, fees and penalties squeeze long-run balances</div>
+    <div class="part-sub">How the rate premium and charges translate into reduced estate value</div>
+  </div>
+
+  <div class="bullets">
+    <div class="data-eyebrow">CHARGES THAT ERODE EQUITY</div>
+    <ul>
+      
+      <li><b>Reverse mortgage pricing is roughly 1–2% higher than comparable-term loans.</b> The article states best reverse rates usually run one to two percentage points above regular mortgage rates, creating an immediate annual premium.</li>
+      
+      <li><b>The article’s example shows a $200,000 draw on a $500,000 home can leave only $90,567 after 20 years.</b> HomeEquity Bank’s calculator yields that remaining-equity figure using a 6% interest rate and 2% annual appreciation.</li>
+      
+      <li><b>Up-front transaction costs commonly total several hundred to a few thousand dollars.</b> The piece lists independent legal advice at $500–$750, appraisals at $300–$500 and lender fees from $995 to $2,495, which reduce net proceeds immediately.</li>
+      
+      <li><b>Prepayment penalties can add material exit friction.</b> Closed reverse loans may face penalties ranging from three months’ interest to 5% of the approved loan amount if paid early.</li>
+      
+      <li><b>Most reverse mortgages last only 7 to 12 years in practice.</b> Shorter holding periods mean the heavy interest burden often crystallizes sooner than long-term projections suggest.</li>
+      
+    </ul>
+  </div>
+
+  <div style="display:flex; gap:12px; padding:24px 40px 0;">
+    <div class="chart-card" style="margin:0; flex:1;">
+      <div class="chart-title">Example scenario: initial equity versus remaining equity after 20 years</div>
+      <div class="chart-caption">Scenario from the article: $200,000 drawn on a $500,000 home; 6% interest; 2% annual appreciation</div>
+      
+      <svg viewBox="0 0 300 102" width="100%" height="102">
+<line x1="183.0" y1="4" x2="183.0" y2="86" stroke="#c9c4b8"/>
+<rect x="183.0" y="14" width="79.0" height="14" fill="#161513"/>
+<rect x="183.0" y="48" width="23.8" height="14" fill="#d4af37"/>
+<text x="70.0" y="24" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Initial equity</text>
+<text x="268.0" y="25" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+$300,000</text>
+<text x="70.0" y="58" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Remaining equity</text>
+<text x="212.8" y="59" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+$90,567</text>
+<line x1="0" y1="86" x2="300" y2="86" stroke="#e3ded4"/>
+</svg>
+    </div>
+    <div class="chart-card" style="margin:0; flex:1;">
+      <div class="chart-title">Typical minimum up-front cost items and representative values</div>
+      <div class="chart-caption">Reported ranges listed as representative minimums in the article</div>
+      
+      <svg viewBox="0 0 300 120" width="100%" height="120">
+<text x="70.0" y="25" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Appraisal</text>
+<rect x="78.0" y="13" width="54.9" height="18" fill="#161513"/>
+<text x="140.9" y="26" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">$300</text>
+<text x="70.0" y="57" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Legal</text>
+<rect x="78.0" y="45" width="91.5" height="18" fill="#161513"/>
+<text x="177.5" y="58" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">$500</text>
+<text x="70.0" y="89" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Lender fee</text>
+<rect x="78.0" y="77" width="182.0" height="18" fill="#d4af37"/>
+<text x="268.0" y="90" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#161513">$995</text>
+</svg>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>Rate premium plus fees quickly reduces estate value.</b> The $200,000-on-$500,000 example that leaves $90,567 after 20 years, together with lender fees up to $2,495, demonstrates how up-front charges and an ongoing spread trim the inheritible balance.
+  </div>
+
+  <!-- ===================== PART FOUR ===================== -->
+  <div class="part-wrap">
+    <div class="pill">NEXT INFLECTION</div>
+    <div class="part-title">New entrants and promotions will determine whether pricing softens or volume rises</div>
+    <div class="part-sub">Watch provincial coverage, renewal pricing and advertised spreads</div>
+    <p class="part-intro">Competition from Home Trust and others is expanding product choice and provincial reach into 2026. That can lower fees or simply increase uptake; the next moves on renewal pricing and advertised spreads will decide the net effect on long-run equity.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Milestones from 1986 launch to 2026 entrants that imply faster uptake and pricing pressure</div>
+    <div class="chart-caption">Selected dates and milestones described in the article</div>
+    
+    <svg viewBox="0 0 620 364" width="100%" height="364">
+<line x1="34.0" y1="20" x2="34.0" y2="340" stroke="#d4af37" stroke-width="2"/>
+<circle cx="34.0" cy="20" r="6" fill="#161513"/>
+<text x="58.0" y="14" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">1986</text>
+<text x="58.0" y="33" font-family="Montserrat" font-size="11" fill="#6b6763">CHIP (HomeEquity predecessor) launches Canada's sector</text>
+<circle cx="34.0" cy="84" r="6" fill="#161513"/>
+<text x="58.0" y="78" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2018</text>
+<text x="58.0" y="97" font-family="Montserrat" font-size="11" fill="#6b6763">New wave of competitors begins entering the sector</text>
+<circle cx="34.0" cy="148" r="6" fill="#161513"/>
+<text x="58.0" y="142" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2023</text>
+<text x="58.0" y="161" font-family="Montserrat" font-size="11" fill="#6b6763">Deloitte: 17% of soon-to-retire homeowners would tap equity</text>
+<circle cx="34.0" cy="212" r="6" fill="#161513"/>
+<text x="58.0" y="206" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2024</text>
+<text x="58.0" y="225" font-family="Montserrat" font-size="11" fill="#6b6763">HomeEquity Bank study: $2.5 trillion held by Canadians 55+</text>
+<circle cx="34.0" cy="276" r="6" fill="#161513"/>
+<text x="58.0" y="270" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Oct 2025</text>
+<text x="58.0" y="289" font-family="Montserrat" font-size="11" fill="#6b6763">Home Trust launches EquityAccess in Ontario</text>
+<circle cx="34.0" cy="340" r="7" fill="#d4af37"/>
+<text x="58.0" y="334" font-family="Montserrat" font-weight="800" font-size="13" fill="#d4af37">2026</text>
+<text x="58.0" y="353" font-family="Montserrat" font-size="11" fill="#6b6763">Home Trust expected to expand to most provinces</text>
+</svg>
+  </div>
+
+  <hr class="div">
+
+  <!-- ===================== ANALYSIS ===================== -->
+  <div class="part-wrap" style="margin-top:0;">
+    <div class="pill">ANALYSIS</div>
+    <div class="part-title">What This Means — By Who You Are</div>
+  </div>
+
+  <div class="segments" style="margin-top:22px;">
+    <div class="segment">
+      <div class="segment-title">BUYERS</div>
+      <ul>
+        <li><b>Weigh HELOCs versus reverse pricing:</b> HELOCs are usually at least one percentage point cheaper than reverse mortgages and often offer interest-only flexibility, so compare long-term cost given intended withdrawal patterns.</li><li><b>Model long-term equity under concrete scenarios:</b> Use the article’s $200,000-on-$500,000 example (6% rate, 2% appreciation -> $90,567 after 20 years) to test varying rates, appreciation and withdrawal timing.</li><li><b>Include up-front and renewal costs when comparing offers:</b> Budget for legal ($500–$750), appraisal ($300–$500) and lender fees ($995–$2,495) and confirm whether renewal pricing adds a loyalty surcharge.</li>
+      </ul>
+    </div>
+
+    <div class="segment">
+      <div class="segment-title">SELLERS</div>
+      <ul>
+        <li><b>Compare downsizing costs to equity-release erosion:</b> Selling eliminates compounding loan growth but creates explicit costs like up to 5% real estate commissions, land transfer tax and moving expenses that must be quantified.</li><li><b>Confirm renewal pricing before committing to a product:</b> Providers differ on renewal treatment - Home Trust skips renewal surcharges while others may raise rates for renewers, which affects long-term cost outcomes.</li><li><b>Check lender provincial coverage early in the process:</b> Availability varies (HomeEquity: all provinces; Equitable: AB, BC, ON, QC; Bloom: AB, BC, ON; Home Trust: Ontario initially), so eligibility often depends on location.</li>
+      </ul>
+    </div>
+
+    <div class="segment">
+      <div class="segment-title">DEVELOPERS</div>
+      <ul>
+        <li><b>Monitor demand from older owners sitting on equity:</b> With $2.5 trillion held by Canadians 55+, demand for low-upkeep units or retrofit financing could grow as some owners seek liquidity without moving immediately.</li><li><b>Design lower-maintenance product to reduce default risk:</b> Because loan terms require taxes, insurance and upkeep to remain paid, lower-upkeep units help owners preserve equity and reduce the chance of lender-enforced exits.</li><li><b>Track bank HELOC features and prepaid-card offerings:</b> HELOCs like Manulife’s One HELOC and Bloom’s prepaid-card option create competitive pressure that may influence product pricing and borrower choices.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <b>Bottom line:</b> A $2.5 trillion pool of equity among Canadians 55+ meets product pricing that is roughly 1–2% higher than comparable loans; under the article's example, a $200,000 reverse loan on a $500,000 home can fall to $90,567 remaining equity after 20 years when rates average 6% and home appreciation is 2%. <i>Expect entrants and promotional pricing through 2026 to lift uptake, but monitor advertised spreads and renewal treatment closely since those determine whether growth brings genuine cost relief or faster equity erosion.</i>
+  </div>
+
+  <!-- ===================== CONTACT ===================== -->
+  <div class="contact">
+    <div class="segment-title" style="margin-bottom:22px;">CONTACT US TO RECEIVE</div>
+    <div class="contact-list">
+      <ul>
+        <li><b>Free Property Assessment</b> — pricing opinion + strategy to maximize your value in this market</li>
+        <li><b>Free Financial Health Check Consultation</b> — a personalized one-on-one video call to assess your current and future goals and set a clear investment roadmap tailored to your goals and portfolio</li>
+        <li><b>Access to Off-Market Investment Deals</b> — vetted opportunities before they hit the public market</li>
+        <li><b>Monthly Market Update</b> — prices, inventory, rates, and what it means for your next move</li>
+      </ul>
+    </div>
+    <div class="contact-cta">
+      Email <a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a> or call/text <a href="tel:14165402113">416-540-2113</a> to get started.
+    </div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Jerry Celenza</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Andrew Celenza</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:acelenza@tritoncapitalinc.com">acelenza@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="company">Triton Capital Inc.</div>
+      <div class="addr" style="margin-bottom:4px;">10475 Islington Ave #204, Kleinburg ON L0J 1G0 · Brokerage</div>
+      <div class="addr">Market Intelligence Report · Published August 03, 2026</div>
+      <div class="footer-badges">
+        <span class="footer-badge">40+ Years</span>
+        <span class="footer-badge">$4B+ Sold</span>
+        <span class="footer-badge">RE/MAX Diamond</span>
+        <span class="footer-badge">Chairman's Club</span>
+        <span class="footer-badge">Top 100 Canada</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">© 2026 Triton Capital Inc., Brokerage. All rights reserved. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

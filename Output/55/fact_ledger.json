@@ -1,0 +1,80 @@
+[
+  {
+    "field": "kpi_1_value",
+    "claim": "Edmonton's gross yield as reported in the article",
+    "value": "9.2%",
+    "unit": "%",
+    "period": "2026 (article)",
+    "source": "PlaceRealEstate.ca",
+    "source_passage": "Gross Yield: ~9.2%",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_2_value",
+    "claim": "Vancouver cash-on-cash return as reported in the article",
+    "value": "-5%",
+    "unit": "%",
+    "period": "2026 (article)",
+    "source": "PlaceRealEstate.ca",
+    "source_passage": "Cash-on-Cash: Negative (~ -5%)",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_3_value",
+    "claim": "Toronto average purchase price as reported in the article",
+    "value": "$545,000",
+    "unit": "$",
+    "period": "2026 (article)",
+    "source": "PlaceRealEstate.ca",
+    "source_passage": "Price: ~$545,000",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_0",
+    "claim": "Edmonton cash-on-cash as reported in the article",
+    "value": "14%",
+    "unit": "%",
+    "period": "2026 (article)",
+    "source": "PlaceRealEstate.ca",
+    "source_passage": "Cash-on-Cash: ~14%",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_1",
+    "claim": "Edmonton gross yield as reported in the article",
+    "value": "9.2%",
+    "unit": "%",
+    "period": "2026 (article)",
+    "source": "PlaceRealEstate.ca",
+    "source_passage": "Gross Yield: ~9.2%",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_2",
+    "claim": "Vancouver average price as reported in the article",
+    "value": "$706,700",
+    "unit": "$",
+    "period": "2026 (article)",
+    "source": "PlaceRealEstate.ca",
+    "source_passage": "Price: ~$706,700",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  }
+]

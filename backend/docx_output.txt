@@ -1,0 +1,711 @@
+Required Revisions to the Latest AI-Generated Blog
+Overall Assessment
+The revised version is structurally closer to the approved sample, but the AI is still treating the template like a standard data report.
+The approved sample was effective because it combined:
+A strong emotional hook
+A clear and interesting market message
+Surprising statistics
+Strong visual storytelling
+Short and compelling section introductions
+Charts selected according to the type of information being shown
+Practical but unbiased conclusions for each audience
+The revised version includes more of the approved design components, but the content still feels too technical, generic and automatically generated.
+Terms such as:
+Return Geography
+Return Dispersion
+Supply and Demand Phases
+Cost Metrics
+Finance, Taxes & Supply
+describe the subject, but they do not create urgency, interest or emotional impact.
+The AI must stop naming sections like an academic report and start naming them like a professional market intelligence publication.
+
+1. Improve the Main Headline
+The current headline is:
+Canada’s Rent Returns Are Bifurcating — City Return Divide Income Pressure Intensifies
+This is awkward, difficult to understand and does not sound natural.
+“Bifurcating” is not a commonly used word, while “City Return Divide Income Pressure Intensifies” does not form a clear sentence.
+The headline should communicate one strong central idea that immediately captures attention.
+Recommended Headline
+Canada’s Rental Market Has Split in Two — And High Rents No Longer Guarantee Cash Flow
+Possible HTML:
+<div class="h1">
+  Canada's Rental Market Has
+  <span class="accent">Split in Two</span>
+  — And High Rents No Longer Guarantee Cash Flow
+</div>
+Recommended Introduction
+Edmonton is reporting positive cash-on-cash returns of approximately 14%, while Halifax sits near negative 8%. The difference is no longer rent alone. Purchase price, financing costs, vacancy and operating expenses are deciding which Canadian markets produce income—and which produce losses.
+This is clearer, more compelling and immediately explains the central issue.
+
+2. Remove the Publication Information from the Hero Section
+Remove this line from underneath the introduction:
+July 23, 2026 · Triton Capital Inc. · Kleinburg, Ontario
+It creates unnecessary visual clutter at the top and weakens the transition into the KPI cards.
+The date may be moved into the footer as a small publication line.
+Recommended Footer Placement
+Place this beneath the company address:
+Market Intelligence Report · Published July 23, 2026
+The date should remain dynamic, but the company name and location do not need to be repeated in the hero section.
+Remove the .meta element from the hero entirely.
+
+3. Use Exactly Three KPI Cards
+The revised file still contains four KPI cards:
+Typical good cap-rate range
+Edmonton gross yield
+Toronto cash-on-cash return
+Vancouver vacancy rate
+This must be changed to exactly three cards.
+The KPI cards should also be more compelling. “Typical good cap-rate range” is educational, but it is not one of the most important or surprising findings from the article.
+The cards should introduce the article’s strongest story.
+Recommended Three KPIs
+KPI 1
+Best-to-Worst Return Gap
+22 Points
+Edmonton at approximately +14% versus Halifax at approximately −8%
+KPI 2
+Highest Gross Yield
+9.2%
+Edmonton leads the selected Canadian markets
+KPI 3
+High-Rent Market Loss
+−5%
+Vancouver cash-on-cash despite approximately 1.6% vacancy
+This combination tells a stronger story:
+There is a major difference between markets
+Edmonton represents the positive side
+Vancouver demonstrates why high rent and low vacancy do not automatically produce a profitable investment
+KPI Rule
+The AI must choose three statistics that collectively communicate:
+The size of the issue
+The most surprising comparison
+The direct financial or market result
+Do not use a general benchmark when a stronger article-specific statistic is available.
+
+4. Replace “Return Geography”
+The section label:
+RETURN GEOGRAPHY
+is unclear and not emotionally compelling.
+It sounds academic and does not immediately tell the reader what is at stake.
+The approved sample used labels such as:
+THE DEBT CRISIS
+That wording created urgency and made the reader want to understand the problem.
+Recommended Replacement
+THE CASH-FLOW DIVIDE
+Other acceptable alternatives include:
+THE RETURN CRISIS
+THE INCOME TRAP
+THE PROFITABILITY DIVIDE
+THE TWO-SPEED MARKET
+THE CASH-FLOW REVERSAL
+The best option for this article is:
+THE CASH-FLOW DIVIDE
+It is clear, emotionally stronger and directly connected to the article’s central conclusion.
+
+5. Replace the Generic First Section Title
+The current title is:
+Where returns concentrate across Canadian cities
+This is descriptive, but it is not compelling.
+The title should contain the surprising or unexpected finding.
+Recommended First Section Structure
+Section Pill
+THE CASH-FLOW DIVIDE
+Main Title
+A 22-Point Gap Now Separates Canada’s Best and Worst Rental Markets.
+Gold Subheadline
+High rents no longer guarantee positive returns.
+Short Description
+Canada no longer has one rental investment market. Edmonton’s lower entry prices and stronger income numbers are producing positive cash flow, while higher-cost markets are reporting losses even where rents and occupancy remain strong.
+This matches the approved sample’s hierarchy:
+Short emotional section label
+Strong statistic or conclusion
+Compelling gold subheadline
+Brief explanatory paragraph
+The main title should not simply describe the subject. It should reveal the report’s strongest conclusion.
+
+6. Replace “Return Dispersion”
+The heading:
+RETURN DISPERSION
+is too technical.
+Most readers will not immediately understand what it means or why it matters.
+Recommended Replacement
+THE NUMBERS BEHIND THE DIVIDE
+Other acceptable options include:
+WHERE THE RETURNS BREAK APART
+THE 22-POINT RETURN GAP
+WINNERS, LOSERS AND CASH FLOW
+WHAT THE CITY DATA REVEALS
+THE MARKETS MAKING—AND LOSING—MONEY
+The strongest option is:
+THE 22-POINT RETURN GAP
+This makes the statistic itself part of the visual hierarchy.
+
+7. Make Every Bullet Begin with a Strong Finding
+Current bullet openings include:
+Coastal price drag
+Interior income advantage
+Vacancy shapes revenue certainty
+Cap-rate clustering
+Cash-flow extremes
+These sound like internal analyst notes rather than compelling client communication.
+Each bolded opening should communicate a specific and surprising finding.
+Recommended Style
+Instead of:
+Coastal price drag: Toronto and Vancouver list prices reduce yield metrics…
+Use:
+Toronto and Vancouver rents are high—but the investments can still lose money. High purchase prices and financing costs outweigh the rental income, producing negative cash-on-cash results under the reported assumptions.
+Instead of:
+Interior income advantage: Edmonton, Calgary and Winnipeg show higher gross yields…
+Use:
+Lower-priced cities are producing much stronger income. Edmonton, Calgary and Winnipeg combine lower purchase prices with stable rents, resulting in gross yields between approximately 7.6% and 9.2%.
+Instead of:
+Cash-flow extremes:
+Use:
+Canada’s best and worst markets are separated by approximately 22 percentage points. Edmonton reports approximately +14% cash-on-cash while Halifax sits near −8%.
+Bullet Length
+Each bullet should contain:
+One bold and compelling finding
+One short supporting explanation
+Avoid long paragraphs containing several ideas.
+
+8. Use Plainer, More Human Language
+The revised report contains phrases such as:
+Proximate drivers
+Income realization
+Revenue volatility
+Cap-rate clustering
+Re-rate meaningfully
+Income trajectories
+Near-term risk vector
+Financing sensitivity is the dominant risk vector
+This language sounds automatically generated and unnecessarily technical.
+Replace it with clear language that an intelligent client can understand immediately.
+Examples
+Replace:
+Financing sensitivity is the dominant near-term risk vector.
+With:
+Financing costs are now the biggest immediate threat to rental cash flow.
+Replace:
+Unless prices or rents re-rate meaningfully…
+With:
+Unless purchase prices fall, rents rise or borrowing costs decline…
+Replace:
+Increased completions will likely temper income trajectories.
+With:
+More rental supply could slow rent growth and increase competition for tenants.
+The report should sound like an experienced real estate professional explaining the market—not like a university paper or investment-bank report.
+
+9. Reorganize the Sections and Charts
+The current report’s story does not flow properly.
+The “Supply and Demand Phases” section contains only a heading and introductory paragraph. It is immediately followed by the “Cost & Policy Pressures” section.
+The timeline that logically belongs under the supply-and-demand section appears later inside the cost section.
+This makes the report feel assembled rather than carefully organized.
+Correct Section Flow
+Section One: The Cash-Flow Divide
+Include:
+Strong section title
+Return-gap bullets
+Ranked city yield chart
+Gross yield versus cap-rate comparison
+Structural callout
+Three dark statistic cards
+Section Two: The Cycle Reset
+Include:
+Strong section title
+Short explanation of the 2020–2026 change
+Vertical “Key Cycle Events” timeline directly below it
+Section Three: The Cost Squeeze
+Include:
+Strong section title
+Cost and financing bullets
+Positive and negative cash-on-cash chart
+Debt-service callout
+Section Four: What Determines Returns Next
+Include:
+Strong forward-looking title
+Short scenario analysis
+A chart showing a genuine numerical trend, comparison or relationship
+Charts must be positioned within the section they directly support.
+
+10. Strengthen the Remaining Section Names
+The remaining section labels are still too descriptive.
+Current
+SUPPLY AND DEMAND PHASES
+Replace With
+THE CYCLE RESET
+Recommended Title
+The Rent Surge Is Over. Financing Now Decides Who Still Makes Money.
+Recommended Gold Subheadline
+The market moved from shortage to selective profitability.
+Recommended Description
+Rental demand rebounded sharply after 2020, but higher borrowing costs and new supply changed the equation. By 2025–2026, rent growth had slowed and profitability depended more heavily on purchase price, expenses and financing.
+
+Current
+COST & POLICY PRESSURES
+Replace With
+THE COST SQUEEZE
+Recommended Title
+A Property Can Look Profitable—Until the Full Carrying Cost Arrives.
+Recommended Gold Subheadline
+Taxes, maintenance and mortgage payments are erasing headline yield.
+Recommended Description
+Gross rent is only the starting point. Insurance, taxes, repairs, condominium fees and debt service determine whether the property actually produces income after all costs are paid.
+
+Current
+FINANCE, TAXES & SUPPLY
+Replace With
+THE NEXT PRESSURE POINT
+Recommended Title
+Rates and New Supply Will Decide Which Markets Hold Their Returns.
+Recommended Gold Subheadline
+The next phase will reward income strength—not price speculation.
+Recommended Description
+Markets with lower purchase prices and stronger operating income have more room to absorb financing pressure. Expensive markets remain dependent on lower rates, higher rents or lower prices to restore positive cash flow.
+
+11. Correct the Chart Selection Logic
+The AI should not simply create whichever chart is easiest to generate.
+The chart type must be selected according to the question being answered.
+Chart Decision Rules
+Use a Line Chart When:
+Showing a trend over time
+Comparing how two or more measurements changed across the same period
+Showing rent, price, vacancy, rate or sales movement by month or year
+Examples:
+Rent growth from 2020 to 2026
+Vacancy trends by year
+Mortgage-rate changes compared with cash flow
+Price and rent growth over time
+Use a Horizontal Bar Chart When:
+Comparing several cities, regions or categories at one point in time
+Category labels are long
+More than five categories are displayed
+Ranking the highest and lowest values
+Examples:
+Gross yield by city
+Cap rate by city
+Vacancy rate by city
+Average purchase price by market
+Use a Positive-and-Negative Horizontal Bar Chart When:
+Values include both positive and negative numbers
+Comparing gains and losses around zero
+Example:
+Cash-on-cash returns by city
+The current cash-on-cash chart generally uses the correct idea because positive values extend right and negative values extend left.
+Use Grouped Horizontal Bars or a Connected-Dot Chart When:
+Comparing two related measurements across the same cities
+Example:
+Gross yield versus cap rate
+A grouped horizontal chart or connected-dot chart would be more readable than placing fourteen narrow vertical bars into one chart.
+Use a Vertical Timeline When:
+Displaying important events
+There are several years or milestones
+Each milestone requires explanatory text
+Example:
+Key cycle events from 2020 to 2026
+Use a Donut Chart Only When:
+Showing how a total is divided
+There are no more than four or five categories
+All categories add to 100%
+Use a Scatterplot When:
+Showing whether two numerical measurements are connected
+Examples:
+Purchase price versus cash-on-cash return
+Vacancy rate versus rent growth
+Gross yield versus average property price
+Use a Before-and-After Chart When:
+Comparing two periods
+Showing how several markets changed between two points in time
+The AI must select the chart based on the type of data, not simply for visual variety.
+
+12. Fix the “Key Cycle Events 2020–2026” Chart
+The current chart is a horizontal timeline inside a half-width chart card.
+There are six milestones compressed into a 300-pixel-wide SVG. Each milestone contains:
+A year
+A circle
+One or two lines of explanatory text
+This does not provide enough horizontal space. The labels overlap or become difficult to read.
+Required Correction
+Convert this chart into a vertical timeline.
+Each milestone should appear in its own row:
+2020
+Rental demand temporarily declines
+
+2021–2022
+Demand rebounds and rents surge
+
+2023
+Interest-rate increases weaken cash flow
+
+2024
+New supply raises vacancy
+
+2025
+Rental conditions begin stabilizing
+
+2026
+The market becomes more balanced
+Recommended Visual Structure
+Gold vertical line on the left
+Circular marker for each event
+Year in bold
+Description beneath or beside the year
+Minimum 48–60 pixels of vertical space between milestones
+Full-width chart card
+No more than two lines of description per milestone
+The timeline should not be placed beside another chart unless both cards have equal heights and enough width.
+
+13. Fix Unequal Side-by-Side Chart Heights
+The current paired-chart section places:
+A 140-pixel-high timeline
+A 306-pixel-high cash-on-cash chart
+next to each other.
+This creates a major visual imbalance and makes the section look unfinished.
+Required Rule
+Charts displayed beside each other must:
+Have matching card heights
+Have similar amounts of information
+Use the same internal padding
+Align their titles and captions
+Align their chart areas
+Stack vertically on mobile
+In this article, these two charts should not be paired.
+The timeline should be moved into “The Cycle Reset” section as a full-width vertical timeline.
+The cash-on-cash chart should become a full-width positive-and-negative bar chart under the “Cost Squeeze” or “Cash-Flow Divide” section.
+
+14. Change “Gross Yield by City” to a Horizontal Ranked Chart
+The chart currently displays eight vertical bars.
+Eight city names, values and bars are being compressed into the width of the report.
+This may remain readable on desktop, but it becomes crowded on smaller screens.
+Required Correction
+Use a horizontal ranked bar chart:
+Edmonton     9.2%
+Winnipeg     7.9%
+Ottawa       7.8%
+Calgary      7.6%
+Toronto      5.9%
+Montreal     5.5%
+Vancouver    5.4%
+Halifax      4.8%
+Sort the chart from highest to lowest.
+Use:
+One consistent neutral bar colour
+Gold only to highlight the most important result
+Values displayed at the end of each bar
+City labels aligned on the left
+Do not alternate black, gold and grey randomly between cities. Colour should have a clear purpose.
+
+15. Redesign “Gross Yield Versus Cap Rate”
+The current chart contains two vertical bars for seven cities.
+This creates fourteen bars inside a narrow chart.
+It also lacks a clear visible legend explaining which colour represents gross yield and which represents cap rate.
+Recommended Replacement
+Use either:
+Option A: Grouped Horizontal Bars
+Each city receives one row with:
+Gross-yield bar
+Cap-rate bar
+Option B: Connected-Dot Chart
+Each city receives:
+One point for gross yield
+One point for cap rate
+A line connecting the two
+The connected-dot format would clearly show the difference between gross yield and cap rate without creating clutter.
+Required Legend
+The chart must clearly state:
+Black = Gross yield
+Gold = Cap rate
+Colours must remain consistent for every city.
+
+16. Keep the Cash-on-Cash Chart as a Positive-and-Negative Chart
+The cash-on-cash chart is conceptually appropriate because it displays positive and negative returns around a zero line.
+However, it should be improved.
+Required Improvements
+Make it full width
+Sort the cities from highest return to lowest return
+Clearly label the zero line
+Highlight positive returns consistently
+Use another consistent treatment for negative returns
+Place values at the end of the bars
+Provide enough right and left margin so values are not clipped
+Add a short explanatory caption
+Recommended Title
+Cash-on-Cash Returns Reveal a 22-Point Market Divide
+Recommended Caption
+Positive values indicate annual cash return after financing assumptions; negative values indicate a cash-flow shortfall · Source: Place Real Estate, 2026 update
+
+17. Remove the Duplicate Timeline
+The report currently contains:
+Key Cycle Events 2020–2026
+Policy and Financing Milestones Shaping 2023–2026 Outcomes
+Both charts communicate almost the same sequence:
+Rate increases
+More supply
+Stabilization
+Gradual recovery
+This is repetitive.
+Required Correction
+Keep one vertical timeline under “The Cycle Reset.”
+Replace the second timeline with a chart that adds new analytical value.
+Possible replacements include:
+Purchase price versus cash-on-cash return
+Gross yield versus average purchase price
+Expense comparison
+Cash-flow outcome under different mortgage-rate scenarios
+Vacancy versus gross yield
+A waterfall chart showing how gross rent is reduced by expenses and debt service
+Do not repeat the same information in two charts simply to fill the template.
+
+18. Add Strict Chart Spacing and Overlap Rules
+No text, label, value, title or legend may overlap another element.
+The chart generator must calculate spacing before producing the final SVG.
+Required Technical Rules
+Category Limits
+Maximum six categories for a vertical bar chart
+More than six categories must use horizontal bars
+Maximum four lines in a line chart
+Maximum five milestones in a half-width timeline
+Timelines with more than five events must be full width and vertical
+Label Spacing
+Minimum 12 pixels between text labels
+Minimum 8 pixels between a value label and a bar
+Minimum 16 pixels between chart content and SVG boundaries
+Minimum 20 pixels beneath wrapped category labels
+Long labels must wrap to a maximum of two lines
+SVG Boundaries
+The chart renderer must confirm:
+No text extends beyond the viewBox
+No bars extend beyond the chart boundary
+No values are clipped
+No labels overlap another label
+No legend overlaps the chart area
+Responsive Testing
+Every chart must be tested at:
+680-pixel report width
+375-pixel mobile width
+Email-client mobile preview
+If labels overlap at any width, the chart must automatically switch to another layout.
+Side-by-Side Charts
+Only use side-by-side charts when:
+Each chart has five or fewer categories
+Both charts have similar heights
+Labels remain readable at approximately 280 pixels wide
+Neither chart requires long explanatory text
+Otherwise, stack the charts vertically.
+
+19. Make Chart Colours Meaningful
+The current charts alternate between black, gold and grey for different cities.
+The colour changes do not represent a consistent category or meaning.
+This can confuse the reader.
+Required Colour Rules
+Single-Series Chart
+Use black or grey for all standard values
+Use gold to highlight the most important value
+Do not alternate colours randomly
+Two-Series Chart
+Use one consistent colour per measurement:
+Black = Gross yield
+Gold = Cap rate
+Positive and Negative Chart
+Use one consistent treatment for positive values
+Use another consistent treatment for negative values
+Gold may highlight the most important result
+Timeline
+Use black for completed historical milestones
+Use gold for the latest or most important milestone
+Colour must explain the data, not simply decorate the chart.
+
+20. Use More Analytical Chart Titles
+Avoid basic titles such as:
+Gross Yield by City
+Key Cycle Events
+Cash-on-Cash Returns by City
+Policy and Financing Milestones
+The title should communicate the finding.
+Better Titles
+Instead of:
+Gross Yield by City
+Use:
+Edmonton’s Gross Yield Leads Toronto by More Than Three Points
+Instead of:
+Cash-on-Cash Returns by City
+Use:
+The Same National Market Produces Returns from +14% to −8%
+Instead of:
+Key Cycle Events 2020–2026
+Use:
+How the Rental Market Moved from Shortage to Selective Profitability
+Instead of:
+Gross Yield Versus Cap Rate
+Use:
+Operating Costs Reduce Headline Yield Across Every Market
+The chart itself should help tell the story.
+
+21. Add a Clear Explanation of Each Return Metric
+The report uses three different return measurements:
+Gross yield
+Cap rate
+Cash-on-cash return
+Many readers may not understand the difference.
+Add a short explanatory callout or chart note.
+Recommended Text
+How to read the numbers: Gross yield compares annual rent with purchase price before operating costs. Cap rate reflects net operating income before financing. Cash-on-cash return estimates the investor’s return after the assumed down payment and financing costs.
+This prevents the reader from treating the measurements as though they mean the same thing.
+
+22. Make the Analysis Section Completely Unbiased
+The analysis section currently includes phrases such as:
+Triton recommends
+Our analysts at Triton advise
+Triton suggests
+Triton urges
+Triton believes
+Our research team at Triton emphasizes
+Triton proposes
+Remove all of these phrases.
+The section should not sound like a sales recommendation or instruction from Triton.
+It should present a neutral conclusion about what the evidence means for:
+Buyers
+Sellers
+Developers
+Revised Buyers Section
+BUYERS
+High rent does not automatically mean strong investment performance. Toronto and Vancouver demonstrate that high purchase prices and financing costs can produce negative cash flow even where rents remain strong.
+Market selection now has a greater effect on returns. The reported difference between Edmonton’s positive cash-on-cash result and the negative results in several higher-cost cities shows that location can materially change the same investment strategy.
+Financing assumptions can reverse the result. Properties with modest operating income have less room to absorb higher mortgage rates, making renewal costs and debt service central to the final return.
+
+Revised Sellers Section
+SELLERS
+Buyers are likely to focus more heavily on verified net income. Gross rent alone may not support value when taxes, insurance, maintenance and financing materially reduce the final return.
+Stable occupancy can strengthen the valuation story. Low vacancy and consistent rent collection may help distinguish an asset from competing properties with similar headline rents but less predictable income.
+Properties with weak cash flow may face a narrower buyer pool. Higher-cost assets may depend more heavily on buyers with larger down payments, lower borrowing costs or longer investment timelines.
+
+Revised Developers Section
+DEVELOPERS
+Rental development risk is becoming increasingly local. Strong national rental demand does not guarantee equal absorption or financial performance in every market.
+New supply can change a market quickly. Additional completions may increase vacancy and slow rent growth even in cities that previously experienced tight conditions.
+Operating efficiency is becoming more important to project success. Durable finishes, efficient layouts, manageable fees and appropriate unit sizes can influence the long-term net income available to owners and investors.
+These statements communicate the meaning of the data without presenting them as Triton recommendations.
+
+23. Correct the Analysis Heading Structure
+The analysis heading currently uses:
+<div class="part-sub" style="font-size:22px; color:var(--ink);">
+  What This Means — By Who You Are
+</div>
+This is inconsistent with the approved hierarchy.
+Use the proper main-title class:
+<div class="part-wrap" style="margin-top:0;">
+  <div class="pill">ANALYSIS</div>
+  <div class="part-title">What This Means — By Who You Are</div>
+</div>
+Do not misuse .part-sub and then change it using inline styles.
+The approved template classes should control the visual hierarchy.
+
+24. Make the Final Verdict Neutral
+The current verdict ends by saying stakeholders “should prioritize” certain measurements.
+This still sounds like advice.
+The verdict should state the conclusion without directing the reader.
+Recommended Verdict
+Bottom line: Canada’s rental market is no longer producing consistent investment results. Edmonton’s reported positive cash flow and the negative results in Toronto, Vancouver and Halifax show that rent alone is no longer enough to determine performance. Purchase price, financing, vacancy and operating expenses now have a greater influence on the final return. The result is a more divided market in which two similar properties can produce very different outcomes depending on where they are located and how they are financed.
+
+25. Replace the Financial Health Check Description
+Replace the existing description with this exact wording:
+Free Financial Health Check Consultation — a personalized one-on-one video call to assess your current and future goals and set a clear investment roadmap tailored to your goals and portfolio
+Use the new description exactly as provided.
+
+26. Preserve the Elements That Are Now Correct
+The following parts of the revised version are moving in the right direction and should remain:
+“MARKET INTELLIGENCE REPORT” in the header
+Three dark statistic cards
+Gold callout components
+Buyer, seller and developer audience cards
+Two-person signature block
+Correct company address
+Correct footer punctuation
+Bottom-line verdict component
+Inline SVG charts rather than outside chart images
+However, the correct components still need better content, chart logic and hierarchy.
+
+27. Add Automated Content Validation
+The system should reject the report when any of the following conditions occur:
+Hero Validation
+Headline contains incomplete or awkward grammar
+Headline uses uncommon or overly technical language
+Hero metadata appears below the introduction
+Gold accent is longer than approximately six words
+KPI Validation
+More or fewer than three KPI cards
+General benchmark used instead of a stronger article-specific fact
+Two KPI cards repeat essentially the same information
+Unsupported or calculated values lack validation
+Section Validation
+Pill labels are academic, vague or overly technical
+Main title does not contain a clear finding
+Gold subheadline is missing
+Section introduction is missing
+A section contains only a heading with no supporting evidence
+A chart is placed under the wrong section
+Chart Validation
+Labels overlap
+Text extends outside the SVG
+More than six categories appear in a vertical chart
+Horizontal timeline is used in a narrow half-width card
+Side-by-side charts have unequal heights
+Multi-series chart has no legend
+Colours change without a clear meaning
+Duplicate charts communicate the same information
+Chart title only describes the format instead of explaining the finding
+Chart type does not match the data
+Analysis Validation
+Reject any audience text containing:
+Triton recommends
+Triton advises
+Triton suggests
+Triton believes
+Triton proposes
+Our analysts
+Our research team
+We recommend
+We advise
+You should
+The analysis must be written as an unbiased interpretation.
+Language Validation
+Reject or rewrite uncommon, overly technical or unnatural language when a simpler professional phrase is available.
+Examples of words and phrases to avoid include:
+Bifurcating
+Proximate drivers
+Income realization
+Revenue volatility
+Cap-rate clustering
+Re-rate meaningfully
+Income trajectories
+Risk vector
+Financing sensitivity
+Jurisdictions, when “markets” or “cities” would be clearer
+Stakeholders, when the specific group can be named
+The writing should remain professional and educated, but it must also be easy for the average buyer, seller, investor or developer to understand.
+
+Final Instruction to the Developer
+The latest version is closer to the required structure, but the AI must be improved in four major areas:
+Stronger editorial storytelling
+More compelling section titles and statistics
+Data-driven chart selection and spacing
+Neutral audience analysis
+Every report must begin with exactly three KPI cards.
+Every major section must include:
+An emotionally compelling pill label
+A main title built around the strongest statistic or conclusion
+A short gold subheadline
+A concise explanatory paragraph
+Evidence or a visual that directly supports the section
+The AI must not use unclear labels such as “Return Geography” or “Return Dispersion.” It must communicate why the information matters.
+The writing should be professional and intelligent, but it should use common language that most clients can understand without needing to search for definitions.
+Charts must be selected based on the data:
+Trends over time = line chart
+City or category comparisons = horizontal bar chart
+Positive versus negative values = positive-and-negative bar chart
+Two measurements by category = grouped horizontal bars or connected-dot chart
+Important events over time = vertical timeline
+Relationships between two measurements = scatterplot
+No chart may contain overlapping text, clipped values, meaningless colour changes or unreadable labels.
+The “Key Cycle Events 2020–2026” chart must be changed from a compressed horizontal timeline to a full-width vertical timeline.
+The analysis must explain what the evidence means for buyers, sellers and developers without saying Triton recommends, advises, suggests, believes or proposes anything.
+The final output should feel like a compelling, professionally written Triton Capital market intelligence publication—not an academic summary or automatically generated data report.
+

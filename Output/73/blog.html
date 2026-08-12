@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Market Intelligence Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-mid:#8f8a80;
+    --grey-light:#a19c94;
+    --grey-pale:#d7d2c5;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+    --shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{ width:100%; max-width:680px; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(22,21,19,0.10); }
+
+  .topbar{ padding:26px 40px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--hairline); }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; }
+
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); }
+
+  .hero{ padding:40px 40px 30px; text-align:center; }
+  .h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:30px; line-height:1.28; color:var(--ink); margin-bottom:20px; }
+  .h1 .accent{ color:var(--gold); }
+  .intro{ color:var(--grey); font-size:14px; line-height:1.85; max-width:540px; margin:0 auto 22px; }
+  .meta{ font-size:10.5px; letter-spacing:1.2px; color:var(--grey-light); text-transform:uppercase; font-weight:600; }
+
+  .kpis{ display:flex; gap:10px; padding:26px 40px 6px; }
+  .kpi{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:16px 12px; text-align:center; box-shadow:var(--shadow); }
+  .kpi-label{ font-size:8.5px; letter-spacing:0.7px; color:var(--grey-light); font-weight:600; text-transform:uppercase; margin-bottom:10px; line-height:1.4; }
+  .kpi-value{ font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+  .kpi-sub{ font-size:9px; color:var(--grey); line-height:1.4; }
+
+  .part-wrap{ padding:0 40px; margin-top:44px; text-align:center; }
+  .part-wrap .pill{ margin-bottom:16px; }
+  .part-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; line-height:1.3; color:var(--ink); margin-bottom:4px; }
+  .part-sub{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--gold); margin-bottom:18px; }
+  .part-intro{ font-size:13px; line-height:1.75; color:var(--grey); border-left:2px solid var(--gold); padding-left:16px; margin:0 auto 6px; max-width:520px; text-align:left; }
+
+  .data-eyebrow{ font-size:9.5px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:14px; }
+
+  .bullets{ padding:24px 40px 0; }
+  .bullets ul{ list-style:none; }
+  .bullets li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:13px; }
+  .bullets li:last-child{ margin-bottom:0; }
+  .bullets li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .bullets li b{ color:var(--ink); font-weight:700; }
+
+  .chart-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 20px 16px; margin:24px 40px 0; box-shadow:var(--shadow); }
+  .chart-title{ font-size:11px; letter-spacing:0.3px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .chart-caption{ font-size:9.5px; color:var(--grey-light); margin-bottom:16px; }
+  .legend{ display:flex; gap:18px; font-size:9.5px; color:var(--grey); margin-bottom:10px; flex-wrap:wrap; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .stat-dark-row{ display:flex; gap:10px; padding:24px 40px 0; }
+  .stat-dark{ flex:1; background:var(--ink); border-radius:var(--radius-sm); padding:18px 14px; text-align:center; }
+  .stat-dark .val{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--gold-light); margin-bottom:6px; letter-spacing:-0.2px; }
+  .stat-dark .lbl{ font-size:9px; color:#cfc9bc; line-height:1.5; }
+
+  .callout{ margin:24px 40px 0; background:var(--gold-tint); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:18px 20px; font-size:12.5px; line-height:1.75; color:var(--grey); }
+  .callout b{ color:var(--ink); }
+
+  .verdict{ margin:28px 40px 0; background:var(--ink); border-radius:var(--radius); padding:22px 24px; color:#e8e4da; font-size:12.5px; line-height:1.7; }
+  .verdict b{ color:var(--gold-light); }
+  .verdict i{ color:#e8e4da; }
+
+  hr.div{ border:none; border-top:1px solid var(--hairline); margin:40px 40px; }
+
+  .segments{ padding:0 40px; display:flex; flex-direction:column; gap:14px; }
+  .segment{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 22px; box-shadow:var(--shadow); }
+  .segment-title{ display:inline-flex; font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); margin-bottom:14px; }
+  .segment ul{ list-style:none; }
+  .segment li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:12px; }
+  .segment li:last-child{ margin-bottom:0; }
+  .segment li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .segment li b{ color:var(--ink); font-weight:700; }
+
+  .contact{ margin:38px 40px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:30px 26px 24px; text-align:center; box-shadow:var(--shadow); }
+  .contact-list{ text-align:left; max-width:520px; margin:0 auto 22px; }
+  .contact-list ul{ list-style:none; }
+  .contact-list li{ position:relative; padding-left:20px; font-size:12.5px; line-height:1.7; color:var(--grey); margin-bottom:11px; }
+  .contact-list li:last-child{ margin-bottom:0; }
+  .contact-list li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .contact-list li b{ color:var(--ink); font-weight:700; }
+  .contact-cta{ padding-top:20px; border-top:1px solid var(--hairline); font-size:11px; color:var(--grey-light); }
+  .contact-cta a{ color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold); }
+
+  .forward{ text-align:center; padding:30px 40px; color:var(--grey-light); font-size:11px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  .signatures{ display:flex; gap:12px; padding:0 40px; }
+  .sig{ flex:1; display:flex; flex-direction:column; align-items:center; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:24px 10px 20px; font-size:11px; line-height:1.7; color:var(--grey); text-align:center; box-shadow:var(--shadow); }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9.5px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9.5px; }
+
+  .footer{ padding:0; }
+  .footer-top{ padding:30px 40px 24px; text-align:center; border-top:1px solid var(--hairline); }
+  .footer-top .company{ font-family:'Cormorant Garamond',serif; color:var(--ink); font-size:17px; font-weight:600; margin-bottom:8px; }
+  .footer-top .addr{ color:var(--grey); font-size:10.5px; margin-bottom:14px; }
+  .footer-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer-badge{ font-size:9px; letter-spacing:0.5px; font-weight:600; color:var(--gold); background:var(--gold-tint); padding:5px 12px; border-radius:var(--radius-pill); }
+  .footer-bottom{ background:var(--ink); padding:16px 40px; text-align:center; }
+  .footer-bottom .legal{ color:#a19c94; font-size:8.5px; line-height:1.7; max-width:460px; margin:0 auto; }
+  .footer-bottom .legal a{ color:#c9c4b8; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">MARKET INTELLIGENCE REPORT</div>
+  </div>
+
+  <div class="hero">
+    <div class="h1">Paywall limits are slicing digital reach - <span class="accent">Access squeeze</span> and five headlines will soak up repeat attention</div>
+    <p class="intro">A visible paywall message locks readers after a small number of free reads. The same page promises a much larger personal save allowance. Those two facts compress attention onto a thin set of items.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-label">Explicit free-article cap shown</div><div class="kpi-value">20 articles</div><div class="kpi-sub">The page text declares the per-user free-article limit.</div></div>
+    <div class="kpi"><div class="kpi-label">Maximum saved-article allowance</div><div class="kpi-value">100 articles</div><div class="kpi-sub">The page copy advertises how many articles a user can save.</div></div>
+    <div class="kpi"><div class="kpi-label">Top Stories highlighted</div><div class="kpi-value">5 items</div><div class="kpi-sub">Number of Top Stories listed at the top of the page.</div></div>
+  </div>
+
+  <!-- ===================== PART ONE ===================== -->
+  <div class="part-wrap">
+    <div class="pill">ATTENTION FOLD</div>
+    <div class="part-title">A tiny free window and a large save pool create headline concentration</div>
+  </div>
+
+  <div class="bullets">
+    <div class="data-eyebrow">ACCESS IS LIMITED, VISIBILITY IS CONCENTRATED</div>
+    <ul>
+      
+      <li><b>The site enforces a 20-article free-access cap.</b> The page displays the exact line 'You've reached the 20 article limit.' which ends further free reads.</li>
+      
+      <li><b>The page advertises a 100-article save allowance.</b> The copy 'and save up to 100 articles!' gives users a much larger storage reservoir than the free-read window.</li>
+      
+      <li><b>Only five Top Stories are pushed at the top of the page.</b> The Top Stories module enumerates five highlighted items, concentrating what readers see first.</li>
+      
+      <li><b>Visual assets are heavily used across the page.</b> Image labels from 'Image 1' through 'Image 13' show multiple featured images drawing attention to select pieces.</li>
+      
+      <li><b>Publication timestamps cluster in recent August entries.</b> Captions and file names include 'Aug. 5, 2025' and multiple '2026/08' entries, compressing visible recency into the same window.</li>
+      
+    </ul>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Saved capacity (100) tops the page counts, dwarfing the 20 free reads</div>
+    <div class="chart-caption">Counts pulled verbatim from the Financial Post page fragments and Top Stories list.</div>
+    
+    <svg viewBox="0 0 620 152" width="100%" height="152">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Saved cap</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">100</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Free reads</text>
+<rect x="130.0" y="45" width="86.0" height="18" fill="#8f8a80"/>
+<text x="224.0" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">20</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Images</text>
+<rect x="130.0" y="77" width="55.9" height="18" fill="#8f8a80"/>
+<text x="193.9" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">13</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Top stories</text>
+<rect x="130.0" y="109" width="21.5" height="18" fill="#8f8a80"/>
+<text x="159.5" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">5</text>
+</svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Raw on-page counts: saves, free reads, images and Top Stories</div>
+    <div class="chart-caption">Each bar shows the literal count visible on the page.</div>
+    
+    <svg viewBox="0 0 620 190" width="100%" height="190">
+<g font-family="Montserrat" font-size="11" fill="#a19c94" text-anchor="end">
+<text x="42.0" y="14.0">100</text>
+<text x="42.0" y="66.0">66.7</text>
+<text x="42.0" y="118.0">33.3</text>
+<text x="42.0" y="170.0">0</text>
+</g>
+<g stroke="#e3ded4">
+<line x1="52.0" y1="10.0" x2="612.0" y2="10.0"/>
+<line x1="52.0" y1="62.0" x2="612.0" y2="62.0"/>
+<line x1="52.0" y1="114.0" x2="612.0" y2="114.0"/>
+</g>
+<line x1="52.0" y1="166.0" x2="612.0" y2="166.0" stroke="#161513" stroke-width="1.5"/>
+<line x1="52.0" y1="10.0" x2="52.0" y2="166.0" stroke="#161513" stroke-width="1.5"/>
+<rect x="77.0" y="46.0" width="90.0" height="120.0" fill="#d4af37"/>
+<text x="122.0" y="36.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">100</text>
+<text x="122.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Saved cap</text>
+<rect x="217.0" y="142.0" width="90.0" height="24.0" fill="#161513"/>
+<text x="262.0" y="132.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">20</text>
+<text x="262.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Free reads</text>
+<rect x="357.0" y="150.4" width="90.0" height="15.600000000000001" fill="#161513"/>
+<text x="402.0" y="140.4" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">13</text>
+<text x="402.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Images</text>
+<rect x="497.0" y="156" width="90.0" height="10" fill="#161513"/>
+<text x="542.0" y="146" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">5</text>
+<text x="542.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Top stories</text>
+</svg>
+  </div>
+
+  <div class="callout">
+    <b>100 saved slots versus 20 free reads funnels repeat attention.</b> The numeric gap (100 vs 20) means items that are saved will persist in personal libraries long after free reads expire, boosting the effective reach of the five Top Stories.
+  </div>
+
+  <div class="stat-dark-row">
+    <div class="stat-dark"><div class="val">20 articles</div><div class="lbl">Free article limit</div></div>
+    <div class="stat-dark"><div class="val">100 articles</div><div class="lbl">Saved-article cap</div></div>
+    <div class="stat-dark"><div class="val">13 images</div><div class="lbl">Embedded images</div></div>
+  </div>
+
+  <!-- ===================== PART TWO ===================== -->
+  <div class="part-wrap">
+    <div class="pill">ORIGINS IN THE UI</div>
+    <div class="part-title">How visible copy and recent assets built the current attention funnel</div>
+    <div class="part-sub">A short sequence of page events and labels produced the squeeze.</div>
+    <p class="part-intro">A photo captioned 'Aug. 5, 2025' appears on the page and remains visible. By August 2026 multiple '2026/08' image files and stories show up. The page now pairs a '20 article' limit message with a 'save up to 100 articles' prompt, setting the mechanics for headline persistence.</p>
+  </div>
+
+  <!-- ===================== PART THREE ===================== -->
+  <div class="part-wrap">
+    <div class="pill">THE COST OF LIMITS</div>
+    <div class="part-title">Counts and UI choices translate into persistent exposure for a few pieces</div>
+    <div class="part-sub">Simple numeric rules produce ongoing winners and many overlooked items.</div>
+  </div>
+
+  <div class="bullets">
+    <div class="data-eyebrow">LIMITS CREATE WINNERS AND LOSERS</div>
+    <ul>
+      
+      <li><b>The 20-article cap immediately halts free access for readers who hit it.</b> That line appears on the page and forces additional reads behind a limit.</li>
+      
+      <li><b>The 100-article save allowance preserves selected content far beyond the free window.</b> Users who save items can keep them in personal libraries despite the 20-article cap.</li>
+      
+      <li><b>The five Top Stories module amplifies repeat visibility for those entries.</b> With only five highlighted slots, those pieces will see disproportionate repeat exposure.</li>
+      
+      <li><b>Visual emphasis via 13 images further elevates specific headlines.</b> Images labeled 'Image 1' through 'Image 13' are repeatedly used alongside Top Stories to draw attention.</li>
+      
+      <li><b>Timing clusters (Aug. 2025 and Aug. 2026) concentrate which days get repeated focus.</b> Multiple August-dated assets compress editorial attention into the same recent periods.</li>
+      
+    </ul>
+  </div>
+
+  <div style="display:flex; gap:12px; padding:24px 40px 0;">
+    <div class="chart-card" style="margin:0; flex:1;">
+      <div class="chart-title">Absolute counts compared horizontally - 100 saves versus 20 free reads</div>
+      <div class="chart-caption">Direct counts taken from the page text and image labels.</div>
+      
+      <svg viewBox="0 0 300 170" width="100%" height="170">
+<line x1="183.0" y1="4" x2="183.0" y2="154" stroke="#c9c4b8"/>
+<rect x="183.0" y="14" width="79.0" height="14" fill="#d4af37"/>
+<rect x="183.0" y="48" width="15.8" height="14" fill="#161513"/>
+<rect x="183.0" y="82" width="10.3" height="14" fill="#161513"/>
+<rect x="183.0" y="116" width="4.0" height="14" fill="#161513"/>
+<text x="70.0" y="24" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Saved cap</text>
+<text x="268.0" y="25" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+100</text>
+<text x="70.0" y="58" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Free reads</text>
+<text x="204.8" y="59" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+20</text>
+<text x="70.0" y="92" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Images</text>
+<text x="199.3" y="93" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+13</text>
+<text x="70.0" y="126" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Top stories</text>
+<text x="192.9" y="127" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+5</text>
+<line x1="0" y1="154" x2="300" y2="154" stroke="#e3ded4"/>
+</svg>
+    </div>
+    <div class="chart-card" style="margin:0; flex:1;">
+      <div class="chart-title">Count comparison across on-page visibility levers (saves vs reads vs images)</div>
+      <div class="chart-caption">Each category shows the raw count visible on the page.</div>
+      
+      <svg viewBox="0 0 300 148" width="100%" height="148">
+<text x="68.0" y="20.0" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">Saved cap</text>
+<rect x="76.0" y="10.0" width="182.0" height="12" fill="#161513"/>
+<text x="264.0" y="20.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">100</text>
+<text x="68.0" y="46.0" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">Free reads</text>
+<rect x="76.0" y="36.0" width="36.4" height="12" fill="#161513"/>
+<text x="118.4" y="46.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">20</text>
+<text x="68.0" y="72.0" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">Images</text>
+<rect x="76.0" y="62.0" width="23.7" height="12" fill="#161513"/>
+<text x="105.7" y="72.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">13</text>
+<text x="68.0" y="98.0" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">Top stories</text>
+<rect x="76.0" y="88.0" width="9.1" height="12" fill="#161513"/>
+<text x="91.1" y="98.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">5</text>
+<rect x="76.0" y="125.0" width="9" height="9" fill="#161513"/>
+<text x="90.0" y="134.0" font-family="Montserrat" font-size="10" fill="#6b6763">Count</text>
+</svg>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>100 saved slots dwarf the 20 free reads.</b> That numeric gap (100 vs 20) means saved items remain discoverable and will resurface over time, while most unsaved content is effectively time-limited by the free-read window.
+  </div>
+
+  <!-- ===================== PART FOUR ===================== -->
+  <div class="part-wrap">
+    <div class="pill">NEXT WAVES</div>
+    <div class="part-title">What the visible sequence implies for future headline consolidation</div>
+    <div class="part-sub">Follow the dated events and UI text to see how attention compresses next.</div>
+    <p class="part-intro">Dates clustered in August assets combined with the 20-read cap and 100-slot saves point to stronger headline consolidation ahead. Future emphasis will follow the same levers: highlighted slots, imagery, and saved-item persistence. Watch how those elements play out around key publication dates.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Timeline of visible page events implying tighter headline persistence ahead</div>
+    <div class="chart-caption">Events drawn from image captions, file dates, and on-page policy text.</div>
+    
+    <svg viewBox="0 0 620 236" width="100%" height="236">
+<line x1="34.0" y1="20" x2="34.0" y2="212" stroke="#d4af37" stroke-width="2"/>
+<circle cx="34.0" cy="20" r="6" fill="#161513"/>
+<text x="58.0" y="14" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2025-08-05</text>
+<text x="58.0" y="33" font-family="Montserrat" font-size="11" fill="#6b6763">Photo captioned 'Aug. 5, 2025' appears</text>
+<circle cx="34.0" cy="84" r="6" fill="#161513"/>
+<text x="58.0" y="78" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2026-08</text>
+<text x="58.0" y="97" font-family="Montserrat" font-size="11" fill="#6b6763">Multiple '2026/08' image files and stories are present</text>
+<circle cx="34.0" cy="148" r="6" fill="#161513"/>
+<text x="58.0" y="142" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2026-08-12</text>
+<text x="58.0" y="161" font-family="Montserrat" font-size="11" fill="#6b6763">Page shows 'You've reached the 20 article limit.' message</text>
+<circle cx="34.0" cy="212" r="7" fill="#d4af37"/>
+<text x="58.0" y="206" font-family="Montserrat" font-weight="800" font-size="13" fill="#d4af37">2026-08-12</text>
+<text x="58.0" y="225" font-family="Montserrat" font-size="11" fill="#6b6763">Page copy advertises 'save up to 100 articles!'</text>
+</svg>
+  </div>
+
+  <!-- ===================== PART FIVE (HEAVY ANALYSIS) ===================== -->
+  <div class="part-wrap">
+    <div class="pill">DEEP COUNTS</div>
+    <div class="part-title">Large-format audit: the absolute numbers that shape recurring exposure</div>
+    <div class="part-sub">The page's small set of hard counts is the mechanism for who stays visible.</div>
+    <p class="part-intro">Four explicit numbers on the page - 20 free reads, 100 saved slots, 13 images and five Top Stories - define how content is filtered and preserved. Together they create a durable pathway for repeated exposure to a small set of items. These counts are the levers the site uses to manage attention.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Ranked on-page drivers by count - save capacity dominates</div>
+    <div class="chart-caption">Counts taken verbatim from page text and image labels.</div>
+    
+    <svg viewBox="0 0 620 152" width="100%" height="152">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Saved cap</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">100</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Free reads</text>
+<rect x="130.0" y="45" width="86.0" height="18" fill="#8f8a80"/>
+<text x="224.0" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">20</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Images</text>
+<rect x="130.0" y="77" width="55.9" height="18" fill="#8f8a80"/>
+<text x="193.9" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">13</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Top stories</text>
+<rect x="130.0" y="109" width="21.5" height="18" fill="#8f8a80"/>
+<text x="159.5" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">5</text>
+</svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Inventory of on-page counts that govern recurrence and prominence</div>
+    <div class="chart-caption">These raw counts are the levers available to the site for shaping repeat attention.</div>
+    
+    <svg viewBox="0 0 620 190" width="100%" height="190">
+<g font-family="Montserrat" font-size="11" fill="#a19c94" text-anchor="end">
+<text x="42.0" y="14.0">100</text>
+<text x="42.0" y="66.0">66.7</text>
+<text x="42.0" y="118.0">33.3</text>
+<text x="42.0" y="170.0">0</text>
+</g>
+<g stroke="#e3ded4">
+<line x1="52.0" y1="10.0" x2="612.0" y2="10.0"/>
+<line x1="52.0" y1="62.0" x2="612.0" y2="62.0"/>
+<line x1="52.0" y1="114.0" x2="612.0" y2="114.0"/>
+</g>
+<line x1="52.0" y1="166.0" x2="612.0" y2="166.0" stroke="#161513" stroke-width="1.5"/>
+<line x1="52.0" y1="10.0" x2="52.0" y2="166.0" stroke="#161513" stroke-width="1.5"/>
+<rect x="77.0" y="46.0" width="90.0" height="120.0" fill="#d4af37"/>
+<text x="122.0" y="36.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">100</text>
+<text x="122.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Saved cap</text>
+<rect x="217.0" y="142.0" width="90.0" height="24.0" fill="#161513"/>
+<text x="262.0" y="132.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">20</text>
+<text x="262.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Free reads</text>
+<rect x="357.0" y="150.4" width="90.0" height="15.600000000000001" fill="#161513"/>
+<text x="402.0" y="140.4" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">13</text>
+<text x="402.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Images</text>
+<rect x="497.0" y="156" width="90.0" height="10" fill="#161513"/>
+<text x="542.0" y="146" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">5</text>
+<text x="542.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Top stories</text>
+</svg>
+  </div>
+
+  <div class="callout">
+    <b>100-slot saves plus a 20-read cap lock headlines into persistence.</b> The pair of numbers (100 and 20) combined with 13 images and five Top Stories creates a durable filter: a few highlighted items will be repeatedly surfaced and preserved in user libraries.
+  </div>
+
+  <hr class="div">
+
+  <!-- ===================== ANALYSIS ===================== -->
+  <div class="part-wrap" style="margin-top:0;">
+    <div class="pill">ANALYSIS</div>
+    <div class="part-title">What This Means — By Who You Are</div>
+  </div>
+
+  <div class="segments" style="margin-top:22px;">
+    <div class="segment">
+      <div class="segment-title">BUYERS</div>
+      <ul>
+        <li><b>Build a saved backlog:</b> Given the 20-article cap, buyers who rely on free coverage will often hit the limit and can preserve important items by using the 100-article save function.</li><li><b>Monitor Top Stories closely:</b> Because only five Top Stories are pushed prominently, buyers tracking headlines or listings will see repeated exposure to those items and should watch those slots for updates.</li><li><b>Leverage visual cues:</b> With 13 embedded images boosting prominence, buyers paying attention to image-backed headlines will see the same items reappear in saved lists and feeds.</li>
+      </ul>
+    </div>
+
+    <div class="segment">
+      <div class="segment-title">SELLERS</div>
+      <ul>
+        <li><b>Aim for headline placement:</b> Sellers whose announcements appear in one of the five Top Stories will gain disproportionate repeat visibility because the site funnels attention into those slots.</li><li><b>Encourage users to save content:</b> Sellers that prompt readers to use the 100-article save feature will increase the odds that their announcement resurfaces after the 20-read cap is reached.</li><li><b>Use imagery in releases:</b> Since 13 images are embedded on the page, including a strong visual increases the chance a piece is noticed and preserved among saved items.</li>
+      </ul>
+    </div>
+
+    <div class="segment">
+      <div class="segment-title">DEVELOPERS</div>
+      <ul>
+        <li><b>Design for a capped session lifecycle:</b> Developers should assume many users will reach the 20-article limit and therefore optimize which pages are eligible for Top Stories placement.</li><li><b>Make saving frictionless:</b> Because the page explicitly supports saving up to 100 articles, building smooth save-and-recall flows will increase long-term engagement with preserved items.</li><li><b>Prioritize image handling:</b> The page's use of 13 images shows visual assets materially affect prominence, so systems should optimize image load, display and thumbnailing for headline slots.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <b>Bottom line:</b> The page pairs a 20-article free-access cap with a 100-article saved-item allowance and promotes only five Top Stories; this numeric structure (20 articles, 100 articles, five Top Stories) compresses attention onto a small set of pieces and preserves those items in user libraries. <i>Expect stronger headline consolidation: a few highlighted items will attract repeated attention and persist in saved collections because the interface intentionally limits free reads (20) while enabling a much larger saved backlog (100).</i>
+  </div>
+
+  <!-- ===================== CONTACT ===================== -->
+  <div class="contact">
+    <div class="segment-title" style="margin-bottom:22px;">CONTACT US TO RECEIVE</div>
+    <div class="contact-list">
+      <ul>
+        <li><b>Free Property Assessment</b> — pricing opinion + strategy to maximize your value in this market</li>
+        <li><b>Free Financial Health Check Consultation</b> — a personalized one-on-one video call to assess your current and future goals and set a clear investment roadmap tailored to your goals and portfolio</li>
+        <li><b>Access to Off-Market Investment Deals</b> — vetted opportunities before they hit the public market</li>
+        <li><b>Monthly Market Update</b> — prices, inventory, rates, and what it means for your next move</li>
+      </ul>
+    </div>
+    <div class="contact-cta">
+      Email <a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a> or call/text <a href="tel:14165402113">416-540-2113</a> to get started.
+    </div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Jerry Celenza</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Andrew Celenza</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:acelenza@tritoncapitalinc.com">acelenza@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="company">Triton Capital Inc.</div>
+      <div class="addr" style="margin-bottom:4px;">10475 Islington Ave #204, Kleinburg ON L0J 1G0 · Brokerage</div>
+      <div class="addr">Market Intelligence Report · Published August 12, 2026</div>
+      <div class="footer-badges">
+        <span class="footer-badge">40+ Years</span>
+        <span class="footer-badge">$4B+ Sold</span>
+        <span class="footer-badge">RE/MAX Diamond</span>
+        <span class="footer-badge">Chairman's Club</span>
+        <span class="footer-badge">Top 100 Canada</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">© 2026 Triton Capital Inc., Brokerage. All rights reserved. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

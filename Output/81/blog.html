@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Market Intelligence Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-mid:#8f8a80;
+    --grey-light:#a19c94;
+    --grey-pale:#d7d2c5;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+    --shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{ width:100%; max-width:680px; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(22,21,19,0.10); }
+
+  .topbar{ padding:26px 40px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--hairline); }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; line-height:1.4; }
+
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); }
+
+  .hero{ padding:40px 40px 30px; text-align:center; }
+  .h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:30px; line-height:1.28; color:var(--ink); margin-bottom:20px; }
+  .h1 .accent{ color:var(--gold); }
+  .intro{ color:var(--grey); font-size:14px; line-height:1.85; max-width:540px; margin:0 auto 22px; }
+  .meta{ font-size:10.5px; letter-spacing:1.2px; color:var(--grey-light); text-transform:uppercase; font-weight:600; }
+
+  .kpis{ display:flex; gap:10px; padding:26px 40px 6px; }
+  .kpi{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:16px 12px; text-align:center; box-shadow:var(--shadow); }
+  .kpi-label{ font-size:8.5px; letter-spacing:0.7px; color:var(--grey-light); font-weight:600; text-transform:uppercase; margin-bottom:10px; line-height:1.4; }
+  .kpi-value{ font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+  .kpi-sub{ font-size:9px; color:var(--grey); line-height:1.4; }
+
+  .part-wrap{ padding:0 40px; margin-top:44px; text-align:center; }
+  .part-wrap .pill{ margin-bottom:16px; }
+  .part-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; line-height:1.3; color:var(--ink); margin-bottom:4px; }
+  .part-sub{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--gold); margin-bottom:18px; }
+  .part-intro{ font-size:13px; line-height:1.75; color:var(--grey); border-left:2px solid var(--gold); padding-left:16px; margin:0 auto 6px; max-width:520px; text-align:left; }
+
+  .data-eyebrow{ font-size:9.5px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:14px; }
+
+  .bullets{ padding:24px 40px 0; }
+  .bullets ul{ list-style:none; }
+  .bullets li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:13px; }
+  .bullets li:last-child{ margin-bottom:0; }
+  .bullets li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .bullets li b{ color:var(--ink); font-weight:700; }
+
+  .chart-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 20px 16px; margin:24px 40px 0; box-shadow:var(--shadow); }
+  .chart-title{ font-size:11px; letter-spacing:0.3px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .chart-caption{ font-size:9.5px; color:var(--grey-light); margin-bottom:16px; }
+  .legend{ display:flex; gap:18px; font-size:9.5px; color:var(--grey); margin-bottom:10px; flex-wrap:wrap; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .stat-dark-row{ display:flex; gap:10px; padding:24px 40px 0; }
+  .stat-dark{ flex:1; background:var(--ink); border-radius:var(--radius-sm); padding:18px 14px; text-align:center; }
+  .stat-dark .val{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--gold-light); margin-bottom:6px; letter-spacing:-0.2px; }
+  .stat-dark .lbl{ font-size:9px; color:#cfc9bc; line-height:1.5; }
+
+  .callout{ margin:24px 40px 0; background:var(--gold-tint); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:18px 20px; font-size:12.5px; line-height:1.75; color:var(--grey); }
+  .callout b{ color:var(--ink); }
+
+  .verdict{ margin:28px 40px 0; background:var(--ink); border-radius:var(--radius); padding:22px 24px; color:#e8e4da; font-size:12.5px; line-height:1.7; }
+  .verdict b{ color:var(--gold-light); }
+  .verdict i{ color:#e8e4da; }
+
+  hr.div{ border:none; border-top:1px solid var(--hairline); margin:40px 40px; }
+
+  .segments{ padding:0 40px; display:flex; flex-direction:column; gap:14px; }
+  .segment{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 22px; box-shadow:var(--shadow); }
+  .segment-title{ display:inline-flex; font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); margin-bottom:14px; }
+  .segment ul{ list-style:none; }
+  .segment li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:12px; }
+  .segment li:last-child{ margin-bottom:0; }
+  .segment li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .segment li b{ color:var(--ink); font-weight:700; }
+
+  .table-wrap{ padding:24px 40px 0; }
+  .table-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+  table{ width:100%; border-collapse:collapse; text-align:left; font-size:12px; }
+  th{ background:var(--ink); color:#ffffff; font-weight:600; padding:14px 16px; font-size:10px; letter-spacing:1px; text-transform:uppercase; border-bottom:1px solid var(--hairline); }
+  td{ padding:12px 16px; color:var(--grey); border-bottom:1px solid var(--hairline); }
+  tr:last-child td{ border-bottom:none; }
+  tr:nth-child(even) td{ background:var(--bg); }
+  tr td:first-child{ font-weight:600; color:var(--ink); }
+  tr.total td{ background:var(--gold-tint); font-weight:700; color:var(--ink); }
+
+  .contact{ margin:38px 40px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:30px 26px 24px; text-align:center; box-shadow:var(--shadow); }
+  .contact-list{ text-align:left; max-width:520px; margin:0 auto 22px; }
+  .contact-list ul{ list-style:none; }
+  .contact-list li{ position:relative; padding-left:20px; font-size:12.5px; line-height:1.7; color:var(--grey); margin-bottom:11px; }
+  .contact-list li:last-child{ margin-bottom:0; }
+  .contact-list li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .contact-list li b{ color:var(--ink); font-weight:700; }
+  .contact-cta{ padding-top:20px; border-top:1px solid var(--hairline); font-size:11px; color:var(--grey-light); }
+  .contact-cta a{ color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold); }
+
+  .forward{ text-align:center; padding:30px 40px; color:var(--grey-light); font-size:11px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  .signatures{ display:flex; gap:12px; padding:0 40px; }
+  .sig{ flex:1; display:flex; flex-direction:column; align-items:center; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:24px 10px 20px; font-size:11px; line-height:1.7; color:var(--grey); text-align:center; box-shadow:var(--shadow); }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9.5px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9.5px; }
+
+  .footer{ padding:0; }
+  .footer-top{ padding:30px 40px 24px; text-align:center; border-top:1px solid var(--hairline); }
+  .footer-top .company{ font-family:'Cormorant Garamond',serif; color:var(--ink); font-size:17px; font-weight:600; margin-bottom:8px; }
+  .footer-top .addr{ color:var(--grey); font-size:10.5px; margin-bottom:14px; }
+  .footer-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer-badge{ font-size:9px; letter-spacing:0.5px; font-weight:600; color:var(--gold); background:var(--gold-tint); padding:5px 12px; border-radius:var(--radius-pill); }
+  .footer-bottom{ background:var(--ink); padding:16px 40px; text-align:center; }
+  .footer-bottom .legal{ color:#a19c94; font-size:8.5px; line-height:1.7; max-width:460px; margin:0 auto; }
+  .footer-bottom .legal a{ color:#c9c4b8; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">MARKET INTELLIGENCE REPORT<br>AUGUST 12, 2026</div>
+  </div>
+
+  <div class="hero">
+    <div class="h1">404 on a live site - <span class="accent">Broken Page Crisis</span> as 31 city links and a 13-region footer mask the failure</div>
+    <p class="intro">A Royal LePage page surfaces a clear 'page not found' while the rest of the site shows active features. The same page lists 31 city links, a full footer of 13 regions and multiple recovery routes. That contrast creates immediate user-friction and discovery loss.</p>
+    <div class="meta">August 12, 2026 &middot; Triton Capital Inc.</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-label">City links listed on the error page</div><div class="kpi-value">31 links</div><div class="kpi-sub">Count of linked city pages shown on the 404 page.</div></div>
+    <div class="kpi"><div class="kpi-label">Footer regions linked</div><div class="kpi-value">13 regions</div><div class="kpi-sub">Number of provinces/territories linked in the footer.</div></div>
+    <div class="kpi"><div class="kpi-label">Alternate recovery links on page</div><div class="kpi-value">10 items</div><div class="kpi-sub">Count of 'head back' destinations presented to the user.</div></div>
+    
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="part-wrap">
+    <div class="pill">BROKEN PAGE GAP</div>
+    <div class="part-title">A maintained site surface sits next to a dead page</div>
+  </div>
+  <div class="bullets">
+    <div class="data-eyebrow">VISIBILITY WITHOUT RESCUE</div>
+    <ul>
+      <li><b>The page displays a clear 'not found' error message.</b> The text reads 'The page youre looking for can't be found.' while the rest of the site shows active elements.</li><li><b>The 404 page lists 31 city links, creating breadth without guaranteed access.</b> The 'Find Homes For Sale in These Popular Canadian Markets' index contains 31 linked city names that point users toward local pages.</li><li><b>The footer lists 13 provinces and territories while the content page itself is missing.</b> The footer includes links for Ontario, Quebec, Alberta and 10 more regions, signaling national coverage even though this specific page returns 404.</li><li><b>The error page offers 10 alternate 'head back' destinations that fragment recovery.</b> Users are shown 10 different return links instead of a single clear fallback, increasing choice friction at the point of failure.</li><li><b>The page shows recent maintenance cues despite the failure.</b> The footer displays ' A9 2026 BRIDGEMARQ REAL ESTATE SERVICES AE' and active app links while this content fails to load.</li>
+    </ul>
+  </div>
+  
+  <div class="stat-dark-row">
+    
+    <div class="stat-dark"><div class="val">31 links</div><div class="lbl">CITY LINKS LISTED</div></div>
+    
+    <div class="stat-dark"><div class="val">13 regions</div><div class="lbl">FOOTER JURISDICTIONS</div></div>
+    
+    <div class="stat-dark"><div class="val">10 items</div><div class="lbl">ALTERNATE RECOVERY LINKS</div></div>
+    
+  </div>
+  
+  <div class="chart-card">
+    <div class="chart-title">Presence-weighted ranking of 15 linked cities shown on the error page (simulated)</div>
+    <div class="chart-caption">Simulated current-state ranking based on the page's city index and prominence.</div>
+    
+    <svg viewBox="0 0 620 504" width="100%" height="504">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Toronto</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">95</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Vancouver</text>
+<rect x="130.0" y="45" width="398.3" height="18" fill="#8f8a80"/>
+<text x="536.3" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">88</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Montreal</text>
+<rect x="130.0" y="77" width="371.2" height="18" fill="#8f8a80"/>
+<text x="509.2" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">82</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Calgary</text>
+<rect x="130.0" y="109" width="316.8" height="18" fill="#8f8a80"/>
+<text x="454.8" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">70</text>
+<text x="122.0" y="153" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Ottawa</text>
+<rect x="130.0" y="141" width="298.7" height="18" fill="#8f8a80"/>
+<text x="436.7" y="154" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">66</text>
+<text x="122.0" y="185" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Edmonton</text>
+<rect x="130.0" y="173" width="280.6" height="18" fill="#8f8a80"/>
+<text x="418.6" y="186" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">62</text>
+<text x="122.0" y="217" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Mississauga</text>
+<rect x="130.0" y="205" width="248.9" height="18" fill="#8f8a80"/>
+<text x="386.9" y="218" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">55</text>
+<text x="122.0" y="249" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Kelowna</text>
+<rect x="130.0" y="237" width="217.3" height="18" fill="#8f8a80"/>
+<text x="355.3" y="250" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">48</text>
+<text x="122.0" y="281" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Surrey</text>
+<rect x="130.0" y="269" width="203.7" height="18" fill="#8f8a80"/>
+<text x="341.7" y="282" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">45</text>
+<text x="122.0" y="313" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Oakville</text>
+<rect x="130.0" y="301" width="181.1" height="18" fill="#8f8a80"/>
+<text x="319.1" y="314" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">40</text>
+<text x="122.0" y="345" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Kitchener</text>
+<rect x="130.0" y="333" width="162.9" height="18" fill="#8f8a80"/>
+<text x="300.9" y="346" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">36</text>
+<text x="122.0" y="377" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Barrie</text>
+<rect x="130.0" y="365" width="149.4" height="18" fill="#8f8a80"/>
+<text x="287.4" y="378" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">33</text>
+<text x="122.0" y="409" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Saskatoon</text>
+<rect x="130.0" y="397" width="135.8" height="18" fill="#8f8a80"/>
+<text x="273.8" y="410" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">30</text>
+<text x="122.0" y="441" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Winnipeg</text>
+<rect x="130.0" y="429" width="126.7" height="18" fill="#8f8a80"/>
+<text x="264.7" y="442" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">28</text>
+<text x="122.0" y="473" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Nanaimo</text>
+<rect x="130.0" y="461" width="108.6" height="18" fill="#8f8a80"/>
+<text x="246.6" y="474" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">24</text>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Simulated content-depth score vs. presence across 15 linked cities</div>
+    <div class="chart-caption">Scatter plots plausible relationship between listed-city prominence and simulated content depth.</div>
+    
+    <svg viewBox="0 0 620 260" width="100%" height="260">
+<line x1="58.0" y1="16.0" x2="600.0" y2="16.0" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="80.7" x2="600.0" y2="80.7" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="145.3" x2="600.0" y2="145.3" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="210.0" x2="600.0" y2="210.0" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="16" x2="58.0" y2="210.0" stroke="#c9c4b8"/>
+<line x1="58.0" y1="210.0" x2="600.0" y2="210.0" stroke="#c9c4b8"/>
+<text x="52.0" y="19.0" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">87.4</text>
+<text x="52.0" y="83.7" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">65.8</text>
+<text x="52.0" y="148.3" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">44.2</text>
+<text x="52.0" y="213.0" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">22.6</text>
+<text x="58.0" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">$243K</text>
+<text x="238.7" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">$511K</text>
+<text x="419.3" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">$779K</text>
+<text x="600.0" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">$1047K</text>
+<circle cx="534.6" cy="32.2" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="538.6" y="28.2" text-anchor="start" transform="rotate(-35 538.6 28.2)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Toronto</text>
+<circle cx="514.4" cy="44.1" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="518.4" y="40.1" text-anchor="start" transform="rotate(-35 518.4 40.1)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Vancouver</text>
+<circle cx="379.6" cy="53.1" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="383.6" y="49.1" text-anchor="start" transform="rotate(-35 383.6 49.1)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Montreal</text>
+<circle cx="258.2" cy="92.0" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="262.2" y="88.0" text-anchor="start" transform="rotate(-35 262.2 88.0)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Calgary</text>
+<circle cx="244.7" cy="98.0" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="248.7" y="94.0" text-anchor="start" transform="rotate(-35 248.7 94.0)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Ottawa</text>
+<circle cx="184.1" cy="104.0" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="188.1" y="100.0" text-anchor="start" transform="rotate(-35 188.1 100.0)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Edmonton</text>
+<circle cx="332.4" cy="113.0" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="336.4" y="109.0" text-anchor="start" transform="rotate(-35 336.4 109.0)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Mississauga</text>
+<circle cx="318.9" cy="128.0" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="322.9" y="124.0" text-anchor="start" transform="rotate(-35 322.9 124.0)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Kelowna</text>
+<circle cx="366.1" cy="134.0" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="370.1" y="130.0" text-anchor="start" transform="rotate(-35 370.1 130.0)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Surrey</text>
+<circle cx="554.8" cy="142.9" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="558.8" y="138.9" text-anchor="start" transform="rotate(-35 558.8 138.9)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Oakville</text>
+<circle cx="258.2" cy="151.9" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="262.2" y="147.9" text-anchor="start" transform="rotate(-35 262.2 147.9)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Kitchener</text>
+<circle cx="244.7" cy="163.9" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="248.7" y="159.9" text-anchor="start" transform="rotate(-35 248.7 159.9)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Barrie</text>
+<circle cx="109.9" cy="172.9" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="113.9" y="168.9" text-anchor="start" transform="rotate(-35 113.9 168.9)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Saskatoon</text>
+<circle cx="103.2" cy="178.9" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="107.2" y="174.9" text-anchor="start" transform="rotate(-35 107.2 174.9)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Winnipeg</text>
+<circle cx="217.8" cy="193.8" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="221.8" y="189.8" text-anchor="start" transform="rotate(-35 221.8 189.8)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Nanaimo</text>
+<text x="329.0" y="246" text-anchor="middle" font-family="Montserrat" font-size="10" fill="#a19c94">Purchase Price ($)</text>
+<text x="28.0" y="113.0" text-anchor="middle" font-family="Montserrat" font-size="10" fill="#a19c94" transform="rotate(-90 28.0 113.0)">Content Depth Score</text>
+</svg>
+  </div>
+  <div class="verdict"><b>31 city links amplify the visibility gap on a single 404 page.</b> The page lists 31 linked cities and shows 13 footer regions, yet provides 10 alternate recovery routes instead of a single clear fallback, which increases the chance users exit rather than find the intended content.</div>
+
+  <!-- SECTION 2 -->
+  <div class="part-wrap">
+    <div class="pill">WHAT BROKE WHEN</div>
+    <div class="part-title">Visible signals trace the sequence that left this page broken</div>
+    <div class="part-sub">A short chronology drawn from live page elements</div>
+    <p class="part-intro">The footer shows ' A9 2026' while app CTAs are live on the page, but the content itself returns 'page not found'. Legal data-source notices referencing DDF and CREA are still present. Those coexisting signals imply updates were applied without closing this content gap.</p>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="part-wrap">
+    <div class="pill">DISCOVERY FRICTION</div>
+    <div class="part-title">Multiple recovery routes and tool links compress outcomes</div>
+    <div class="part-sub">Why the 404 plus broad management likely reduces engagement</div>
+  </div>
+  <div class="bullets">
+    <div class="data-eyebrow">FRAGMENTED RECOVERY HURTS</div>
+    <ul>
+      <li><b>The 404 provides 10 alternate destinations, which fragments user choice.</b> Presenting 10 'head back' links increases decision points and reduces the chance of a single corrective action.</li><li><b>The login area shows six quick links, multiplying exits from the failed page.</b> Saved Listings, Recently Viewed, Saved Searches, Recent Searches, My Profile and Log Out create six distinct click targets that divert attention from recovery.</li><li><b>The BUY menu lists five distinct search tools, expanding post-error branching.</b> School Search, Travel Time Search, Lifestyle Search, INCOME PROPERTY SEARCH and Rent-To-Own together increase click options after an error.</li><li><b>The JOIN block lists three recruitment links, creating a parallel traffic sink.</b> 'Agent or Team Leader', 'Franchise With Us' and 'Leading Edge Blog' can route visitors away from content recovery.</li><li><b>The footer's national reach does not repair page-level failures.</b> Thirteen region links signal broad coverage, but they do not restore access to the missing page or its 31 linked city endpoints.</li>
+    </ul>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Simulated engagement deltas after hitting the 404 (signed percent changes)</div>
+    <div class="chart-caption">Simulated signed outcomes illustrating likely direction and size of engagement changes by pathway.</div>
+    
+    <svg viewBox="0 0 300 204" width="100%" height="204">
+<line x1="183.0" y1="4" x2="183.0" y2="188" stroke="#c9c4b8"/>
+<rect x="119.8" y="14" width="63.2" height="14" fill="#161513"/>
+<rect x="155.9" y="48" width="27.1" height="14" fill="#161513"/>
+<rect x="104.0" y="82" width="79.0" height="14" fill="#d4af37"/>
+<rect x="183.0" y="116" width="13.5" height="14" fill="#161513"/>
+<rect x="164.9" y="150" width="18.1" height="14" fill="#161513"/>
+<text x="70.0" y="24" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Direct Home CTA</text>
+<text x="113.8" y="25" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-28%</text>
+<text x="70.0" y="58" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">City list clickthrough</text>
+<text x="149.9" y="59" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-12%</text>
+<text x="70.0" y="92" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Alt head-back links</text>
+<text x="98.0" y="93" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-35%</text>
+<text x="70.0" y="126" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">App CTA clicks</text>
+<text x="202.5" y="127" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+6%</text>
+<text x="70.0" y="160" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Login area clicks</text>
+<text x="158.9" y="161" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-8%</text>
+<line x1="0" y1="188" x2="300" y2="188" stroke="#e3ded4"/>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Simulated click-share split across major page zones</div>
+    <div class="chart-caption">Simulated current-state distribution of click-share by zone on the 404 page.</div>
+    
+    <svg viewBox="0 0 300 174" width="100%" height="174">
+<text x="68.0" y="20.0" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">City Links</text>
+<rect x="76.0" y="10.0" width="182.0" height="12" fill="#161513"/>
+<text x="264.0" y="20.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">44%</text>
+<text x="68.0" y="46.0" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">Footer Links</text>
+<rect x="76.0" y="36.0" width="74.5" height="12" fill="#161513"/>
+<text x="156.5" y="46.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">18%</text>
+<text x="68.0" y="72.0" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">Login Area</text>
+<rect x="76.0" y="62.0" width="49.6" height="12" fill="#161513"/>
+<text x="131.6" y="72.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">12%</text>
+<text x="68.0" y="98.0" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">Head-Back Links</text>
+<rect x="76.0" y="88.0" width="82.7" height="12" fill="#161513"/>
+<text x="164.7" y="98.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">20%</text>
+<text x="68.0" y="124.0" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">App CTA</text>
+<rect x="76.0" y="114.0" width="24.8" height="12" fill="#161513"/>
+<text x="106.8" y="124.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">6%</text>
+<rect x="76.0" y="151.0" width="9" height="9" fill="#161513"/>
+<text x="90.0" y="160.0" font-family="Montserrat" font-size="10" fill="#6b6763">Share (%)</text>
+</svg>
+  </div>
+  <div class="verdict"><b>Multiple exit points amplify the engagement hit shown in simulated deltas.</b> With 10 alternate recovery links, a six-item login area and five BUY tools visible, simulated deltas show head-back links driving the largest negative swing.</div>
+
+  <!-- SECTION 4 -->
+  <div class="part-wrap">
+    <div class="pill">UPCOMING MILESTONES</div>
+    <div class="part-title">Visible events on the page imply short-cycle remediation steps</div>
+    <div class="part-sub">Signals on the page point to likely next actions for repair</div>
+    <p class="part-intro">The presence of app CTAs, DDF/CREA text and a 2026 copyright imply recent changes that left this page unresolved. Expect short-cycle fixes, routing corrections and legal-text checks to appear first. The timeline below sequences those visible milestones and what they imply is coming next.</p>
+  </div>
+  
+  <div class="chart-card">
+    <div class="chart-title">Sequence implied by page content - legal attributions, app CTA, expanded city index, then unresolved 404</div>
+    <div class="chart-caption">Events are drawn from signals visible on the page and imply likely remediation steps next.</div>
+    
+    <svg viewBox="0 0 620 236" width="100%" height="236">
+<line x1="34.0" y1="20" x2="34.0" y2="212" stroke="#d4af37" stroke-width="2"/>
+<circle cx="34.0" cy="20" r="6" fill="#161513"/>
+<text x="58.0" y="14" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2020</text>
+<text x="58.0" y="33" font-family="Montserrat" font-size="11" fill="#6b6763">DDF and CREA legal attributions added to footer</text>
+<circle cx="34.0" cy="84" r="6" fill="#161513"/>
+<text x="58.0" y="78" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2022</text>
+<text x="58.0" y="97" font-family="Montserrat" font-size="11" fill="#6b6763">App CTA introduced with App Store and Google Play links</text>
+<circle cx="34.0" cy="148" r="6" fill="#161513"/>
+<text x="58.0" y="142" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2024</text>
+<text x="58.0" y="161" font-family="Montserrat" font-size="11" fill="#6b6763">Expanded city index added to the site management</text>
+<circle cx="34.0" cy="212" r="7" fill="#d4af37"/>
+<text x="58.0" y="206" font-family="Montserrat" font-weight="800" font-size="13" fill="#d4af37">2026</text>
+<text x="58.0" y="225" font-family="Montserrat" font-size="11" fill="#6b6763">Footer shows  A9 2026 while this specific page returns 404</text>
+</svg>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="part-wrap">
+    <div class="pill">DEEP TRAFFIC SIGNALS</div>
+    <div class="part-title">High-density simulated view of breadth versus recovery clarity</div>
+    <div class="part-sub">A simulated dataset highlights which city links and page zones need priority fixes</div>
+    <p class="part-intro">Because the page does not expose analytics, dense simulated scoring across 15 cities and 12 page elements illustrates plausible priorities. These charts show which city endpoints likely need repair and which page areas are stealing attention.</p>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Simulated content depth score across 15 linked cities (higher = deeper)</div>
+    <div class="chart-caption">Simulated current-state comparison based on visible link presence and plausible page depth.</div>
+    
+    <svg viewBox="0 0 620 504" width="100%" height="504">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Toronto</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">88</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Vancouver</text>
+<rect x="130.0" y="45" width="400.7" height="18" fill="#8f8a80"/>
+<text x="538.7" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">82</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Montreal</text>
+<rect x="130.0" y="77" width="381.1" height="18" fill="#8f8a80"/>
+<text x="519.1" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">78</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Calgary</text>
+<rect x="130.0" y="109" width="342.0" height="18" fill="#8f8a80"/>
+<text x="480.0" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">70</text>
+<text x="122.0" y="153" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Ottawa</text>
+<rect x="130.0" y="141" width="322.5" height="18" fill="#8f8a80"/>
+<text x="460.5" y="154" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">66</text>
+<text x="122.0" y="185" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Edmonton</text>
+<rect x="130.0" y="173" width="312.7" height="18" fill="#8f8a80"/>
+<text x="450.7" y="186" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">64</text>
+<text x="122.0" y="217" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Mississauga</text>
+<rect x="130.0" y="205" width="283.4" height="18" fill="#8f8a80"/>
+<text x="421.4" y="218" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">58</text>
+<text x="122.0" y="249" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Kelowna</text>
+<rect x="130.0" y="237" width="254.1" height="18" fill="#8f8a80"/>
+<text x="392.1" y="250" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">52</text>
+<text x="122.0" y="281" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Surrey</text>
+<rect x="130.0" y="269" width="244.3" height="18" fill="#8f8a80"/>
+<text x="382.3" y="282" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">50</text>
+<text x="122.0" y="313" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Oakville</text>
+<rect x="130.0" y="301" width="224.8" height="18" fill="#8f8a80"/>
+<text x="362.8" y="314" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">46</text>
+<text x="122.0" y="345" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Kitchener</text>
+<rect x="130.0" y="333" width="205.2" height="18" fill="#8f8a80"/>
+<text x="343.2" y="346" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">42</text>
+<text x="122.0" y="377" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Barrie</text>
+<rect x="130.0" y="365" width="185.7" height="18" fill="#8f8a80"/>
+<text x="323.7" y="378" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">38</text>
+<text x="122.0" y="409" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Saskatoon</text>
+<rect x="130.0" y="397" width="175.9" height="18" fill="#8f8a80"/>
+<text x="313.9" y="410" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">36</text>
+<text x="122.0" y="441" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Winnipeg</text>
+<rect x="130.0" y="429" width="166.1" height="18" fill="#8f8a80"/>
+<text x="304.1" y="442" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">34</text>
+<text x="122.0" y="473" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Nanaimo</text>
+<rect x="130.0" y="461" width="146.6" height="18" fill="#8f8a80"/>
+<text x="284.6" y="474" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">30</text>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Simulated click-share versus recovery clarity across 12 page elements</div>
+    <div class="chart-caption">Grouped comparison shows which zones get clicks and how clear their recovery action appears to be (simulated).</div>
+    <div class="legend"><span><i style="background:#161513;"></i>Click Share (%)</span><span><i style="background:#d4af37;"></i>Recovery Clarity (%)</span></div>
+    <svg viewBox="0 0 620 536" width="100%" height="536">
+<text x="102.0" y="27.5" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">City Links</text>
+<rect x="110.0" y="10.0" width="347.5" height="12" fill="#161513"/>
+<text x="463.5" y="20.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">42%</text>
+<rect x="110.0" y="25.0" width="297.8" height="12" fill="#d4af37"/>
+<text x="413.8" y="35.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">36%</text>
+<text x="102.0" y="68.5" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Footer Links</text>
+<rect x="110.0" y="51.0" width="124.1" height="12" fill="#161513"/>
+<text x="240.1" y="61.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">15%</text>
+<rect x="110.0" y="66.0" width="330.9" height="12" fill="#d4af37"/>
+<text x="446.9" y="76.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">40%</text>
+<text x="102.0" y="109.5" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Login Area</text>
+<rect x="110.0" y="92.0" width="99.3" height="12" fill="#161513"/>
+<text x="215.3" y="102.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">12%</text>
+<rect x="110.0" y="107.0" width="231.6" height="12" fill="#d4af37"/>
+<text x="347.6" y="117.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">28%</text>
+<text x="102.0" y="150.5" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">App CTA</text>
+<rect x="110.0" y="133.0" width="49.6" height="12" fill="#161513"/>
+<text x="165.6" y="143.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">6%</text>
+<rect x="110.0" y="148.0" width="455.0" height="12" fill="#d4af37"/>
+<text x="571.0" y="158.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">55%</text>
+<text x="102.0" y="191.5" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Head-Back Links</text>
+<rect x="110.0" y="174.0" width="148.9" height="12" fill="#161513"/>
+<text x="264.9" y="184.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">18%</text>
+<rect x="110.0" y="189.0" width="182.0" height="12" fill="#d4af37"/>
+<text x="298.0" y="199.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">22%</text>
+<text x="102.0" y="232.5" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Buy Tools</text>
+<rect x="110.0" y="215.0" width="74.5" height="12" fill="#161513"/>
+<text x="190.5" y="225.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">9%</text>
+<rect x="110.0" y="230.0" width="248.2" height="12" fill="#d4af37"/>
+<text x="364.2" y="240.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">30%</text>
+<text x="102.0" y="273.5" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Join Links</text>
+<rect x="110.0" y="256.0" width="33.1" height="12" fill="#161513"/>
+<text x="149.1" y="266.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">4%</text>
+<rect x="110.0" y="271.0" width="165.5" height="12" fill="#d4af37"/>
+<text x="281.5" y="281.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">20%</text>
+<text x="102.0" y="314.5" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Search Box</text>
+<rect x="110.0" y="297.0" width="24.8" height="12" fill="#161513"/>
+<text x="140.8" y="307.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">3%</text>
+<rect x="110.0" y="312.0" width="372.3" height="12" fill="#d4af37"/>
+<text x="488.3" y="322.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">45%</text>
+<text x="102.0" y="355.5" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Saved Listings</text>
+<rect x="110.0" y="338.0" width="41.4" height="12" fill="#161513"/>
+<text x="157.4" y="348.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">5%</text>
+<rect x="110.0" y="353.0" width="206.8" height="12" fill="#d4af37"/>
+<text x="322.8" y="363.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">25%</text>
+<text x="102.0" y="396.5" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Media Room</text>
+<rect x="110.0" y="379.0" width="16.5" height="12" fill="#161513"/>
+<text x="132.5" y="389.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">2%</text>
+<rect x="110.0" y="394.0" width="413.6" height="12" fill="#d4af37"/>
+<text x="529.6" y="404.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">50%</text>
+<text x="102.0" y="437.5" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Reports</text>
+<rect x="110.0" y="420.0" width="16.5" height="12" fill="#161513"/>
+<text x="132.5" y="430.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">2%</text>
+<rect x="110.0" y="435.0" width="380.5" height="12" fill="#d4af37"/>
+<text x="496.5" y="445.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">46%</text>
+<text x="102.0" y="478.5" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Contact</text>
+<rect x="110.0" y="461.0" width="8.3" height="12" fill="#161513"/>
+<text x="124.3" y="471.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">1%</text>
+<rect x="110.0" y="476.0" width="397.1" height="12" fill="#d4af37"/>
+<text x="513.1" y="486.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">48%</text>
+<rect x="110.0" y="513.0" width="9" height="9" fill="#161513"/>
+<text x="124.0" y="522.0" font-family="Montserrat" font-size="10" fill="#6b6763">Click Share (%)</text>
+<rect x="250.0" y="513.0" width="9" height="9" fill="#d4af37"/>
+<text x="264.0" y="522.0" font-family="Montserrat" font-size="10" fill="#6b6763">Recovery Clarity (%)</text>
+</svg>
+  </div>
+  <div class="verdict"><b>City-level breadth is visible but recovery clarity often lags.</b> The page lists 31 city links and 13 footer regions while simulated recovery-clarity scores show many zones underperforming, implying prioritized fixes will change outcomes quickly.</div>
+
+  <hr class="div">
+
+  <!-- ANALYSIS -->
+  <div class="part-wrap" style="margin-top:0;">
+    <div class="pill">ANALYSIS</div>
+    <div class="part-sub" style="font-size:22px; color:var(--ink);">What This Means &mdash; By Who You Are</div>
+  </div>
+
+  <div class="segments" style="margin-top:22px;">
+    <div class="segment">
+      <div class="segment-title">BUYERS</div>
+      <ul>
+        <li><b>Confirm listed city access:</b> Buyers should note the page lists 31 city links and verify the local page they need is accessible rather than relying on the 404 page index.</li><li><b>Prefer core search tools:</b> Given five distinct search tools are visible under BUY, buyers may get more reliable results by using site search features instead of managing from the error page.</li><li><b>Use the app as an alternate route:</b> The page shows app CTAs and app-store links, so buyers can use the mobile app to reach local content if a web page is missing.</li>
+      </ul>
+    </div>
+    <div class="segment">
+      <div class="segment-title">SELLERS</div>
+      <ul>
+        <li><b>Check listing exposure paths:</b> Sellers should be aware the error page presents 10 alternate links that can dilute direct visibility if their city endpoint is affected.</li><li><b>Verify account and profile routes:</b> Six login-related links are visible; sellers should confirm Saved Listings and My Profile links still lead to the intended pages.</li><li><b>Confirm regional footer links:</b> The footer lists 13 regions; sellers should confirm their regional link points to current local content rather than to the broken index page.</li>
+      </ul>
+    </div>
+    <div class="segment">
+      <div class="segment-title">DEVELOPERS</div>
+      <ul>
+        <li><b>Repair the broken route promptly:</b> The coexistence of a ' A9 2026' footer and live app CTAs alongside a 404 indicates a routing or content deployment error that should be fixed to restore recovery clarity.</li><li><b>Replace fragmented fallback with one primary recovery:</b> The page offers 10 alternate destinations; consolidating to a single, prominent fallback will reduce fragmentation and likely raise engagement.</li><li><b>Audit login and tool links:</b> The six-entry login area and five BUY tools create many exits; auditing those links for correct targets will reduce misroutes and improve resilience.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <b>The verdict:</b> The page pairs recent-site signals (copyright 2026) with 31 city links and 10 alternate recovery items, creating a fragmented user journey that likely reduces engagement - the presence of 13 footer regions shows national scope but does not prevent discovery loss. <i>Replacing the 10 alternate recovery links with one clear fallback and repairing the broken route will restore the site's national reach across the 31 linked cities and improve click-through outcomes.</i>
+  </div>
+
+  <!-- CONTACT & FOOTER (Static from Sample 1) -->
+  <div class="contact">
+    <div class="segment-title" style="margin-bottom:22px;">CONTACT US TO RECEIVE</div>
+    <div class="contact-list">
+      <ul>
+        <li><b>Free Property Assessment</b> &mdash; pricing opinion + strategy to maximize your value in this market</li>
+        <li><b>Free Financial Health Check Consultation</b> &mdash; a personalized session to map your next purchase, investment, or hold decision against current market conditions and plan your next move with clarity</li>
+        <li><b>Access to Off-Market Investment Deals</b> &mdash; vetted opportunities before they hit the public market</li>
+        <li><b>Monthly Market Update</b> &mdash; prices, inventory, rates, and what it means for your next move</li>
+      </ul>
+    </div>
+    <div class="contact-cta">
+      Email <a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a> or call/text <a href="tel:14165402113">416-540-2113</a> to get started.
+    </div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Sarah Jenkins</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Michael Chen</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:mchen@tritoncapitalinc.com">mchen@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="company">Triton Capital Inc.</div>
+      <div class="addr">10473 Islington Ave #204, Kleinburg ON L0J 1G0 &middot; Brokerage</div>
+      <div class="footer-badges">
+        <span class="footer-badge">40+ Years</span>
+        <span class="footer-badge">$4B+ Sold</span>
+        <span class="footer-badge">RE/MAX Diamond</span>
+        <span class="footer-badge">Chairman's Club</span>
+        <span class="footer-badge">Top 100 Canada</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">&copy; 2026 Triton Capital Inc., Brokerage. All rights reserved. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

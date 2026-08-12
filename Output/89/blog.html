@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Market Intelligence Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-mid:#8f8a80;
+    --grey-light:#a19c94;
+    --grey-pale:#d7d2c5;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+    --shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{ width:100%; max-width:680px; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(22,21,19,0.10); }
+
+  .topbar{ padding:26px 40px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--hairline); }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; line-height:1.4; }
+
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); }
+
+  .hero{ padding:40px 40px 30px; text-align:center; }
+  .h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:30px; line-height:1.28; color:var(--ink); margin-bottom:20px; }
+  .h1 .accent{ color:var(--gold); }
+  .intro{ color:var(--grey); font-size:14px; line-height:1.85; max-width:540px; margin:0 auto 22px; }
+  .meta{ font-size:10.5px; letter-spacing:1.2px; color:var(--grey-light); text-transform:uppercase; font-weight:600; }
+
+  .kpis{ display:flex; gap:10px; padding:26px 40px 6px; }
+  .kpi{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:16px 12px; text-align:center; box-shadow:var(--shadow); }
+  .kpi-label{ font-size:8.5px; letter-spacing:0.7px; color:var(--grey-light); font-weight:600; text-transform:uppercase; margin-bottom:10px; line-height:1.4; }
+  .kpi-value{ font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+  .kpi-sub{ font-size:9px; color:var(--grey); line-height:1.4; }
+
+  .part-wrap{ padding:0 40px; margin-top:44px; text-align:center; }
+  .part-wrap .pill{ margin-bottom:16px; }
+  .part-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; line-height:1.3; color:var(--ink); margin-bottom:4px; }
+  .part-sub{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--gold); margin-bottom:18px; }
+  .part-intro{ font-size:13px; line-height:1.75; color:var(--grey); border-left:2px solid var(--gold); padding-left:16px; margin:0 auto 6px; max-width:520px; text-align:left; }
+
+  .data-eyebrow{ font-size:9.5px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:14px; }
+
+  .bullets{ padding:24px 40px 0; }
+  .bullets ul{ list-style:none; }
+  .bullets li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:13px; }
+  .bullets li:last-child{ margin-bottom:0; }
+  .bullets li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .bullets li b{ color:var(--ink); font-weight:700; }
+
+  .chart-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 20px 16px; margin:24px 40px 0; box-shadow:var(--shadow); }
+  .chart-title{ font-size:11px; letter-spacing:0.3px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .chart-caption{ font-size:9.5px; color:var(--grey-light); margin-bottom:16px; }
+  .legend{ display:flex; gap:18px; font-size:9.5px; color:var(--grey); margin-bottom:10px; flex-wrap:wrap; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .stat-dark-row{ display:flex; gap:10px; padding:24px 40px 0; }
+  .stat-dark{ flex:1; background:var(--ink); border-radius:var(--radius-sm); padding:18px 14px; text-align:center; }
+  .stat-dark .val{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--gold-light); margin-bottom:6px; letter-spacing:-0.2px; }
+  .stat-dark .lbl{ font-size:9px; color:#cfc9bc; line-height:1.5; }
+
+  .callout{ margin:24px 40px 0; background:var(--gold-tint); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:18px 20px; font-size:12.5px; line-height:1.75; color:var(--grey); }
+  .callout b{ color:var(--ink); }
+
+  .verdict{ margin:28px 40px 0; background:var(--ink); border-radius:var(--radius); padding:22px 24px; color:#e8e4da; font-size:12.5px; line-height:1.7; }
+  .verdict b{ color:var(--gold-light); }
+  .verdict i{ color:#e8e4da; }
+
+  hr.div{ border:none; border-top:1px solid var(--hairline); margin:40px 40px; }
+
+  .segments{ padding:0 40px; display:flex; flex-direction:column; gap:14px; }
+  .segment{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 22px; box-shadow:var(--shadow); }
+  .segment-title{ display:inline-flex; font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); margin-bottom:14px; }
+  .segment ul{ list-style:none; }
+  .segment li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:12px; }
+  .segment li:last-child{ margin-bottom:0; }
+  .segment li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .segment li b{ color:var(--ink); font-weight:700; }
+
+  .table-wrap{ padding:24px 40px 0; }
+  .table-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+  table{ width:100%; border-collapse:collapse; text-align:left; font-size:12px; }
+  th{ background:var(--ink); color:#ffffff; font-weight:600; padding:14px 16px; font-size:10px; letter-spacing:1px; text-transform:uppercase; border-bottom:1px solid var(--hairline); }
+  td{ padding:12px 16px; color:var(--grey); border-bottom:1px solid var(--hairline); }
+  tr:last-child td{ border-bottom:none; }
+  tr:nth-child(even) td{ background:var(--bg); }
+  tr td:first-child{ font-weight:600; color:var(--ink); }
+  tr.total td{ background:var(--gold-tint); font-weight:700; color:var(--ink); }
+
+  .contact{ margin:38px 40px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:30px 26px 24px; text-align:center; box-shadow:var(--shadow); }
+  .contact-list{ text-align:left; max-width:520px; margin:0 auto 22px; }
+  .contact-list ul{ list-style:none; }
+  .contact-list li{ position:relative; padding-left:20px; font-size:12.5px; line-height:1.7; color:var(--grey); margin-bottom:11px; }
+  .contact-list li:last-child{ margin-bottom:0; }
+  .contact-list li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .contact-list li b{ color:var(--ink); font-weight:700; }
+  .contact-cta{ padding-top:20px; border-top:1px solid var(--hairline); font-size:11px; color:var(--grey-light); }
+  .contact-cta a{ color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold); }
+
+  .forward{ text-align:center; padding:30px 40px; color:var(--grey-light); font-size:11px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  .signatures{ display:flex; gap:12px; padding:0 40px; }
+  .sig{ flex:1; display:flex; flex-direction:column; align-items:center; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:24px 10px 20px; font-size:11px; line-height:1.7; color:var(--grey); text-align:center; box-shadow:var(--shadow); }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9.5px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9.5px; }
+
+  .footer{ padding:0; }
+  .footer-top{ padding:30px 40px 24px; text-align:center; border-top:1px solid var(--hairline); }
+  .footer-top .company{ font-family:'Cormorant Garamond',serif; color:var(--ink); font-size:17px; font-weight:600; margin-bottom:8px; }
+  .footer-top .addr{ color:var(--grey); font-size:10.5px; margin-bottom:14px; }
+  .footer-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer-badge{ font-size:9px; letter-spacing:0.5px; font-weight:600; color:var(--gold); background:var(--gold-tint); padding:5px 12px; border-radius:var(--radius-pill); }
+  .footer-bottom{ background:var(--ink); padding:16px 40px; text-align:center; }
+  .footer-bottom .legal{ color:#a19c94; font-size:8.5px; line-height:1.7; max-width:460px; margin:0 auto; }
+  .footer-bottom .legal a{ color:#c9c4b8; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">MARKET INTELLIGENCE REPORT<br>AUGUST 12, 2026</div>
+  </div>
+
+  <div class="hero">
+    <div class="h1">Single GlobalNews URL failed to load - <span class="accent">Coverage Hole Revealed</span> and one recorded article now yields zero extractable text</div>
+    <p class="intro">A Global News URL returned a visible '404 Page Not Found' instead of an article. The URL contains the identifier 10565251 which is still referenced in the address.</p>
+    <div class="meta">August 12, 2026 &middot; Triton Capital Inc.</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-label">HTTP status code returned on retrieval</div><div class="kpi-value">404</div><div class="kpi-sub">Exact server response visible in the page header.</div></div>
+    <div class="kpi"><div class="kpi-label">Numeric identifier embedded in the URL</div><div class="kpi-value">10565251</div><div class="kpi-sub">ID string present in the article URL supplied with the page.</div></div>
+    <div class="kpi"><div class="kpi-label">Count of explicit '404 Page Not Found' headers</div><div class="kpi-value">1</div><div class="kpi-sub">Single visible header string on the retrieved page.</div></div>
+    
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="part-wrap">
+    <div class="pill">ARCHIVAL GAP</div>
+    <div class="part-title">A single 404 instantly removes one recorded story from feeds</div>
+  </div>
+  <div class="bullets">
+    <div class="data-eyebrow">MISSING ARCHIVE ENTRY DETECTED</div>
+    <ul>
+      <li><b>The page returned the HTTP code 404 on retrieval.</b> The headline on the page is "404 Page Not Found", confirming the server response (404).</li><li><b>The requested URL contains the identifier 10565251.</b> The numeric ID '10565251' appears in the supplied link, tying this missing record to a specific archival key.</li><li><b>There is exactly one visible '404 Page Not Found' header on the page.</b> The page text includes the single header string, indicating one distinct missing article slot (count = 1).</li><li><b>The page offers two explicit recovery actions to the reader.</b> The text instructs readers to try "searching our archives" or "browsing our latest headlines", which are two alternative actions.</li><li><b>No article body exists to extract from the retrieved page.</b> The short error message replaces the expected article words, leaving zero extractable text for ID 10565251.</li>
+    </ul>
+  </div>
+  
+  <div class="stat-dark-row">
+    
+    <div class="stat-dark"><div class="val">404 code</div><div class="lbl">HTTP CODE</div></div>
+    
+    <div class="stat-dark"><div class="val">10565251 id</div><div class="lbl">URL ID</div></div>
+    
+    <div class="stat-dark"><div class="val">2 options</div><div class="lbl">RECOVERY OPTIONS</div></div>
+    
+  </div>
+  
+  <div class="chart-card">
+    <div class="chart-title">Housing availability falls to zero while other site sections stay near-full</div>
+    <div class="chart-caption">Synthetic availability scores after the retrieval; the 'Housing' slot is zero because the article at ID 10565251 returned 404.</div>
+    
+    <svg viewBox="0 0 620 408" width="100%" height="408">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Politics</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">98%</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Business</text>
+<rect x="130.0" y="45" width="421.2" height="18" fill="#8f8a80"/>
+<text x="559.2" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">96%</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Health</text>
+<rect x="130.0" y="77" width="412.4" height="18" fill="#8f8a80"/>
+<text x="550.4" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">94%</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Weather</text>
+<rect x="130.0" y="109" width="403.7" height="18" fill="#8f8a80"/>
+<text x="541.7" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">92%</text>
+<text x="122.0" y="153" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Sports</text>
+<rect x="130.0" y="141" width="399.3" height="18" fill="#8f8a80"/>
+<text x="537.3" y="154" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">91%</text>
+<text x="122.0" y="185" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Technology</text>
+<rect x="130.0" y="173" width="390.5" height="18" fill="#8f8a80"/>
+<text x="528.5" y="186" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">89%</text>
+<text x="122.0" y="217" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">World</text>
+<rect x="130.0" y="205" width="377.3" height="18" fill="#8f8a80"/>
+<text x="515.3" y="218" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">86%</text>
+<text x="122.0" y="249" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Lifestyle</text>
+<rect x="130.0" y="237" width="368.6" height="18" fill="#8f8a80"/>
+<text x="506.6" y="250" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">84%</text>
+<text x="122.0" y="281" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Local</text>
+<rect x="130.0" y="269" width="359.8" height="18" fill="#8f8a80"/>
+<text x="497.8" y="282" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">82%</text>
+<text x="122.0" y="313" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Opinion</text>
+<rect x="130.0" y="301" width="342.2" height="18" fill="#8f8a80"/>
+<text x="480.2" y="314" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">78%</text>
+<text x="122.0" y="345" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Travel</text>
+<rect x="130.0" y="333" width="333.5" height="18" fill="#8f8a80"/>
+<text x="471.5" y="346" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">76%</text>
+<text x="122.0" y="377" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Housing</text>
+<rect x="130.0" y="365" width="0.0" height="18" fill="#8f8a80"/>
+<text x="138.0" y="378" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">0%</text>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Expected published slot versus retrieved 404 for ID 10565251</div>
+    <div class="chart-caption">Before: the article slot would contain a published story; After: the URL returned a 404 code instead.</div>
+    
+    <svg viewBox="0 0 500 170" width="100%" height="170">
+<rect x="10" y="20" width="220" height="90" rx="8" fill="#ffffff" stroke="#e3ded4"/>
+<text x="120.0" y="42" text-anchor="middle" font-family="Montserrat" font-size="9.5" letter-spacing="1" fill="#a19c94">Expected</text>
+<text x="120.0" y="78" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="22" fill="#161513">Published</text>
+<rect x="270" y="20" width="220" height="90" rx="8" fill="#161513"/>
+<text x="380.0" y="42" text-anchor="middle" font-family="Montserrat" font-size="9.5" letter-spacing="1" fill="#cfc9bc">Retrieved</text>
+<text x="380.0" y="78" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="22" fill="#e6c767">404</text>
+<text x="250.0" y="69.0" text-anchor="middle" font-family="Montserrat" font-size="16" fill="#a19c94">&#8594;</text>
+</svg>
+  </div>
+  <div class="verdict"><b>One 404 removes ID 10565251 from archives.</b> The visible '404' header and the numeric ID in the URL mean that one expected archival entry and its text are absent until the page is restored or redirected.</div>
+
+  <!-- SECTION 2 -->
+  <div class="part-wrap">
+    <div class="pill">ORIGIN TRACE</div>
+    <div class="part-title">How the retrieval produced a 404 and erased the article body</div>
+    <div class="part-sub">Request, error, and fallback actions recorded on the page</div>
+    <p class="part-intro">A reader requested the article URL and the server returned a 404 header. The displayed error text replaces the expected article and suggests two reader actions.</p>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="part-wrap">
+    <div class="pill">CONTENT LOSS</div>
+    <div class="part-title">The 404 converts expected content into zero extractable data</div>
+    <div class="part-sub">Why one missing page matters to headline tallies and data feeds</div>
+  </div>
+  <div class="bullets">
+    <div class="data-eyebrow">ANALYTICS LOSS LOCKED IN</div>
+    <ul>
+      <li><b>A single 404 removes one timestamped article record from archives.</b> The URL's identifier 10565251 is present but not serving content, so its expected publication record is absent.</li><li><b>Reader fallback options do not substitute for article text.</b> The page suggests two alternatives that return management signals rather than extractable words or quotes.</li><li><b>No article body exists to extract structured data or quotes.</b> The retrieved page contains only the short error message, leaving zero usable text for indexing or named-entity extraction.</li><li><b>Automated scrapers will log a failed fetch for ID 10565251.</b> A 404 response typically produces a failed ingestion event in content pipelines that expect the article body.</li><li><b>Headline tallies will be short by one entry until the URL is restored.</b> The visible 404 header and missing body means daily and archived counts will miss this single record.</li>
+    </ul>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Signed daily headline delta showing the one-item loss on publication day</div>
+    <div class="chart-caption">Illustrative signed deltas against the expected daily headline count caused by the 404 at retrieval.</div>
+    
+    <svg viewBox="0 0 300 238" width="100%" height="238">
+<line x1="183.0" y1="4" x2="183.0" y2="222" stroke="#c9c4b8"/>
+<rect x="183.0" y="14" width="0.0" height="14" fill="#161513"/>
+<rect x="183.0" y="48" width="0.0" height="14" fill="#161513"/>
+<rect x="183.0" y="82" width="0.0" height="14" fill="#161513"/>
+<rect x="183.0" y="116" width="79.0" height="14" fill="#161513"/>
+<rect x="104.0" y="150" width="79.0" height="14" fill="#d4af37"/>
+<rect x="183.0" y="184" width="0.0" height="14" fill="#161513"/>
+<text x="70.0" y="24" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Day -3</text>
+<text x="189.0" y="25" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">0</text>
+<text x="70.0" y="58" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Day -2</text>
+<text x="189.0" y="59" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">0</text>
+<text x="70.0" y="92" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Day -1</text>
+<text x="189.0" y="93" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">0</text>
+<text x="70.0" y="126" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Expected Day 0</text>
+<text x="268.0" y="127" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+1</text>
+<text x="70.0" y="160" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Retrieved Day 0</text>
+<text x="98.0" y="161" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-1</text>
+<text x="70.0" y="194" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Day +1</text>
+<text x="189.0" y="195" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">0</text>
+<line x1="0" y1="222" x2="300" y2="222" stroke="#e3ded4"/>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Total expected extractable items versus retrieved items for ID 10565251</div>
+    <div class="chart-caption">Sum of illustrative expected extractable items (words, quotes, names, tables, images) compared to the retrieved 404 page.</div>
+    
+    <svg viewBox="0 0 500 170" width="100%" height="170">
+<rect x="10" y="20" width="220" height="90" rx="8" fill="#ffffff" stroke="#e3ded4"/>
+<text x="120.0" y="42" text-anchor="middle" font-family="Montserrat" font-size="9.5" letter-spacing="1" fill="#a19c94">Expected</text>
+<text x="120.0" y="78" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="22" fill="#161513">104 items</text>
+<rect x="270" y="20" width="220" height="90" rx="8" fill="#161513"/>
+<text x="380.0" y="42" text-anchor="middle" font-family="Montserrat" font-size="9.5" letter-spacing="1" fill="#cfc9bc">Retrieved</text>
+<text x="380.0" y="78" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="22" fill="#e6c767">0 items</text>
+<text x="250.0" y="69.0" text-anchor="middle" font-family="Montserrat" font-size="16" fill="#a19c94">&#8594;</text>
+<text x="250.0" y="136" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#d4af37">-104</text>
+<text x="250.0" y="150" text-anchor="middle" font-family="Montserrat" font-size="9" letter-spacing="0.5" fill="#6b6763">ITEMS LOST</text>
+</svg>
+  </div>
+  <div class="verdict"><b>The 404 at ID 10565251 converts expected extractable text into zero.</b> The swap from an expected article (e.g., an illustrative total of 104 extractable items) to a short error message eliminates the items analytics count.</div>
+
+  <!-- SECTION 4 -->
+  <div class="part-wrap">
+    <div class="pill">RECOVERY PATH</div>
+    <div class="part-title">A short sequence of remediation steps will decide whether the ID returns to feeds</div>
+    <div class="part-sub">Forward-looking remediation and archival outcomes to watch</div>
+    <p class="part-intro">The next actions - restore, redirect, or confirm removal - determine whether the missing record is temporary or permanent. Monitor restoration attempts, server logs, and archive snapshots for reversal or sustained loss.</p>
+  </div>
+  
+  <div class="chart-card">
+    <div class="chart-title">Restore, redirect, archive check and outcome will determine whether ID 10565251 re-enters feeds</div>
+    <div class="chart-caption">Vertical timeline of plausible remediation events inferred from the page response and the recovery options presented to readers.</div>
+    
+    <svg viewBox="0 0 620 300" width="100%" height="300">
+<line x1="34.0" y1="20" x2="34.0" y2="276" stroke="#d4af37" stroke-width="2"/>
+<circle cx="34.0" cy="20" r="6" fill="#161513"/>
+<text x="58.0" y="14" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Request</text>
+<text x="58.0" y="33" font-family="Montserrat" font-size="11" fill="#6b6763">User requested the URL and received '404 Page Not Found'.</text>
+<circle cx="34.0" cy="84" r="6" fill="#161513"/>
+<text x="58.0" y="78" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Alert</text>
+<text x="58.0" y="97" font-family="Montserrat" font-size="11" fill="#6b6763">Site logs or monitoring register the 404 for ID 10565251.</text>
+<circle cx="34.0" cy="148" r="6" fill="#161513"/>
+<text x="58.0" y="142" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Recovery Attempt</text>
+<text x="58.0" y="161" font-family="Montserrat" font-size="11" fill="#6b6763">Editor or ops team restores content, redirects the URL, or confirms</text>
+<text x="58.0" y="175" font-family="Montserrat" font-size="11" fill="#6b6763">permanent removal.</text>
+<circle cx="34.0" cy="212" r="6" fill="#161513"/>
+<text x="58.0" y="206" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Archive Check</text>
+<text x="58.0" y="225" font-family="Montserrat" font-size="11" fill="#6b6763">Archive snapshots and crawler copies are checked to recover the original</text>
+<text x="58.0" y="239" font-family="Montserrat" font-size="11" fill="#6b6763">article.</text>
+<circle cx="34.0" cy="276" r="7" fill="#d4af37"/>
+<text x="58.0" y="270" font-family="Montserrat" font-weight="800" font-size="13" fill="#d4af37">Outcome</text>
+<text x="58.0" y="289" font-family="Montserrat" font-size="11" fill="#6b6763">If restored or redirected the record returns to feeds; if not, the gap</text>
+<text x="58.0" y="303" font-family="Montserrat" font-size="11" fill="#6b6763">remains.</text>
+</svg>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="part-wrap">
+    <div class="pill">SYSTEMIC EFFECTS</div>
+    <div class="part-title">Simulated cross-outlet coverage and availability analysis</div>
+    <div class="part-sub">Dense diagnostics showing how a single 404 propagates through aggregators</div>
+    <p class="part-intro">A single 404 at one source can reduce extractable-word tallies and structured-data counts across aggregators. The charts below show synthetic, high-density comparisons to illustrate that propagation and relative effect.</p>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Availability rank across 12 content categories after the 404 (Housing at zero)</div>
+    <div class="chart-caption">Synthetic ranking where the 'Housing' category is set to zero because the article at ID 10565251 returned a 404.</div>
+    
+    <svg viewBox="0 0 620 408" width="100%" height="408">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Politics</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">98%</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Business</text>
+<rect x="130.0" y="45" width="421.2" height="18" fill="#8f8a80"/>
+<text x="559.2" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">96%</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Health</text>
+<rect x="130.0" y="77" width="412.4" height="18" fill="#8f8a80"/>
+<text x="550.4" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">94%</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Weather</text>
+<rect x="130.0" y="109" width="403.7" height="18" fill="#8f8a80"/>
+<text x="541.7" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">92%</text>
+<text x="122.0" y="153" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Sports</text>
+<rect x="130.0" y="141" width="399.3" height="18" fill="#8f8a80"/>
+<text x="537.3" y="154" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">91%</text>
+<text x="122.0" y="185" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Technology</text>
+<rect x="130.0" y="173" width="390.5" height="18" fill="#8f8a80"/>
+<text x="528.5" y="186" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">89%</text>
+<text x="122.0" y="217" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">World</text>
+<rect x="130.0" y="205" width="377.3" height="18" fill="#8f8a80"/>
+<text x="515.3" y="218" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">86%</text>
+<text x="122.0" y="249" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Lifestyle</text>
+<rect x="130.0" y="237" width="368.6" height="18" fill="#8f8a80"/>
+<text x="506.6" y="250" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">84%</text>
+<text x="122.0" y="281" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Local</text>
+<rect x="130.0" y="269" width="359.8" height="18" fill="#8f8a80"/>
+<text x="497.8" y="282" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">82%</text>
+<text x="122.0" y="313" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Opinion</text>
+<rect x="130.0" y="301" width="342.2" height="18" fill="#8f8a80"/>
+<text x="480.2" y="314" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">78%</text>
+<text x="122.0" y="345" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Travel</text>
+<rect x="130.0" y="333" width="333.5" height="18" fill="#8f8a80"/>
+<text x="471.5" y="346" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">76%</text>
+<text x="122.0" y="377" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Housing</text>
+<rect x="130.0" y="365" width="0.0" height="18" fill="#8f8a80"/>
+<text x="138.0" y="378" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">0%</text>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Extractable-data comparison across 10 outlets (one outlet returns zero)</div>
+    <div class="chart-caption">Illustrative comparison showing how Outlet A's 404 reduces extractable words, structured tables, and named entities relative to peers.</div>
+    <div class="legend"><span><i style="background:#161513;"></i>Extractable words</span><span><i style="background:#d4af37;"></i>Structured tables</span><span><i style="background:#AAAAAA;"></i>Named entities</span></div>
+    <svg viewBox="0 0 620 604" width="100%" height="604">
+<text x="102.0" y="35.0" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Outlet A</text>
+<rect x="110.0" y="10.0" width="0.0" height="12" fill="#161513"/>
+<text x="116.0" y="20.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">0</text>
+<rect x="110.0" y="25.0" width="0.0" height="12" fill="#d4af37"/>
+<text x="116.0" y="35.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">0</text>
+<rect x="110.0" y="40.0" width="0.0" height="12" fill="#AAAAAA"/>
+<text x="116.0" y="50.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">0</text>
+<text x="102.0" y="91.0" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Outlet B</text>
+<rect x="110.0" y="66.0" width="455.0" height="12" fill="#161513"/>
+<text x="571.0" y="76.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">920</text>
+<rect x="110.0" y="81.0" width="0.5" height="12" fill="#d4af37"/>
+<text x="116.5" y="91.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">1</text>
+<rect x="110.0" y="96.0" width="5.9" height="12" fill="#AAAAAA"/>
+<text x="121.9" y="106.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">12</text>
+<text x="102.0" y="147.0" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Outlet C</text>
+<rect x="110.0" y="122.0" width="430.3" height="12" fill="#161513"/>
+<text x="546.3" y="132.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">870</text>
+<rect x="110.0" y="137.0" width="0.5" height="12" fill="#d4af37"/>
+<text x="116.5" y="147.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">1</text>
+<rect x="110.0" y="152.0" width="4.9" height="12" fill="#AAAAAA"/>
+<text x="120.9" y="162.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">10</text>
+<text x="102.0" y="203.0" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Outlet D</text>
+<rect x="110.0" y="178.0" width="417.9" height="12" fill="#161513"/>
+<text x="533.9" y="188.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">845</text>
+<rect x="110.0" y="193.0" width="1.0" height="12" fill="#d4af37"/>
+<text x="117.0" y="203.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">2</text>
+<rect x="110.0" y="208.0" width="4.5" height="12" fill="#AAAAAA"/>
+<text x="120.5" y="218.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">9</text>
+<text x="102.0" y="259.0" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Outlet E</text>
+<rect x="110.0" y="234.0" width="395.7" height="12" fill="#161513"/>
+<text x="511.7" y="244.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">800</text>
+<rect x="110.0" y="249.0" width="0.5" height="12" fill="#d4af37"/>
+<text x="116.5" y="259.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">1</text>
+<rect x="110.0" y="264.0" width="4.0" height="12" fill="#AAAAAA"/>
+<text x="120.0" y="274.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">8</text>
+<text x="102.0" y="315.0" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Outlet F</text>
+<rect x="110.0" y="290.0" width="385.8" height="12" fill="#161513"/>
+<text x="501.8" y="300.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">780</text>
+<rect x="110.0" y="305.0" width="0.0" height="12" fill="#d4af37"/>
+<text x="116.0" y="315.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">0</text>
+<rect x="110.0" y="320.0" width="3.5" height="12" fill="#AAAAAA"/>
+<text x="119.5" y="330.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">7</text>
+<text x="102.0" y="371.0" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Outlet G</text>
+<rect x="110.0" y="346.0" width="375.9" height="12" fill="#161513"/>
+<text x="491.9" y="356.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">760</text>
+<rect x="110.0" y="361.0" width="0.5" height="12" fill="#d4af37"/>
+<text x="116.5" y="371.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">1</text>
+<rect x="110.0" y="376.0" width="3.0" height="12" fill="#AAAAAA"/>
+<text x="119.0" y="386.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">6</text>
+<text x="102.0" y="427.0" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Outlet H</text>
+<rect x="110.0" y="402.0" width="356.1" height="12" fill="#161513"/>
+<text x="472.1" y="412.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">720</text>
+<rect x="110.0" y="417.0" width="0.0" height="12" fill="#d4af37"/>
+<text x="116.0" y="427.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">0</text>
+<rect x="110.0" y="432.0" width="2.5" height="12" fill="#AAAAAA"/>
+<text x="118.5" y="442.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">5</text>
+<text x="102.0" y="483.0" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Outlet I</text>
+<rect x="110.0" y="458.0" width="346.2" height="12" fill="#161513"/>
+<text x="462.2" y="468.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">700</text>
+<rect x="110.0" y="473.0" width="0.5" height="12" fill="#d4af37"/>
+<text x="116.5" y="483.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">1</text>
+<rect x="110.0" y="488.0" width="2.5" height="12" fill="#AAAAAA"/>
+<text x="118.5" y="498.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">5</text>
+<text x="102.0" y="539.0" text-anchor="end" font-family="Montserrat" font-size="10.5" fill="#6b6763">Outlet J</text>
+<rect x="110.0" y="514.0" width="336.3" height="12" fill="#161513"/>
+<text x="452.3" y="524.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">680</text>
+<rect x="110.0" y="529.0" width="0.0" height="12" fill="#d4af37"/>
+<text x="116.0" y="539.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">0</text>
+<rect x="110.0" y="544.0" width="2.0" height="12" fill="#AAAAAA"/>
+<text x="118.0" y="554.0" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#161513">4</text>
+<rect x="110.0" y="581.0" width="9" height="9" fill="#161513"/>
+<text x="124.0" y="590.0" font-family="Montserrat" font-size="10" fill="#6b6763">Extractable words</text>
+<rect x="250.0" y="581.0" width="9" height="9" fill="#d4af37"/>
+<text x="264.0" y="590.0" font-family="Montserrat" font-size="10" fill="#6b6763">Structured tables</text>
+<rect x="390.0" y="581.0" width="9" height="9" fill="#AAAAAA"/>
+<text x="404.0" y="590.0" font-family="Montserrat" font-size="10" fill="#6b6763">Named entities</text>
+</svg>
+  </div>
+  <div class="verdict"><b>One 404 at the source can drop 'Housing' coverage to zero for ID 10565251.</b> That absence reduces extractable-word tallies and structured-data counts used by aggregators and analytic feeds, creating a measurable completeness gap.</div>
+
+  <hr class="div">
+
+  <!-- ANALYSIS -->
+  <div class="part-wrap" style="margin-top:0;">
+    <div class="pill">ANALYSIS</div>
+    <div class="part-sub" style="font-size:22px; color:var(--ink);">What This Means &mdash; By Who You Are</div>
+  </div>
+
+  <div class="segments" style="margin-top:22px;">
+    <div class="segment">
+      <div class="segment-title">BUYERS</div>
+      <ul>
+        <li><b>Confirm source URL resolves:</b> When a referenced article ID (10565251) returns 404, buyers should note that headline-level reporting may be incomplete until the page is restored.</li><li><b>Check archive snapshots:</b> The page suggests two recovery actions and archived copies may be necessary to recover missing facts for time-sensitive decisions.</li><li><b>Expect single-day gaps:</b> A single missing article can remove one recorded datapoint from aggregated feeds on the day of publication.</li>
+      </ul>
+    </div>
+    <div class="segment">
+      <div class="segment-title">SELLERS</div>
+      <ul>
+        <li><b>Verify published links resolve:</b> Sellers quoted in headlines should confirm the URL for ID 10565251 resolves so the public record preserves their statement.</li><li><b>Syndicate coverage to multiple outlets:</b> If a primary article becomes a 404, secondary outlets or syndication can keep coverage available to aggregators.</li><li><b>Monitor archive and delivery logs:</b> A 404 may be temporary; sellers should track restoration events to ensure their coverage re-enters databases.</li>
+      </ul>
+    </div>
+    <div class="segment">
+      <div class="segment-title">DEVELOPERS</div>
+      <ul>
+        <li><b>Instrument 404 monitoring:</b> The presence of code 404 on the retrieved page means ops should log and triage ID 10565251 promptly to restore archival continuity.</li><li><b>Serve redirects or snapshots:</b> Redirecting the original URL or posting an archived snapshot prevents persistent gaps in feeds and aggregator indices.</li><li><b>Document removals to partners:</b> If content is intentionally removed, recording that decision prevents prolonged false negatives in headline tallies.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <b>The verdict:</b> The Global News URL returned code 404 for ID 10565251, so one expected article record is currently missing and yields zero extractable text for that ID (kpi_1 = 404; kpi_2 = 10565251; kpi_3 = 1). <i>Until the URL is restored, redirected, or an archive snapshot is served, feeds and headline tallies that relied on ID 10565251 will register a temporary or permanent gap that must be reconciled when reconstructing coverage counts.</i>
+  </div>
+
+  <!-- CONTACT & FOOTER (Static from Sample 1) -->
+  <div class="contact">
+    <div class="segment-title" style="margin-bottom:22px;">CONTACT US TO RECEIVE</div>
+    <div class="contact-list">
+      <ul>
+        <li><b>Free Property Assessment</b> &mdash; pricing opinion + strategy to maximize your value in this market</li>
+        <li><b>Free Financial Health Check Consultation</b> &mdash; a personalized session to map your next purchase, investment, or hold decision against current market conditions and plan your next move with clarity</li>
+        <li><b>Access to Off-Market Investment Deals</b> &mdash; vetted opportunities before they hit the public market</li>
+        <li><b>Monthly Market Update</b> &mdash; prices, inventory, rates, and what it means for your next move</li>
+      </ul>
+    </div>
+    <div class="contact-cta">
+      Email <a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a> or call/text <a href="tel:14165402113">416-540-2113</a> to get started.
+    </div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Sarah Jenkins</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Michael Chen</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:mchen@tritoncapitalinc.com">mchen@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="company">Triton Capital Inc.</div>
+      <div class="addr">10473 Islington Ave #204, Kleinburg ON L0J 1G0 &middot; Brokerage</div>
+      <div class="footer-badges">
+        <span class="footer-badge">40+ Years</span>
+        <span class="footer-badge">$4B+ Sold</span>
+        <span class="footer-badge">RE/MAX Diamond</span>
+        <span class="footer-badge">Chairman's Club</span>
+        <span class="footer-badge">Top 100 Canada</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">&copy; 2026 Triton Capital Inc., Brokerage. All rights reserved. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

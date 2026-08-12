@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Deal Alert</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-light:#a19c94;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .email{
+    width:100%;
+    max-width:620px;
+    background:var(--bg);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 24px 60px rgba(22,21,19,0.08);
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    padding:26px 36px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--hairline);
+  }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; }
+  .kicker-top .line2{ display:block; margin-top:3px; color:var(--grey-light); }
+
+  /* ---------- pill badge (reused everywhere) ---------- */
+  .pill{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:10px; letter-spacing:2.3px; font-weight:700;
+    color:#ffffff; background:var(--ink);
+    padding:7px 18px; border-radius:var(--radius-pill);
+  }
+  .pill.gold{ background:var(--gold); color:#ffffff; }
+
+  /* ---------- photo / hero ---------- */
+  .photo-wrap{ padding:30px 36px 0; }
+  .photo-area{
+    position:relative;
+    height:220px;
+    background:linear-gradient(135deg, #e7e3d9 0%, #d6d0c2 100%);
+    border-radius:var(--radius);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .photo-placeholder{ text-align:center; color:var(--grey-light); }
+  .photo-placeholder .pp-text{ font-size:10.5px; letter-spacing:2px; font-weight:600; text-transform:uppercase; margin-top:6px; }
+  .photo-tags{ position:absolute; top:14px; left:14px; display:flex; gap:8px; }
+  .photo-tag{ font-size:9.5px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:6px 14px; border-radius:var(--radius-pill); }
+  .photo-tag.deal{ background:var(--gold); color:#ffffff; }
+  .photo-tag.type{ background:var(--ink); color:#ffffff; }
+  .photo-metrics{ position:absolute; bottom:14px; left:14px; right:14px; display:flex; gap:8px; flex-wrap:wrap; }
+  .photo-metric{
+    background:rgba(22,21,19,0.72);
+    color:#ffffff;
+    font-size:9.5px; font-weight:600; letter-spacing:0.2px;
+    padding:7px 13px; border-radius:var(--radius-pill);
+    display:inline-flex; align-items:center; gap:5px;
+  }
+  .photo-metric b{ color:var(--gold-light); font-weight:800; }
+
+  /* ---------- listing info ---------- */
+  .listing-info{ padding:26px 36px 0; }
+  .listing-row{ display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
+  .listing-address{ font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:600; color:var(--ink); line-height:1.15; }
+  .listing-location{ font-size:12.5px; color:var(--grey); margin-top:6px; line-height:1.5; }
+  .listing-mls{ font-size:10px; color:var(--grey-light); white-space:nowrap; margin-top:5px; letter-spacing:0.4px; }
+
+  /* ---------- stats strip ---------- */
+  .stats-strip{
+    display:flex; margin-top:20px;
+    background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius);
+    overflow:hidden; box-shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  .stat-item{ flex:1; text-align:center; padding:16px 6px; border-right:1px solid var(--hairline); }
+  .stat-item:last-child{ border-right:none; }
+  .stat-num{ font-family:'Montserrat',sans-serif; font-size:17px; font-weight:800; color:var(--ink); line-height:1; }
+  .stat-label{ font-size:8.5px; font-weight:600; letter-spacing:1px; color:var(--grey-light); text-transform:uppercase; margin-top:6px; }
+
+  /* ---------- section banner (reused) ---------- */
+  .banner-wrap{ padding:0 36px; margin-top:40px; text-align:center; }
+  .banner-wrap .pill{ margin-bottom:16px; }
+  .banner-wrap h2{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; font-weight:500; color:var(--ink); }
+
+  /* ---------- deal metrics ---------- */
+  .deal-metrics{ display:flex; gap:10px; padding:22px 36px 0; }
+  .deal-metric{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:18px 14px; text-align:center; box-shadow:0 2px 10px rgba(22,21,19,0.045); }
+  .dm-label{ font-size:8.5px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--grey-light); margin-bottom:10px; }
+  .dm-amount{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--ink); line-height:1; }
+  .dm-amount.accent{ color:var(--gold); }
+  .dm-sub{ font-size:9px; color:var(--grey); margin-top:8px; line-height:1.5; }
+
+  .upside-card{
+    margin:12px 36px 0; background:var(--gold-tint); border:1px solid var(--hairline);
+    border-radius:var(--radius); padding:18px 22px;
+    display:flex; align-items:center; justify-content:space-between; gap:14px; box-shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  .ub-label{ font-size:11.5px; color:var(--grey); line-height:1.5; }
+  .ub-label strong{ display:block; font-size:12.5px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .ub-value{ text-align:right; }
+  .ub-num{ font-family:'Montserrat',sans-serif; font-size:22px; font-weight:800; color:var(--gold); }
+  .ub-sub{ font-size:9.5px; color:var(--grey-light); margin-top:2px; }
+
+  /* ---------- CTA (reused) ---------- */
+  .cta-wrap{ padding:28px 36px 6px; text-align:center; }
+  .cta-btn{
+    display:inline-block; background:transparent; color:var(--ink); text-decoration:none;
+    font-size:11px; letter-spacing:3px; font-weight:600; padding:15px 34px;
+    border:1.5px solid var(--ink); border-radius:var(--radius-pill);
+    transition:background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .cta-btn:hover, .cta-btn:active, .cta-btn:focus{ background:var(--gold); border-color:var(--gold); color:#ffffff; }
+
+  /* ---------- investment case (numbered points) ---------- */
+  .points{ padding:0 36px; display:flex; flex-direction:column; gap:16px; margin-top:24px; }
+  .point{ display:flex; gap:14px; align-items:flex-start; }
+  .pt-num{
+    flex-shrink:0; width:26px; height:26px; border-radius:50%;
+    background:var(--ink); color:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Montserrat',sans-serif; font-weight:800; font-size:12px; margin-top:1px;
+  }
+  .pt-text{ font-size:13px; line-height:1.75; color:var(--grey); }
+  .pt-text b{ color:var(--ink); font-weight:600; }
+
+  /* ---------- numbers grid ---------- */
+  .metrics-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 36px; margin-top:24px; }
+  .mc{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:16px 18px; box-shadow:0 2px 10px rgba(22,21,19,0.045); }
+  .mc-label{ font-size:8.5px; font-weight:600; letter-spacing:1px; color:var(--grey-light); text-transform:uppercase; margin-bottom:8px; }
+  .mc-value{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--ink); line-height:1; }
+  .mc-value.gold{ color:var(--gold); }
+  .mc-sub{ font-size:10px; color:var(--grey); margin-top:6px; }
+
+  /* ---------- detail grid ---------- */
+  .detail-card{ margin:24px 36px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); overflow:hidden; box-shadow:0 2px 10px rgba(22,21,19,0.045); }
+  .detail-grid{ display:grid; grid-template-columns:1fr 1fr; }
+  .dc{ padding:14px 18px; border-bottom:1px solid var(--hairline); }
+  .dc:nth-child(odd){ border-right:1px solid var(--hairline); }
+  .dc:nth-last-child(1), .dc:nth-last-child(2){ border-bottom:none; }
+  .dc-k{ font-size:8.5px; font-weight:600; letter-spacing:1px; color:var(--grey-light); text-transform:uppercase; margin-bottom:4px; }
+  .dc-v{ font-size:12.5px; font-weight:500; color:var(--ink); }
+
+  /* ---------- appreciation ---------- */
+  .appr-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:0 36px; margin-top:24px; }
+  .appr-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); overflow:hidden; box-shadow:0 2px 10px rgba(22,21,19,0.045); }
+  .appr-card.hot{ border-color:var(--gold); }
+  .appr-head{ background:var(--ink); padding:14px 18px; text-align:center; }
+  .appr-card.hot .appr-head{ background:var(--gold); }
+  .ah-rate{ font-family:'Montserrat',sans-serif; font-size:26px; font-weight:800; color:#ffffff; line-height:1; }
+  .ah-sub{ font-size:9px; color:rgba(255,255,255,0.7); text-transform:uppercase; letter-spacing:1px; margin-top:4px; }
+  .appr-body{ padding:14px 18px; }
+  .ar{ display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--hairline); }
+  .ar:last-child{ border-bottom:none; }
+  .ar-l{ font-size:10.5px; color:var(--grey); }
+  .ar-v{ font-family:'Montserrat',sans-serif; font-size:11.5px; font-weight:700; color:var(--ink); }
+  .ar-v.g{ color:var(--gold); }
+
+  /* ---------- sold comps ---------- */
+  .sold-list{ padding:0 36px; margin-top:24px; display:flex; flex-direction:column; gap:8px; }
+  .sold-item{
+    background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:13px 16px; box-shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  .si-comp{ font-size:9.5px; font-weight:700; letter-spacing:0.6px; color:var(--gold); text-transform:uppercase; margin-bottom:9px; }
+  .si-row{ display:flex; justify-content:space-between; align-items:center; }
+  .si-addr{ font-size:12px; font-weight:600; color:var(--ink); }
+  .si-det{ font-size:10.5px; color:var(--grey-light); margin-top:2px; }
+  .si-price{ font-family:'Montserrat',sans-serif; font-size:14px; font-weight:800; color:var(--ink); }
+
+  /* ---------- bottom CTA ---------- */
+  .bottom-cta{ margin:40px 36px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:34px 28px; text-align:center; box-shadow:0 2px 10px rgba(22,21,19,0.045); }
+  .bc-head{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; font-weight:500; color:var(--ink); margin-bottom:10px; }
+  .bc-sub{ font-size:12.5px; color:var(--grey); line-height:1.7; margin-bottom:22px; max-width:440px; margin-left:auto; margin-right:auto; }
+  .bc-note{ font-size:10.5px; color:var(--grey-light); margin-top:14px; }
+
+  /* ---------- forward strip ---------- */
+  .forward{ text-align:center; padding:34px 36px; color:var(--grey-light); font-size:11.5px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  /* ---------- signatures ---------- */
+  .signatures{ display:flex; align-items:stretch; gap:12px; padding:0 36px; }
+  .sig{
+    flex:1; display:flex; flex-direction:column; align-items:center;
+    background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius);
+    padding:26px 10px 22px; font-size:11px; line-height:1.75; color:var(--grey); text-align:center; box-shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9px; }
+
+  /* ---------- footer ---------- */
+  .footer{ padding:32px 36px 36px; text-align:center; margin-top:20px; }
+  .footer .company{ color:var(--ink); font-size:10.5px; letter-spacing:2.5px; font-weight:600; margin-bottom:10px; }
+  .footer .stats-line{ color:var(--grey-light); font-size:10px; margin-bottom:16px; }
+  .footer .legal{ color:#bdb8ac; font-size:9px; line-height:1.7; max-width:440px; margin:0 auto; }
+  .footer .legal a{ color:var(--grey-light); }
+</style>
+</head>
+<body>
+
+<div class="email">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">DEAL OF THE WEEK<span class="line2">Welland, Ontario — Value-Add + Severance</span></div>
+  </div>
+
+  <div class="photo-wrap">
+    <div class="photo-area">
+      <div class="photo-tags">
+        <span class="photo-tag deal">Hot Deal</span>
+        <span class="photo-tag type">Corner Lot</span>
+      </div>
+      <div class="photo-metrics">
+        <span class="photo-metric">Cash Flow <b>$351/mo</b></span>
+        <span class="photo-metric">Cap Rate <b>5.82%</b></span>
+        <span class="photo-metric">5-Yr ROI <b>57.82%</b></span>
+      </div>
+      <div class="photo-placeholder">
+        <div class="pp-text">Insert Hero Property Photo Here</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="listing-info">
+    <div class="listing-row">
+      <div>
+        <div class="listing-address">119 First Ave</div>
+        <div class="listing-location">Prince Charles Pocket · Welland, Ontario · Directly Across from Chippawa Park</div>
+      </div>
+      <div class="listing-mls">MLS# X11982092</div>
+    </div>
+
+    <div class="stats-strip">
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Beds</div></div>
+      <div class="stat-item"><div class="stat-num">2</div><div class="stat-label">Baths</div></div>
+      <div class="stat-item"><div class="stat-num">1,500+</div><div class="stat-label">Sq Ft</div></div>
+      <div class="stat-item"><div class="stat-num">90×160</div><div class="stat-label">Lot (Ft)</div></div>
+      <div class="stat-item"><div class="stat-num">11</div><div class="stat-label">Parking</div></div>
+    </div>
+  </div>
+
+  <!-- THE DEAL -->
+  <div class="banner-wrap">
+    <div class="pill">THE DEAL</div>
+    <h2>Purchase Price vs. Market Value vs. ARV</h2>
+  </div>
+
+  <div class="deal-metrics">
+    <div class="deal-metric">
+      <div class="dm-label">Purchase Price</div>
+      <div class="dm-amount accent">$630,000</div>
+      <div class="dm-sub">20% down<br>$126K to enter</div>
+    </div>
+    <div class="deal-metric">
+      <div class="dm-label">Est. Market Value</div>
+      <div class="dm-amount">$700,000+</div>
+      <div class="dm-sub">Post-update<br>today's market</div>
+    </div>
+    <div class="deal-metric">
+      <div class="dm-label">5-Year ARV (5%)</div>
+      <div class="dm-amount accent">$804,057</div>
+      <div class="dm-sub">Appreciation<br>projection only</div>
+    </div>
+  </div>
+
+  <div class="upside-card">
+    <div class="ub-label"><strong>Total 5-Year Projected Gain</strong>Appreciation + Debt Paydown + Cash Flow</div>
+    <div class="ub-value">
+      <div class="ub-num">+$174,057</div>
+      <div class="ub-sub">on $126K invested</div>
+    </div>
+  </div>
+
+  <div class="cta-wrap">
+    <a href="mailto:sales@tritoncapitalinc.com" class="cta-btn">View Full Property Details &amp; Proforma</a>
+  </div>
+
+  <!-- WHY IT PENCILS -->
+  <div class="banner-wrap">
+    <div class="pill">THE INVESTMENT CASE</div>
+    <h2>Why This Property Pencils</h2>
+  </div>
+
+  <div class="points">
+    <div class="point">
+      <div class="pt-num">1</div>
+      <div class="pt-text"><b>Severance Potential — 90' × 160' Corner Lot (~⅓ Acre)</b> — Sever off a second lot and reduce effective cost basis by $150K–$200K. Buyer due diligence required.</div>
+    </div>
+    <div class="point">
+      <div class="pt-num">2</div>
+      <div class="pt-text"><b>Turnkey — Zero Deferred Maintenance</b> — Kitchen, baths, flooring, roof, furnace, central air all updated. Day-one cash flow, no capital reserve surprise.</div>
+    </div>
+    <div class="point">
+      <div class="pt-num">3</div>
+      <div class="pt-text"><b>Main-Floor Bed + Full Bath = Income Flexibility</b> — Multi-gen living or secondary suite conversion. Expands income beyond single-family.</div>
+    </div>
+    <div class="point">
+      <div class="pt-num">4</div>
+      <div class="pt-text"><b>11-Space Parking · 2-Car Attached Garage</b> — Commands premium rent positioning. Rare differentiator in Welland SFH market.</div>
+    </div>
+    <div class="point">
+      <div class="pt-num">5</div>
+      <div class="pt-text"><b>Prime Location — Direct Frontage on Chippawa Park</b> — Strong owner-occupier resale demand baked in. Not a C-grade address.</div>
+    </div>
+  </div>
+
+  <div class="cta-wrap">
+    <a href="mailto:sales@tritoncapitalinc.com" class="cta-btn">Request the Full Investment Package</a>
+  </div>
+
+  <!-- THE NUMBERS -->
+  <div class="banner-wrap">
+    <div class="pill">INVESTMENT SUMMARY</div>
+    <h2>The Numbers</h2>
+  </div>
+
+  <div class="metrics-grid">
+    <div class="mc"><div class="mc-label">Purchase Price</div><div class="mc-value gold">$630,000</div><div class="mc-sub">Down: $126,000 (20%)</div></div>
+    <div class="mc"><div class="mc-label">Stabilized Monthly Rent</div><div class="mc-value">$4,045</div><div class="mc-sub">Market rate at stabilization</div></div>
+    <div class="mc"><div class="mc-label">Monthly Cash Flow</div><div class="mc-value gold">+$351</div><div class="mc-sub">After mortgage, tax, ins, mgmt</div></div>
+    <div class="mc"><div class="mc-label">Cap Rate (Stabilized)</div><div class="mc-value gold">5.82%</div><div class="mc-sub">Strong for Welland SFH</div></div>
+    <div class="mc"><div class="mc-label">Annual Cash Flow</div><div class="mc-value">$4,215</div><div class="mc-sub">Stabilized · Year 1</div></div>
+    <div class="mc"><div class="mc-label">5-Year Total ROI</div><div class="mc-value gold">57.82%</div><div class="mc-sub">Cash flow + paydown + appreciation</div></div>
+  </div>
+
+  <!-- PROPERTY DETAILS -->
+  <div class="banner-wrap">
+    <div class="pill">PROPERTY AT-A-GLANCE</div>
+  </div>
+  <div class="detail-card">
+    <div class="detail-grid">
+      <div class="dc"><div class="dc-k">Type</div><div class="dc-v">Detached 1½-Storey</div></div>
+      <div class="dc"><div class="dc-k">Beds / Baths</div><div class="dc-v">3 Bed · 2 Bath</div></div>
+      <div class="dc"><div class="dc-k">Size</div><div class="dc-v">~1,500–2,000 Sq Ft</div></div>
+      <div class="dc"><div class="dc-k">Lot</div><div class="dc-v">90' × 160' · Corner · ~⅓ Ac</div></div>
+      <div class="dc"><div class="dc-k">Year Built</div><div class="dc-v">1935 · Fully Updated</div></div>
+      <div class="dc"><div class="dc-k">Taxes</div><div class="dc-v">$4,348 / yr (2024)</div></div>
+      <div class="dc"><div class="dc-k">Parking</div><div class="dc-v">11 Spaces · 2-Car Garage</div></div>
+      <div class="dc"><div class="dc-k">Severance</div><div class="dc-v">Potential — Buyer DD Req'd</div></div>
+    </div>
+  </div>
+
+  <!-- APPRECIATION -->
+  <div class="banner-wrap">
+    <div class="pill">5-YEAR UPSIDE SCENARIOS</div>
+    <h2>Your Equity at Two Growth Rates</h2>
+  </div>
+  <div class="appr-grid">
+    <div class="appr-card">
+      <div class="appr-head"><div class="ah-rate">3%</div><div class="ah-sub">Annual Appreciation</div></div>
+      <div class="appr-body">
+        <div class="ar"><span class="ar-l">Est. Value (5yr)</span><span class="ar-v">$730,343</span></div>
+        <div class="ar"><span class="ar-l">Appreciation Gain</span><span class="ar-v g">+$100,343</span></div>
+        <div class="ar"><span class="ar-l">+ Debt Paydown</span><span class="ar-v">$43,396</span></div>
+        <div class="ar"><span class="ar-l">+ Cash Flow</span><span class="ar-v">$21,074</span></div>
+      </div>
+    </div>
+    <div class="appr-card hot">
+      <div class="appr-head"><div class="ah-rate">5%</div><div class="ah-sub">Annual Appreciation</div></div>
+      <div class="appr-body">
+        <div class="ar"><span class="ar-l">Est. Value (5yr)</span><span class="ar-v">$804,057</span></div>
+        <div class="ar"><span class="ar-l">Appreciation Gain</span><span class="ar-v g">+$174,057</span></div>
+        <div class="ar"><span class="ar-l">+ Debt Paydown</span><span class="ar-v">$43,396</span></div>
+        <div class="ar"><span class="ar-l">+ Cash Flow</span><span class="ar-v">$21,074</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOLDS -->
+  <div class="banner-wrap">
+    <div class="pill">MARKET CONTEXT</div>
+    <h2>Recent Comparable Sales</h2>
+  </div>
+  <div class="sold-list">
+    <div class="sold-item">
+      <div class="si-comp">+$75,000 · +11.9% vs. Purchase Price</div>
+      <div class="si-row"><div><div class="si-addr">2 Highland Gdns, Welland</div><div class="si-det">3 Bed · 2 Bath · Feb 2025</div></div><div class="si-price">$705,000</div></div>
+    </div>
+    <div class="sold-item">
+      <div class="si-comp">+$15,000 · +2.4% vs. Purchase Price</div>
+      <div class="si-row"><div><div class="si-addr">5 Parkview Cres, Welland</div><div class="si-det">3 Bed · 2 Bath · Jun 2025</div></div><div class="si-price">$645,000</div></div>
+    </div>
+    <div class="sold-item">
+      <div class="si-comp">+$240,000 · +38.1% vs. Purchase Price</div>
+      <div class="si-row"><div><div class="si-addr">45 Weller Ave, Welland</div><div class="si-det">4 Bed · 4 Bath · Oct 2025</div></div><div class="si-price">$870,000</div></div>
+    </div>
+  </div>
+
+  <div class="cta-wrap">
+    <a href="mailto:sales@tritoncapitalinc.com" class="cta-btn">Get Full Financials &amp; Next Steps</a>
+  </div>
+
+  <!-- BOTTOM CTA -->
+  <div class="bottom-cta">
+    <div class="bc-head">Interested in Viewing More?</div>
+    <div class="bc-sub">Contact our team for the full investment package — proforma, rent assumptions, ROI breakdown, and how to proceed.</div>
+    <a href="mailto:sales@tritoncapitalinc.com" class="cta-btn">View Full Property Details</a>
+    <div class="bc-note">416-540-2113 · sales@tritoncapitalinc.com</div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <!-- AGENTS -->
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Jerry Celenza</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Andrew Celenza</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:acelenza@tritoncapitalinc.com">acelenza@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Michael Celenza</div>
+      <div class="role">SALES REPRESENTATIVE</div>
+      <div class="contact-line">+1 (647) 916-2484<br><a href="mailto:mcelenza@tritoncapitalinc.com">mcelenza@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="company">TRITON CAPITAL INC., BROKERAGE</div>
+    <div class="stats-line">10473 Islington Ave #204, Kleinburg ON L0J 1C0 &nbsp;·&nbsp; 40+ Years &nbsp;·&nbsp; $4B+ Sold &nbsp;·&nbsp; RE/MAX Diamond &nbsp;·&nbsp; Chairman's Club &nbsp;·&nbsp; Top 100 Canada</div>
+    <div class="legal">All information and projections are for illustration only. Not guaranteed. Not financial, legal or investment advice. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+  </div>
+
+</div>
+
+</body>
+</html>

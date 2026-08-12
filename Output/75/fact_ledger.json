@@ -1,0 +1,80 @@
+[
+  {
+    "field": "kpi_1_value",
+    "claim": "Number of free articles a reader can access before the site blocks additional reading",
+    "value": "20 articles",
+    "unit": "articles",
+    "period": "Aug 12, 2026",
+    "source": "Financial Post (page content)",
+    "source_passage": "You've reached the 20 article limit",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_2_value",
+    "claim": "Maximum number of articles the site allows a user to save",
+    "value": "100 articles",
+    "unit": "articles",
+    "period": "Aug 12, 2026",
+    "source": "Financial Post (page content)",
+    "source_passage": "save up to 100 articles!",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_3_value",
+    "claim": "Count of headline items shown in the Top Stories strip on the page",
+    "value": "5 items",
+    "unit": "items",
+    "period": "Aug 12, 2026",
+    "source": "Financial Post (page content)",
+    "source_passage": "Top Stories\n\n1.  \n2.  \n3.  \n4.  \n5.",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_0",
+    "claim": "Image display width parameter used repeatedly on the page",
+    "value": "232 px",
+    "unit": "px",
+    "period": "Aug 12, 2026",
+    "source": "Financial Post (image URLs)",
+    "source_passage": "w=232",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_1",
+    "claim": "Image quality parameter present on delivered images",
+    "value": "90%",
+    "unit": "%",
+    "period": "Aug 12, 2026",
+    "source": "Financial Post (image URLs)",
+    "source_passage": "quality=90",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_2",
+    "claim": "A/B test percentage flag included in tracking strings on the page",
+    "value": "95%",
+    "unit": "%",
+    "period": "Aug 12, 2026",
+    "source": "Financial Post (tracking URL)",
+    "source_passage": "testPercentage=95",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  }
+]

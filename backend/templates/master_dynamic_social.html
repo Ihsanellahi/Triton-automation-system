@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif']
+                    },
+                    colors: {
+                        gold: '#a07f1e',
+                        paleGold: '#f4ecd7',
+                        dark: '#11110f',
+                        light: '#fbfaf7',
+                        graytext: '#68645f'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #333;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+        .slide {
+            width: 1080px;
+            height: 1080px;
+            background-color: #fbfaf7;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            color: #11110f;
+        }
+        .slide-content {
+            padding: 90px 100px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .kicker {
+            color: #a07f1e;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+        }
+        .title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 110px;
+            font-weight: 600;
+            line-height: 1.05;
+            color: #11110f;
+            letter-spacing: 0.01em;
+            margin-bottom: 30px;
+        }
+        .title i { 
+            color: #a07f1e; 
+            font-style: italic; 
+        }
+        .intro {
+            font-size: 24px;
+            color: #68645f;
+            line-height: 1.6;
+            font-weight: 500;
+            max-width: 800px;
+            margin-bottom: 50px;
+        }
+        .chart-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .stats-table {
+            margin-top: 50px;
+            border-top: 1px solid #e0ddd5;
+            padding-top: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 25px 0;
+            border-bottom: 1px solid #e0ddd5;
+        }
+        .stat-label {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: #68645f;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .stat-label .square {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #e0ddd5;
+            background-color: transparent;
+        }
+        .stat-label .square.filled {
+            background-color: #f4ecd7;
+            border-color: #e0ddd5;
+        }
+        .stat-value {
+            font-size: 60px;
+            font-family: 'Cormorant Garamond', serif;
+            color: #11110f;
+            line-height: 1;
+        }
+        .stat-unit {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #a07f1e;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-left: 10px;
+        }
+        
+        .footer-bar {
+            padding: 40px 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-brand { 
+            font-weight: 700; 
+            letter-spacing: 0.3em; 
+            color: #11110f; 
+            font-size: 16px; 
+            text-transform: uppercase;
+        }
+        .footer-details { 
+            display: flex;
+            gap: 30px;
+            color: #68645f; 
+            font-size: 15px; 
+            font-weight: 500;
+            letter-spacing: 0.1em;
+        }
+
+        /* Dark CTA slide */
+        .slide.dark { background-color: #11110f; color: #fbfaf7; }
+        .slide.dark .title { color: #fbfaf7; }
+        .slide.dark .intro { color: #a8a29a; }
+        .slide.dark .footer-brand { color: #fbfaf7; }
+        .slide.dark .footer-details { color: #a07f1e; }
+        
+        .cta-box {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #fbfaf7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fbfaf7;
+        }
+        .social-item span {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body>
+
+{% for block in components %}
+<div class="slide{% if block.type == 'social_slide_cta' %} dark{% endif %}">
+  <div class="slide-content{% if block.type == 'social_slide_cta' %} justify-center{% endif %}">
+    
+    <div class="kicker">{{ block.kicker }}</div>
+    <div class="title">{{ block.title | safe }}</div>
+    {% if block.intro %}
+        <div class="intro">{{ block.intro }}</div>
+    {% elif block.subtext %}
+        <div class="intro">{{ block.subtext }}</div>
+    {% endif %}
+
+    {% if block.type == 'social_slide_trend' or block.type == 'social_slide_comparison' %}
+        <div class="chart-container">
+            {{ block.chart.svg_html | safe }}
+        </div>
+    {% endif %}
+    
+    {% if block.type == 'social_slide_stats' %}
+        <div class="flex-1"></div>
+    {% endif %}
+
+    {% if block.bottom_metrics %}
+        <div class="stats-table">
+            {% for m in block.bottom_metrics %}
+            <div class="stat-row">
+                <div class="stat-label">
+                    {% if loop.index == 1 %}<div class="square filled"></div>{% endif %}
+                    {{ m.label }}
+                </div>
+                <div class="flex items-baseline">
+                    <span class="stat-value">{{ m.value }}</span>
+                    {% if m.unit %}
+                        <span class="stat-unit">{{ m.unit }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if block.type == 'social_slide_cta' %}
+        <div class="cta-box">
+            <div class="kicker" style="margin-bottom:0;">FOLLOW US ON</div>
+            <div class="flex flex-col gap-6">
+                <div class="social-item">
+                    <div class="social-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.5c0-.9.25-1.5 1.5-1.5H16.5V4.25C16.19 4.2 15.15 4.1 13.94 4.1c-2.53 0-4.26 1.54-4.26 4.38V10.5H7.16v3h2.52V21h3.82z"/></svg>
+                    </div>
+                    <span>Triton Capital</span>
+                </div>
+                <div class="social-item">
+                    <div class="social-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+                    </div>
+                    <span>tritoncapital</span>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-brand">TRITON CAPITAL</div>
+    <div class="footer-details">
+        <span>416-540-2113</span>
+        <span>·</span>
+        <span>647-540-3325</span>
+        <span>·</span>
+        <span>TRITONCAPITALINC.COM</span>
+    </div>
+  </div>
+</div>
+{% endfor %}
+
+</body>
+</html>

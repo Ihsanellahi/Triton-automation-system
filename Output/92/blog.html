@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Market Intelligence Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-mid:#8f8a80;
+    --grey-light:#a19c94;
+    --grey-pale:#d7d2c5;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+    --shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{ width:100%; max-width:680px; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(22,21,19,0.10); }
+
+  .topbar{ padding:26px 40px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--hairline); }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; line-height:1.4; }
+
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); }
+
+  .hero{ padding:40px 40px 30px; text-align:center; }
+  .h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:30px; line-height:1.28; color:var(--ink); margin-bottom:20px; }
+  .h1 .accent{ color:var(--gold); }
+  .intro{ color:var(--grey); font-size:14px; line-height:1.85; max-width:540px; margin:0 auto 22px; }
+  .meta{ font-size:10.5px; letter-spacing:1.2px; color:var(--grey-light); text-transform:uppercase; font-weight:600; }
+
+  .kpis{ display:flex; gap:10px; padding:26px 40px 6px; }
+  .kpi{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:16px 12px; text-align:center; box-shadow:var(--shadow); }
+  .kpi-label{ font-size:8.5px; letter-spacing:0.7px; color:var(--grey-light); font-weight:600; text-transform:uppercase; margin-bottom:10px; line-height:1.4; }
+  .kpi-value{ font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+  .kpi-sub{ font-size:9px; color:var(--grey); line-height:1.4; }
+
+  .part-wrap{ padding:0 40px; margin-top:44px; text-align:center; }
+  .part-wrap .pill{ margin-bottom:16px; }
+  .part-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; line-height:1.3; color:var(--ink); margin-bottom:4px; }
+  .part-sub{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--gold); margin-bottom:18px; }
+  .part-intro{ font-size:13px; line-height:1.75; color:var(--grey); border-left:2px solid var(--gold); padding-left:16px; margin:0 auto 6px; max-width:520px; text-align:left; }
+
+  .data-eyebrow{ font-size:9.5px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:14px; }
+
+  .bullets{ padding:24px 40px 0; }
+  .bullets ul{ list-style:none; }
+  .bullets li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:13px; }
+  .bullets li:last-child{ margin-bottom:0; }
+  .bullets li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .bullets li b{ color:var(--ink); font-weight:700; }
+
+  .chart-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 20px 16px; margin:24px 40px 0; box-shadow:var(--shadow); }
+  .chart-title{ font-size:11px; letter-spacing:0.3px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .chart-caption{ font-size:9.5px; color:var(--grey-light); margin-bottom:16px; }
+  .legend{ display:flex; gap:18px; font-size:9.5px; color:var(--grey); margin-bottom:10px; flex-wrap:wrap; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .stat-dark-row{ display:flex; gap:10px; padding:24px 40px 0; }
+  .stat-dark{ flex:1; background:var(--ink); border-radius:var(--radius-sm); padding:18px 14px; text-align:center; }
+  .stat-dark .val{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--gold-light); margin-bottom:6px; letter-spacing:-0.2px; }
+  .stat-dark .lbl{ font-size:9px; color:#cfc9bc; line-height:1.5; }
+
+  .callout{ margin:24px 40px 0; background:var(--gold-tint); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:18px 20px; font-size:12.5px; line-height:1.75; color:var(--grey); }
+  .callout b{ color:var(--ink); }
+
+  .verdict{ margin:28px 40px 0; background:var(--ink); border-radius:var(--radius); padding:22px 24px; color:#e8e4da; font-size:12.5px; line-height:1.7; }
+  .verdict b{ color:var(--gold-light); }
+  .verdict i{ color:#e8e4da; }
+
+  hr.div{ border:none; border-top:1px solid var(--hairline); margin:40px 40px; }
+
+  .segments{ padding:0 40px; display:flex; flex-direction:column; gap:14px; }
+  .segment{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 22px; box-shadow:var(--shadow); }
+  .segment-title{ display:inline-flex; font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); margin-bottom:14px; }
+  .segment ul{ list-style:none; }
+  .segment li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:12px; }
+  .segment li:last-child{ margin-bottom:0; }
+  .segment li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .segment li b{ color:var(--ink); font-weight:700; }
+
+  .table-wrap{ padding:24px 40px 0; }
+  .table-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+  table{ width:100%; border-collapse:collapse; text-align:left; font-size:12px; }
+  th{ background:var(--ink); color:#ffffff; font-weight:600; padding:14px 16px; font-size:10px; letter-spacing:1px; text-transform:uppercase; border-bottom:1px solid var(--hairline); }
+  td{ padding:12px 16px; color:var(--grey); border-bottom:1px solid var(--hairline); }
+  tr:last-child td{ border-bottom:none; }
+  tr:nth-child(even) td{ background:var(--bg); }
+  tr td:first-child{ font-weight:600; color:var(--ink); }
+  tr.total td{ background:var(--gold-tint); font-weight:700; color:var(--ink); }
+
+  .contact{ margin:38px 40px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:30px 26px 24px; text-align:center; box-shadow:var(--shadow); }
+  .contact-list{ text-align:left; max-width:520px; margin:0 auto 22px; }
+  .contact-list ul{ list-style:none; }
+  .contact-list li{ position:relative; padding-left:20px; font-size:12.5px; line-height:1.7; color:var(--grey); margin-bottom:11px; }
+  .contact-list li:last-child{ margin-bottom:0; }
+  .contact-list li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .contact-list li b{ color:var(--ink); font-weight:700; }
+  .contact-cta{ padding-top:20px; border-top:1px solid var(--hairline); font-size:11px; color:var(--grey-light); }
+  .contact-cta a{ color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold); }
+
+  .forward{ text-align:center; padding:30px 40px; color:var(--grey-light); font-size:11px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  .signatures{ display:flex; gap:12px; padding:0 40px; }
+  .sig{ flex:1; display:flex; flex-direction:column; align-items:center; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:24px 10px 20px; font-size:11px; line-height:1.7; color:var(--grey); text-align:center; box-shadow:var(--shadow); }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9.5px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9.5px; }
+
+  .footer{ padding:0; }
+  .footer-top{ padding:30px 40px 24px; text-align:center; border-top:1px solid var(--hairline); }
+  .footer-top .company{ font-family:'Cormorant Garamond',serif; color:var(--ink); font-size:17px; font-weight:600; margin-bottom:8px; }
+  .footer-top .addr{ color:var(--grey); font-size:10.5px; margin-bottom:14px; }
+  .footer-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer-badge{ font-size:9px; letter-spacing:0.5px; font-weight:600; color:var(--gold); background:var(--gold-tint); padding:5px 12px; border-radius:var(--radius-pill); }
+  .footer-bottom{ background:var(--ink); padding:16px 40px; text-align:center; }
+  .footer-bottom .legal{ color:#a19c94; font-size:8.5px; line-height:1.7; max-width:460px; margin:0 auto; }
+  .footer-bottom .legal a{ color:#c9c4b8; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">MARKET INTELLIGENCE REPORT<br>AUGUST 12, 2026</div>
+  </div>
+
+  <div class="hero">
+    <div class="h1">New listings have collapsed - <span class="accent">SUPPLY TIGHTENING</span> and benchmark declines could narrow</div>
+    <p class="intro">New listings fell sharply in July while sales held near year-ago levels. The sales-to-new-listings ratio rose to 41.4%, even as the GTA average sold price remained 4.5% below last year. That mix points to stabilization risk rather than an immediate rebound.</p>
+    <div class="meta">August 12, 2026 &middot; Triton Capital Inc.</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-label">GTA Benchmark Home Price (July 2026)</div><div class="kpi-value">$934,600</div><div class="kpi-sub">MLS HPI benchmark for a typical GTA home.</div></div>
+    <div class="kpi"><div class="kpi-label">GTA Average Sold Price (July 2026)</div><div class="kpi-value">$1,003,956</div><div class="kpi-sub">Average sale price reflecting transaction mix in July.</div></div>
+    <div class="kpi"><div class="kpi-label">Sales-to-New-Listings Ratio (July 2026)</div><div class="kpi-value">41.4%</div><div class="kpi-sub">Share of new listings absorbed by July sales.</div></div>
+    
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="part-wrap">
+    <div class="pill">SUPPLY-SIDE SNAPBACK</div>
+    <div class="part-title">Listings plunged while the benchmark held firmer</div>
+  </div>
+  <div class="bullets">
+    <div class="data-eyebrow">LISTINGS DROPPED 17.8% YOY</div>
+    <ul>
+      <li><b>The GTA average sold price fell 4.5% year-over-year to $1,003,956.</b> That is the July 2026 result and shows headline softness driven by a change in the sales mix.</li><li><b>The GTA benchmark home price was $934,600 in July 2026.</b> The benchmark was down 4.6% year-over-year but only -0.7% month-over-month, a steadier signal of typical values.</li><li><b>New listings dropped to 14,484 in July 2026.</b> Listings were down 16.2% from June and 17.8% from July 2025, tightening available supply sharply.</li><li><b>The sales-to-new-listings ratio climbed to 41.4% in July 2026.</b> That is up from 39.2% in June and up from 34.6% a year earlier, showing faster absorption of reduced listing flow.</li><li><b>Active listings declined to 26,098 in July 2026.</b> That is 4.5% below June and 12.1% below July 2025, reducing choice even as transactions remained roughly stable year-over-year.</li>
+    </ul>
+  </div>
+  
+  <div class="stat-dark-row">
+    
+    <div class="stat-dark"><div class="val">41.4%</div><div class="lbl">Sales-to-New-Listings Ratio (July 2026)</div></div>
+    
+    <div class="stat-dark"><div class="val">4.4 months</div><div class="lbl">Months of Supply (July 2026)</div></div>
+    
+    <div class="stat-dark"><div class="val">26,098</div><div class="lbl">Active Listings (July 2026)</div></div>
+    
+  </div>
+  
+  <div class="chart-card">
+    <div class="chart-title">Average sold price by type — Detached leads at $1,291,690</div>
+    <div class="chart-caption">Source: TRREB data compiled by WOWA.ca — July 2026</div>
+    
+    <svg viewBox="0 0 620 190" width="100%" height="190">
+<g font-family="Montserrat" font-size="11" fill="#a19c94" text-anchor="end">
+<text x="42.0" y="14.0">$1,291,690</text>
+<text x="42.0" y="66.0">$861,127</text>
+<text x="42.0" y="118.0">$430,563</text>
+<text x="42.0" y="170.0">$0</text>
+</g>
+<g stroke="#e3ded4">
+<line x1="52.0" y1="10.0" x2="612.0" y2="10.0"/>
+<line x1="52.0" y1="62.0" x2="612.0" y2="62.0"/>
+<line x1="52.0" y1="114.0" x2="612.0" y2="114.0"/>
+</g>
+<line x1="52.0" y1="166.0" x2="612.0" y2="166.0" stroke="#161513" stroke-width="1.5"/>
+<line x1="52.0" y1="10.0" x2="52.0" y2="166.0" stroke="#161513" stroke-width="1.5"/>
+<rect x="52.0" y="46.0" width="80.0" height="120.0" fill="#d4af37"/>
+<text x="92.0" y="36.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">$1,291,690</text>
+<text x="92.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Detached</text>
+<rect x="172.0" y="72.7309338928071" width="80.0" height="93.2690661071929" fill="#161513"/>
+<text x="212.0" y="62.7309338928071" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">$1,003,956</text>
+<text x="212.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Average</text>
+<rect x="292.0" y="76.35725290123791" width="80.0" height="89.64274709876209" fill="#161513"/>
+<text x="332.0" y="66.35725290123791" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">$964,922</text>
+<text x="332.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Semi</text>
+<rect x="412.0" y="82.01830160487424" width="80.0" height="83.98169839512576" fill="#161513"/>
+<text x="452.0" y="72.01830160487424" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">$903,986</text>
+<text x="452.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Townhouse</text>
+<rect x="532.0" y="106.88460853610385" width="80.0" height="59.11539146389614" fill="#161513"/>
+<text x="572.0" y="96.88460853610385" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#161513">$636,323</text>
+<text x="572.0" y="182" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#6b6763">Condo</text>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Average price vs transactions by type — Detached dominates dollar volume</div>
+    <div class="chart-caption">X = July 2026 average sold price, Y = unadjusted July transactions. Source: TRREB via WOWA.ca</div>
+    
+    <svg viewBox="0 0 620 260" width="100%" height="260">
+<line x1="58.0" y1="16.0" x2="600.0" y2="16.0" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="80.7" x2="600.0" y2="80.7" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="145.3" x2="600.0" y2="145.3" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="210.0" x2="600.0" y2="210.0" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="16" x2="58.0" y2="210.0" stroke="#c9c4b8"/>
+<line x1="58.0" y1="210.0" x2="600.0" y2="210.0" stroke="#c9c4b8"/>
+<text x="52.0" y="19.0" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">6538.8</text>
+<text x="52.0" y="83.7" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">4363.6</text>
+<text x="52.0" y="148.3" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">2188.4</text>
+<text x="52.0" y="213.0" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">13.2</text>
+<text x="58.0" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">$571K</text>
+<text x="238.7" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">$833K</text>
+<text x="419.3" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">$1095K</text>
+<text x="600.0" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">$1357K</text>
+<circle cx="554.8" cy="127.5" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="558.8" y="123.5" text-anchor="start" transform="rotate(-35 558.8 123.5)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Detached</text>
+<circle cx="356.5" cy="32.2" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="360.5" y="28.2" text-anchor="start" transform="rotate(-35 360.5 28.2)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Average</text>
+<circle cx="329.6" cy="193.8" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="333.6" y="189.8" text-anchor="start" transform="rotate(-35 333.6 189.8)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Semi</text>
+<circle cx="287.6" cy="193.5" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="291.6" y="189.5" text-anchor="start" transform="rotate(-35 291.6 189.5)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Townhouse</text>
+<circle cx="103.2" cy="163.9" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="107.2" y="159.9" text-anchor="start" transform="rotate(-35 107.2 159.9)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Condo</text>
+<text x="329.0" y="246" text-anchor="middle" font-family="Montserrat" font-size="10" fill="#a19c94">Average Price ($)</text>
+<text x="28.0" y="113.0" text-anchor="middle" font-family="Montserrat" font-size="10" fill="#a19c94" transform="rotate(-90 28.0 113.0)">Transactions</text>
+</svg>
+  </div>
+  <div class="verdict"><b>Listings plunged 17.8% YoY while absorption rose to 41.4%.</b> With new listings at 14,484 and active listings at 26,098, the balance in July tilted toward fewer choices even though the benchmark only eased -0.7% MoM to $934,600.</div>
+
+  <!-- SECTION 2 -->
+  <div class="part-wrap">
+    <div class="pill">JUNE TO JULY FLIP</div>
+    <div class="part-title">June's sales rebound gave way to a July supply squeeze</div>
+    <div class="part-sub">A short sequence from stronger sales to sharply lower listings</div>
+    <p class="part-intro">June 2026 showed a sales-led rebound, then July flipped to supply-led tightening. New listings fell to 14,484 and active listings declined to 26,098. That sequence is the context for late-summer signals to watch.</p>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="part-wrap">
+    <div class="pill">AFFORDABILITY CAP</div>
+    <div class="part-title">Borrowing limits keep a lid on prices even as inventory tightens</div>
+    <div class="part-sub">Why costs and transaction mix are creating a net squeeze</div>
+  </div>
+  <div class="bullets">
+    <div class="data-eyebrow">RATE-LED PRICE CAP</div>
+    <ul>
+      <li><b>Mortgage references remain a key constraint with a reported low 5-year variable of 3.35% (Aug 12).</b> That level limits near-term purchasing power even as listings fall.</li><li><b>Homes still traded below asking on average at 97% of list price in July 2026.</b> The sale-to-list ratio indicates sellers have not regained broad pricing control despite tighter supply.</li><li><b>The semi-detached segment posted the weakest annual result, down 7.3% year-over-year to $964,922.</b> Semi-detached sales were 557 in July 2026, the weakest among major types on an annual basis.</li><li><b>Time-to-sell lengthened: average listing days rose to 32 and average property days rose to 45.</b> Longer listing times alongside a 97% sale-to-list ratio show residual negotiating leverage for buyers.</li><li><b>New listings fell faster than sales, dropping 17.8% year-over-year to 14,484.</b> That asymmetric decline in supply versus transactions is the immediate cause of the tighter balance.</li>
+    </ul>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">One-year average price change by type — Semi-detached worst at -7.3%</div>
+    <div class="chart-caption">Year-over-year percent change in average price, July 2026. Source: TRREB via WOWA.ca</div>
+    
+    <svg viewBox="0 0 300 272" width="100%" height="272">
+<line x1="183.0" y1="4" x2="183.0" y2="256" stroke="#c9c4b8"/>
+<rect x="104.0" y="14" width="79.0" height="14" fill="#d4af37"/>
+<rect x="123.5" y="48" width="59.5" height="14" fill="#161513"/>
+<rect x="127.8" y="82" width="55.2" height="14" fill="#161513"/>
+<rect x="133.2" y="116" width="49.8" height="14" fill="#161513"/>
+<rect x="134.3" y="150" width="48.7" height="14" fill="#161513"/>
+<rect x="153.8" y="184" width="29.2" height="14" fill="#161513"/>
+<rect x="158.1" y="218" width="24.9" height="14" fill="#161513"/>
+<text x="70.0" y="24" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Semi</text>
+<text x="98.0" y="25" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-7.3%</text>
+<text x="70.0" y="58" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Median</text>
+<text x="117.5" y="59" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-5.5%</text>
+<text x="70.0" y="92" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Detached</text>
+<text x="121.8" y="93" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-5.1%</text>
+<text x="70.0" y="126" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Benchmark</text>
+<text x="127.2" y="127" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-4.6%</text>
+<text x="70.0" y="160" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Average</text>
+<text x="128.3" y="161" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-4.5%</text>
+<text x="70.0" y="194" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Townhouse</text>
+<text x="147.8" y="195" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-2.7%</text>
+<text x="70.0" y="228" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Condo</text>
+<text x="152.1" y="229" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-2.3%</text>
+<line x1="0" y1="256" x2="300" y2="256" stroke="#e3ded4"/>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">One-month average price change by type — sharp monthly falls in higher-ticket segments</div>
+    <div class="chart-caption">Month-over-month percent change in average price, June 2026 to July 2026. Source: TRREB via WOWA.ca</div>
+    
+    <svg viewBox="0 0 300 272" width="100%" height="272">
+<line x1="183.0" y1="4" x2="183.0" y2="256" stroke="#c9c4b8"/>
+<rect x="104.0" y="14" width="79.0" height="14" fill="#d4af37"/>
+<rect x="124.0" y="48" width="59.0" height="14" fill="#161513"/>
+<rect x="125.1" y="82" width="57.9" height="14" fill="#161513"/>
+<rect x="145.2" y="116" width="37.8" height="14" fill="#161513"/>
+<rect x="173.0" y="150" width="10.0" height="14" fill="#161513"/>
+<rect x="175.2" y="184" width="7.8" height="14" fill="#161513"/>
+<rect x="183.0" y="218" width="10.0" height="14" fill="#161513"/>
+<text x="70.0" y="24" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Semi</text>
+<text x="98.0" y="25" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-7.1%</text>
+<text x="70.0" y="58" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Detached</text>
+<text x="118.0" y="59" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-5.3%</text>
+<text x="70.0" y="92" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Average</text>
+<text x="119.1" y="93" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-5.2%</text>
+<text x="70.0" y="126" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Median</text>
+<text x="139.2" y="127" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-3.4%</text>
+<text x="70.0" y="160" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Townhouse</text>
+<text x="167.0" y="161" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-0.9%</text>
+<text x="70.0" y="194" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Benchmark</text>
+<text x="169.2" y="195" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-0.7%</text>
+<text x="70.0" y="228" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Condo</text>
+<text x="199.0" y="229" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+0.9%</text>
+<line x1="0" y1="256" x2="300" y2="256" stroke="#e3ded4"/>
+</svg>
+  </div>
+  <div class="verdict"><b>Affordability is the gating factor despite tighter supply.</b> Even with new listings down to 14,484 and a sales-to-new-listings ratio of 41.4%, the 97% sale-to-list rate and a 3.35% low 5-year variable show constrained purchasing power is limiting a rapid price rebound.</div>
+
+  <!-- SECTION 4 -->
+  <div class="part-wrap">
+    <div class="pill">LATE-SUMMER WATCH</div>
+    <div class="part-title">Which sequence of events will decide whether prices stop falling?</div>
+    <div class="part-sub">A short checklist of signals to track into autumn</div>
+    <p class="part-intro">The coming weeks will show whether the sharp decline in new listings persists. If listings keep contracting while sales hold, benchmark declines should narrow. If sales weaken materially, months of supply could rise again even with fewer listings.</p>
+  </div>
+  
+  <div class="table-wrap">
+    <div class="table-card">
+      <table>
+        <tr></tr>
+        
+        
+      </table>
+    </div>
+  </div>
+  
+  <div class="chart-card">
+    <div class="chart-title">Sequence of June–August 2026 signals implies stabilization risk as listings shrink</div>
+    <div class="chart-caption">Key dated milestones from June–Aug 2026 that point to tightening inventory and constrained demand.</div>
+    
+    <svg viewBox="0 0 620 364" width="100%" height="364">
+<line x1="34.0" y1="20" x2="34.0" y2="340" stroke="#d4af37" stroke-width="2"/>
+<circle cx="34.0" cy="20" r="6" fill="#161513"/>
+<text x="58.0" y="14" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">June 2026</text>
+<text x="58.0" y="33" font-family="Montserrat" font-size="11" fill="#6b6763">Seasonally adjusted sales showed a rebound</text>
+<circle cx="34.0" cy="84" r="6" fill="#161513"/>
+<text x="58.0" y="78" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">July 2026</text>
+<text x="58.0" y="97" font-family="Montserrat" font-size="11" fill="#6b6763">New listings fell to 14,484 (down 16.2% MoM)</text>
+<circle cx="34.0" cy="148" r="6" fill="#161513"/>
+<text x="58.0" y="142" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">July 2026</text>
+<text x="58.0" y="161" font-family="Montserrat" font-size="11" fill="#6b6763">Sales-to-new-listings ratio rose to 41.4%</text>
+<circle cx="34.0" cy="212" r="6" fill="#161513"/>
+<text x="58.0" y="206" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">July 2026</text>
+<text x="58.0" y="225" font-family="Montserrat" font-size="11" fill="#6b6763">Months of supply at 4.4, below last July's 4.9</text>
+<circle cx="34.0" cy="276" r="6" fill="#161513"/>
+<text x="58.0" y="270" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">July 2026</text>
+<text x="58.0" y="289" font-family="Montserrat" font-size="11" fill="#6b6763">Average sold price down 4.5% YoY to $1,003,956</text>
+<circle cx="34.0" cy="340" r="7" fill="#d4af37"/>
+<text x="58.0" y="334" font-family="Montserrat" font-weight="800" font-size="13" fill="#d4af37">Aug 12, 2026</text>
+<text x="58.0" y="353" font-family="Montserrat" font-size="11" fill="#6b6763">Today's lowest 5-year variable reported at 3.35%</text>
+</svg>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="part-wrap">
+    <div class="pill">DEEPER SIGNALS</div>
+    <div class="part-title">Where the volume and price pain actually sit</div>
+    <div class="part-sub">Which segments carried the declines and which held up</div>
+    <p class="part-intro">Detached activity still drives dollar-volume swings, while condo apartments and townhouses show shallower annual declines. That dispersion explains why headline averages fell faster than benchmark values in July 2026.</p>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Average sold price ranked by type — Detached leads at $1,291,690; Condo lowest at $636,323</div>
+    <div class="chart-caption">July 2026 average sold price by major type. Source: TRREB via WOWA.ca</div>
+    
+    <svg viewBox="0 0 620 184" width="100%" height="184">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Detached</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$1,291,690</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Average</text>
+<rect x="130.0" y="45" width="334.2" height="18" fill="#8f8a80"/>
+<text x="472.2" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$1,003,956</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Semi</text>
+<rect x="130.0" y="77" width="321.2" height="18" fill="#8f8a80"/>
+<text x="459.2" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$964,922</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Townhouse</text>
+<rect x="130.0" y="109" width="300.9" height="18" fill="#8f8a80"/>
+<text x="438.9" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$903,986</text>
+<text x="122.0" y="153" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Condo</text>
+<rect x="130.0" y="141" width="211.8" height="18" fill="#8f8a80"/>
+<text x="349.8" y="154" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$636,323</text>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Transaction share by type — Detached accounted for the largest share of July volume</div>
+    <div class="chart-caption">Share of unadjusted July 2026 transactions across major types. Source: TRREB via WOWA.ca</div>
+    
+    <svg viewBox="0 0 620 118" width="100%" height="118">
+<rect x="10.0" y="10" width="279.4" height="34" fill="#161513"/>
+<text x="149.7" y="32.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="13" fill="#ffffff">46.56%</text>
+<rect x="289.4" y="10" width="156.5" height="34" fill="#d4af37"/>
+<text x="367.6" y="32.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="13" fill="#ffffff">26.09%</text>
+<rect x="445.9" y="10" width="55.7" height="34" fill="#8c8c8c"/>
+<text x="473.8" y="32.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="13" fill="#ffffff">9.29%</text>
+<rect x="501.6" y="10" width="56.8" height="34" fill="#b3b3b3"/>
+<text x="530.0" y="32.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="13" fill="#ffffff">9.46%</text>
+<rect x="558.4" y="10" width="51.6" height="34" fill="#c8c8c8"/>
+<text x="584.2" y="32.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="13" fill="#ffffff">8.6%</text>
+<rect x="10.0" y="61" width="9" height="9" fill="#161513"/>
+<text x="24.0" y="70" font-family="Montserrat" font-size="10" fill="#6b6763">Detached (46.56%)</text>
+<rect x="320.0" y="61" width="9" height="9" fill="#d4af37"/>
+<text x="334.0" y="70" font-family="Montserrat" font-size="10" fill="#6b6763">Condo (26.09%)</text>
+<rect x="10.0" y="79" width="9" height="9" fill="#8c8c8c"/>
+<text x="24.0" y="88" font-family="Montserrat" font-size="10" fill="#6b6763">Semi (9.29%)</text>
+<rect x="320.0" y="79" width="9" height="9" fill="#b3b3b3"/>
+<text x="334.0" y="88" font-family="Montserrat" font-size="10" fill="#6b6763">Townhouse (9.46%)</text>
+<rect x="10.0" y="97" width="9" height="9" fill="#c8c8c8"/>
+<text x="24.0" y="106" font-family="Montserrat" font-size="10" fill="#6b6763">Other (8.6%)</text>
+</svg>
+  </div>
+  <div class="verdict"><b>Detached sales still dominate dollar volume at 2,789 transactions.</b> That concentration means month-to-month swings in detached activity can drag headline averages even while condos and townhouses show the shallowest annual declines.</div>
+
+  <hr class="div">
+
+  <!-- ANALYSIS -->
+  <div class="part-wrap" style="margin-top:0;">
+    <div class="pill">ANALYSIS</div>
+    <div class="part-sub" style="font-size:22px; color:var(--ink);">What This Means &mdash; By Who You Are</div>
+  </div>
+
+  <div class="segments" style="margin-top:22px;">
+    <div class="segment">
+      <div class="segment-title">BUYERS</div>
+      <ul>
+        <li><b>Prioritize condo balance:</b> Condo apartments had the shallowest annual decline at -2.3% YoY to $636,323 and rose 0.9% MoM, showing relatively stronger price stability and affordability among major types.</li><li><b>Compare across the narrower supply pool:</b> With active listings at 26,098 and months of supply at 4.4, buyers can compare more selectively as listings fall, using multi-week comparisons to find accurately priced offerings.</li><li><b>Factor current mortgage references into affordability:</b> The reported lowest 5-year variable of 3.35% (Aug 12) and a 97% average sale-to-list ratio indicate borrowing conditions are still a primary constraint on purchase price.</li>
+      </ul>
+    </div>
+    <div class="segment">
+      <div class="segment-title">SELLERS</div>
+      <ul>
+        <li><b>Price realistically from the start:</b> Homes sold for an average of 97% of list and listing days lengthened to 32, so accurate initial pricing remains the most reliable route to a timely sale.</li><li><b>Mind segment dispersion:</b> Semi-detached averages fell 7.3% YoY to $964,922 while condos and townhouses were more resilient, which will affect achievable pricing by type.</li><li><b>Consider timing against supply trends:</b> New listings dropped 17.8% YoY to 14,484, so sellers who price correctly may face less competition, but overpricing still correlates with longer time to sell.</li>
+      </ul>
+    </div>
+    <div class="segment">
+      <div class="segment-title">DEVELOPERS</div>
+      <ul>
+        <li><b>Lean toward lower-ticket, higher-velocity product:</b> Condo apartments and freehold townhomes showed the shallowest annual declines and steadier sales, indicating demand concentration at more affordable price points.</li><li><b>Be cautious on high-end timing:</b> Detached average prices fell 5.1% YoY and showed sharp monthly swings, suggesting higher-ticket segments remain sensitive to mix and financing shifts.</li><li><b>Watch absorption metrics closely:</b> The sales-to-new-listings ratio rose to 41.4% and months of supply sat at 4.4 in July 2026, indicators that will quickly show whether stabilization is turning into renewed demand.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <b>The verdict:</b> July 2026 is supply-driven: new listings fell to 14,484 (down 17.8% YoY) while the sales-to-new-listings ratio rose to 41.4%, and the GTA average sold price remained 4.5% below last year at $1,003,956 — the evidence points to price stabilization risk rather than an immediate recovery. <i>If listings continue to contract while sales hold near year-ago levels, benchmark declines should narrow and prices may stop falling; if sales weaken materially, months of supply could rise again even with fewer listings.</i>
+  </div>
+
+  <!-- CONTACT & FOOTER (Static from Sample 1) -->
+  <div class="contact">
+    <div class="segment-title" style="margin-bottom:22px;">CONTACT US TO RECEIVE</div>
+    <div class="contact-list">
+      <ul>
+        <li><b>Free Property Assessment</b> &mdash; pricing opinion + strategy to maximize your value in this market</li>
+        <li><b>Free Financial Health Check Consultation</b> &mdash; a personalized session to map your next purchase, investment, or hold decision against current market conditions and plan your next move with clarity</li>
+        <li><b>Access to Off-Market Investment Deals</b> &mdash; vetted opportunities before they hit the public market</li>
+        <li><b>Monthly Market Update</b> &mdash; prices, inventory, rates, and what it means for your next move</li>
+      </ul>
+    </div>
+    <div class="contact-cta">
+      Email <a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a> or call/text <a href="tel:14165402113">416-540-2113</a> to get started.
+    </div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Sarah Jenkins</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Michael Chen</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:mchen@tritoncapitalinc.com">mchen@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="company">Triton Capital Inc.</div>
+      <div class="addr">10473 Islington Ave #204, Kleinburg ON L0J 1G0 &middot; Brokerage</div>
+      <div class="footer-badges">
+        <span class="footer-badge">40+ Years</span>
+        <span class="footer-badge">$4B+ Sold</span>
+        <span class="footer-badge">RE/MAX Diamond</span>
+        <span class="footer-badge">Chairman's Club</span>
+        <span class="footer-badge">Top 100 Canada</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">&copy; 2026 Triton Capital Inc., Brokerage. All rights reserved. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

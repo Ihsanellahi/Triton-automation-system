@@ -1,0 +1,80 @@
+[
+  {
+    "field": "kpi_1_value",
+    "claim": "Number of free articles a user has hit on the site",
+    "value": "20 articles",
+    "unit": "articles",
+    "period": "Page content as of August 12, 2026",
+    "source": "Financial Post (page fragment)",
+    "source_passage": "You've reached the 20 article limit.",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_2_value",
+    "claim": "Maximum number of articles a user can save in an account",
+    "value": "100 articles",
+    "unit": "articles",
+    "period": "Page content as of August 12, 2026",
+    "source": "Financial Post (page fragment)",
+    "source_passage": "save up to 100 articles!",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_3_value",
+    "claim": "Count of headlines listed under the Top Stories block on the page",
+    "value": "5 items",
+    "unit": "items",
+    "period": "Page content as of August 12, 2026",
+    "source": "Financial Post (page fragment)",
+    "source_passage": "## Top Stories\n\n1.  \n2.  \n3.  \n4.  \n5.",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_0",
+    "claim": "HTTP status code shown on the page indicating the requested article is missing",
+    "value": "404",
+    "unit": "",
+    "period": "Page content as of August 12, 2026",
+    "source": "Financial Post (page fragment)",
+    "source_passage": "## 404\n\nMissing page",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_1",
+    "claim": "Explicit daily access threshold displayed to the user",
+    "value": "20 articles",
+    "unit": "articles",
+    "period": "Page content as of August 12, 2026",
+    "source": "Financial Post (page fragment)",
+    "source_passage": "You've reached the 20 article limit",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_2",
+    "claim": "Maximum number of articles a user can save as stated on the page",
+    "value": "100 articles",
+    "unit": "articles",
+    "period": "Page content as of August 12, 2026",
+    "source": "Financial Post (page fragment)",
+    "source_passage": "save up to 100 articles!",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  }
+]

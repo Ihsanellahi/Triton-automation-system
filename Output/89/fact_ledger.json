@@ -1,0 +1,80 @@
+[
+  {
+    "field": "kpi_1_value",
+    "claim": "HTTP status code displayed on the retrieved page",
+    "value": "404",
+    "unit": "code",
+    "period": "Accessed page content",
+    "source": "Global News (retrieved page)",
+    "source_passage": "## 404 Page Not Found",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_2_value",
+    "claim": "Numeric identifier present in the supplied URL",
+    "value": "10565251",
+    "unit": "id",
+    "period": "URL provided with the page",
+    "source": "Global News (URL)",
+    "source_passage": "https://globalnews.ca/news/10565251/homes-under-500k-double-ontario-real-estate/",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_3_value",
+    "claim": "Count of explicit '404 Page Not Found' headers on the page",
+    "value": "1",
+    "unit": "count",
+    "period": "Accessed page content",
+    "source": "Global News (retrieved page)",
+    "source_passage": "## 404 Page Not Found",
+    "value_type": "calculated",
+    "formula": "Count occurrences of the exact header string on the page",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_0",
+    "claim": "HTTP code visible on the page",
+    "value": "404",
+    "unit": "code",
+    "period": "Accessed page content",
+    "source": "Global News (retrieved page)",
+    "source_passage": "## 404 Page Not Found",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_1",
+    "claim": "Identifier embedded in the article URL",
+    "value": "10565251",
+    "unit": "id",
+    "period": "URL provided with the page",
+    "source": "Global News (URL)",
+    "source_passage": "https://globalnews.ca/news/10565251/homes-under-500k-double-ontario-real-estate/",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_2",
+    "claim": "Number of explicit management options offered on the page",
+    "value": "2",
+    "unit": "options",
+    "period": "Accessed page content",
+    "source": "Global News (retrieved page)",
+    "source_passage": "You can try searching our archives or browsing our latest headlines.",
+    "value_type": "calculated",
+    "formula": "Count of recovery options mentioned in the sentence",
+    "confidence": "high",
+    "status": "approved"
+  }
+]

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Market Intelligence Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-mid:#8f8a80;
+    --grey-light:#a19c94;
+    --grey-pale:#d7d2c5;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+    --shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{ width:100%; max-width:680px; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(22,21,19,0.10); }
+
+  .topbar{ padding:26px 40px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--hairline); }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; line-height:1.4; }
+
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); }
+
+  .hero{ padding:40px 40px 30px; text-align:center; }
+  .h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:30px; line-height:1.28; color:var(--ink); margin-bottom:20px; }
+  .h1 .accent{ color:var(--gold); }
+  .intro{ color:var(--grey); font-size:14px; line-height:1.85; max-width:540px; margin:0 auto 22px; }
+  .meta{ font-size:10.5px; letter-spacing:1.2px; color:var(--grey-light); text-transform:uppercase; font-weight:600; }
+
+  .kpis{ display:flex; gap:10px; padding:26px 40px 6px; }
+  .kpi{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:16px 12px; text-align:center; box-shadow:var(--shadow); }
+  .kpi-label{ font-size:8.5px; letter-spacing:0.7px; color:var(--grey-light); font-weight:600; text-transform:uppercase; margin-bottom:10px; line-height:1.4; }
+  .kpi-value{ font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+  .kpi-sub{ font-size:9px; color:var(--grey); line-height:1.4; }
+
+  .part-wrap{ padding:0 40px; margin-top:44px; text-align:center; }
+  .part-wrap .pill{ margin-bottom:16px; }
+  .part-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; line-height:1.3; color:var(--ink); margin-bottom:4px; }
+  .part-sub{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--gold); margin-bottom:18px; }
+  .part-intro{ font-size:13px; line-height:1.75; color:var(--grey); border-left:2px solid var(--gold); padding-left:16px; margin:0 auto 6px; max-width:520px; text-align:left; }
+
+  .data-eyebrow{ font-size:9.5px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:14px; }
+
+  .bullets{ padding:24px 40px 0; }
+  .bullets ul{ list-style:none; }
+  .bullets li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:13px; }
+  .bullets li:last-child{ margin-bottom:0; }
+  .bullets li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .bullets li b{ color:var(--ink); font-weight:700; }
+
+  .chart-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 20px 16px; margin:24px 40px 0; box-shadow:var(--shadow); }
+  .chart-title{ font-size:11px; letter-spacing:0.3px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .chart-caption{ font-size:9.5px; color:var(--grey-light); margin-bottom:16px; }
+  .legend{ display:flex; gap:18px; font-size:9.5px; color:var(--grey); margin-bottom:10px; flex-wrap:wrap; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .stat-dark-row{ display:flex; gap:10px; padding:24px 40px 0; }
+  .stat-dark{ flex:1; background:var(--ink); border-radius:var(--radius-sm); padding:18px 14px; text-align:center; }
+  .stat-dark .val{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--gold-light); margin-bottom:6px; letter-spacing:-0.2px; }
+  .stat-dark .lbl{ font-size:9px; color:#cfc9bc; line-height:1.5; }
+
+  .callout{ margin:24px 40px 0; background:var(--gold-tint); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:18px 20px; font-size:12.5px; line-height:1.75; color:var(--grey); }
+  .callout b{ color:var(--ink); }
+
+  .verdict{ margin:28px 40px 0; background:var(--ink); border-radius:var(--radius); padding:22px 24px; color:#e8e4da; font-size:12.5px; line-height:1.7; }
+  .verdict b{ color:var(--gold-light); }
+  .verdict i{ color:#e8e4da; }
+
+  hr.div{ border:none; border-top:1px solid var(--hairline); margin:40px 40px; }
+
+  .segments{ padding:0 40px; display:flex; flex-direction:column; gap:14px; }
+  .segment{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 22px; box-shadow:var(--shadow); }
+  .segment-title{ display:inline-flex; font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); margin-bottom:14px; }
+  .segment ul{ list-style:none; }
+  .segment li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:12px; }
+  .segment li:last-child{ margin-bottom:0; }
+  .segment li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .segment li b{ color:var(--ink); font-weight:700; }
+
+  .table-wrap{ padding:24px 40px 0; }
+  .table-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+  table{ width:100%; border-collapse:collapse; text-align:left; font-size:12px; }
+  th{ background:var(--ink); color:#ffffff; font-weight:600; padding:14px 16px; font-size:10px; letter-spacing:1px; text-transform:uppercase; border-bottom:1px solid var(--hairline); }
+  td{ padding:12px 16px; color:var(--grey); border-bottom:1px solid var(--hairline); }
+  tr:last-child td{ border-bottom:none; }
+  tr:nth-child(even) td{ background:var(--bg); }
+  tr td:first-child{ font-weight:600; color:var(--ink); }
+  tr.total td{ background:var(--gold-tint); font-weight:700; color:var(--ink); }
+
+  .contact{ margin:38px 40px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:30px 26px 24px; text-align:center; box-shadow:var(--shadow); }
+  .contact-list{ text-align:left; max-width:520px; margin:0 auto 22px; }
+  .contact-list ul{ list-style:none; }
+  .contact-list li{ position:relative; padding-left:20px; font-size:12.5px; line-height:1.7; color:var(--grey); margin-bottom:11px; }
+  .contact-list li:last-child{ margin-bottom:0; }
+  .contact-list li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .contact-list li b{ color:var(--ink); font-weight:700; }
+  .contact-cta{ padding-top:20px; border-top:1px solid var(--hairline); font-size:11px; color:var(--grey-light); }
+  .contact-cta a{ color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold); }
+
+  .forward{ text-align:center; padding:30px 40px; color:var(--grey-light); font-size:11px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  .signatures{ display:flex; gap:12px; padding:0 40px; }
+  .sig{ flex:1; display:flex; flex-direction:column; align-items:center; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:24px 10px 20px; font-size:11px; line-height:1.7; color:var(--grey); text-align:center; box-shadow:var(--shadow); }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9.5px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9.5px; }
+
+  .footer{ padding:0; }
+  .footer-top{ padding:30px 40px 24px; text-align:center; border-top:1px solid var(--hairline); }
+  .footer-top .company{ font-family:'Cormorant Garamond',serif; color:var(--ink); font-size:17px; font-weight:600; margin-bottom:8px; }
+  .footer-top .addr{ color:var(--grey); font-size:10.5px; margin-bottom:14px; }
+  .footer-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer-badge{ font-size:9px; letter-spacing:0.5px; font-weight:600; color:var(--gold); background:var(--gold-tint); padding:5px 12px; border-radius:var(--radius-pill); }
+  .footer-bottom{ background:var(--ink); padding:16px 40px; text-align:center; }
+  .footer-bottom .legal{ color:#a19c94; font-size:8.5px; line-height:1.7; max-width:460px; margin:0 auto; }
+  .footer-bottom .legal a{ color:#c9c4b8; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">MARKET INTELLIGENCE REPORT<br>AUGUST 12, 2026</div>
+  </div>
+
+  <div class="hero">
+    <div class="h1">Canada's Prices Are Splitting - <span class="accent">Regional Divergence</span> as tight-supply provinces post gains while buyer-rich provinces ease</div>
+    <p class="intro">June 2026 shows a sharp regional split in prices and inventory. The national average slipped to $696,078 and the benchmark fell to $665,600. Newfoundland's benchmark rose 10.8% even as BC and Ontario lagged.</p>
+    <div class="meta">August 12, 2026 &middot; Triton Capital Inc.</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-label">National average home price (Jun 2026)</div><div class="kpi-value">$696,078</div><div class="kpi-sub">Average price fell 0.8% month-over-month; 0.5% higher year-over-year.</div></div>
+    <div class="kpi"><div class="kpi-label">Total national home sales (Jun 2026)</div><div class="kpi-value">38,014</div><div class="kpi-sub">Sales rose 0.5% from May but were down 2.2% year-over-year.</div></div>
+    <div class="kpi"><div class="kpi-label">National benchmark home price (Jun 2026)</div><div class="kpi-value">$665,600</div><div class="kpi-sub">Benchmark down 0.3% month-over-month and -3.6% year-over-year.</div></div>
+    
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="part-wrap">
+    <div class="pill">INVENTORY DIVIDE</div>
+    <div class="part-title">Two-speed Canada: Record highs and buyer choice coexist</div>
+  </div>
+  <div class="bullets">
+    <div class="data-eyebrow">REGIONAL PRICE SPLIT IS WIDENING</div>
+    <ul>
+      <li><b>British Columbia remains the most expensive province.</b> Its average home price was $946,878 in June 2026, the highest among provinces and well above the national average of $696,078.</li><li><b>Nova Scotia recorded the steepest monthly average-price drop.</b> The province's average fell 3.5% month-over-month to $481,384 in June 2026, the largest monthly decline in the provincial table.</li><li><b>Five provinces set at least one all-time price record in June 2026.</b> Newfoundland and Labrador set both average ($375,334) and benchmark ($358,000) records while Manitoba and Quebec recorded new average-price highs and Saskatchewan and PEI set benchmark records.</li><li><b>Inventory is the clearest dividing line across provinces.</b> Alberta and Saskatchewan had the tightest supply at 2.8 and 2.5 months respectively, while British Columbia had 6.4 months of supply in June 2026.</li><li><b>The national average price fell back below $700,000.</b> Canada's average home price was $696,078 in June 2026, down 0.8% from May even as several provinces posted record highs.</li>
+    </ul>
+  </div>
+  
+  <div class="stat-dark-row">
+    
+    <div class="stat-dark"><div class="val">$946,878</div><div class="lbl">BC Average Price (Jun 2026)</div></div>
+    
+    <div class="stat-dark"><div class="val">$696,078</div><div class="lbl">Canada Average Price (Jun 2026)</div></div>
+    
+    <div class="stat-dark"><div class="val">$665,600</div><div class="lbl">Canada Benchmark Price (Jun 2026)</div></div>
+    
+  </div>
+  
+  <div class="chart-card">
+    <div class="chart-title">Average Home Price by Province - British Columbia tops at $946,878 (Jun 2026)</div>
+    <div class="chart-caption">Source: WOWA (CREA data).</div>
+    
+    <svg viewBox="0 0 620 344" width="100%" height="344">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">British Columbia</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$946,878</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Ontario</text>
+<rect x="130.0" y="45" width="377.6" height="18" fill="#8f8a80"/>
+<text x="515.6" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$831,595</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Canada</text>
+<rect x="130.0" y="77" width="316.1" height="18" fill="#8f8a80"/>
+<text x="454.1" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$696,078</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Quebec</text>
+<rect x="130.0" y="109" width="258.4" height="18" fill="#8f8a80"/>
+<text x="396.4" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$568,942</text>
+<text x="122.0" y="153" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Alberta</text>
+<rect x="130.0" y="141" width="246.0" height="18" fill="#8f8a80"/>
+<text x="384.0" y="154" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$541,778</text>
+<text x="122.0" y="185" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Nova Scotia</text>
+<rect x="130.0" y="173" width="218.6" height="18" fill="#8f8a80"/>
+<text x="356.6" y="186" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$481,384</text>
+<text x="122.0" y="217" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Manitoba</text>
+<rect x="130.0" y="205" width="192.7" height="18" fill="#8f8a80"/>
+<text x="330.7" y="218" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$424,251</text>
+<text x="122.0" y="249" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Prince Edward Is.</text>
+<rect x="130.0" y="237" width="186.2" height="18" fill="#8f8a80"/>
+<text x="324.2" y="250" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$410,105</text>
+<text x="122.0" y="281" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Newfoundland</text>
+<rect x="130.0" y="269" width="170.4" height="18" fill="#8f8a80"/>
+<text x="308.4" y="282" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$375,334</text>
+<text x="122.0" y="313" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Saskatchewan</text>
+<rect x="130.0" y="301" width="170.4" height="18" fill="#8f8a80"/>
+<text x="308.4" y="314" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">$375,223</text>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Average vs Benchmark Prices - gaps largest in BC and Ontario (Jun 2026)</div>
+    <div class="chart-caption">Comparison of average and benchmark home prices across six provinces in June 2026. Source: WOWA (CREA).</div>
+    <div class="legend"><span><i style="background:#161513;"></i>Average Price</span><span><i style="background:#d4af37;"></i>Benchmark Price</span></div>
+    <svg viewBox="0 0 620 200" width="100%" height="200">
+<line x1="50.0" y1="166" x2="610" y2="166" stroke="#161513" stroke-width="1.5"/>
+<line x1="50.0" y1="24" x2="50.0" y2="166" stroke="#161513" stroke-width="1.5"/>
+<rect x="65.8" y="24.0" width="28.0" height="142.0" fill="#161513"/>
+<text x="79.8" y="18.0" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$946,878</text>
+<rect x="97.8" y="33.0" width="28.0" height="133.0" fill="#d4af37"/>
+<text x="111.8" y="27.0" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$887,100</text>
+<text x="95.8" y="188" text-anchor="middle" font-family="Montserrat" font-size="10.5" fill="#6b6763">British Columbia</text>
+<rect x="157.5" y="41.3" width="28.0" height="124.7" fill="#161513"/>
+<text x="171.5" y="35.3" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$831,595</text>
+<rect x="189.5" y="53.0" width="28.0" height="113.0" fill="#d4af37"/>
+<text x="203.5" y="47.0" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$753,300</text>
+<text x="187.5" y="188" text-anchor="middle" font-family="Montserrat" font-size="10.5" fill="#6b6763">Ontario</text>
+<rect x="249.2" y="80.7" width="28.0" height="85.3" fill="#161513"/>
+<text x="263.2" y="74.7" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$568,942</text>
+<rect x="281.2" y="83.5" width="28.0" height="82.5" fill="#d4af37"/>
+<text x="295.2" y="77.5" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$550,400</text>
+<text x="279.2" y="188" text-anchor="middle" font-family="Montserrat" font-size="10.5" fill="#6b6763">Quebec</text>
+<rect x="340.8" y="84.8" width="28.0" height="81.2" fill="#161513"/>
+<text x="354.8" y="78.8" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$541,778</text>
+<rect x="372.8" y="88.5" width="28.0" height="77.5" fill="#d4af37"/>
+<text x="386.8" y="82.5" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$516,600</text>
+<text x="370.8" y="188" text-anchor="middle" font-family="Montserrat" font-size="10.5" fill="#6b6763">Alberta</text>
+<rect x="432.5" y="93.8" width="28.0" height="72.2" fill="#161513"/>
+<text x="446.5" y="87.8" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$481,384</text>
+<rect x="464.5" y="101.3" width="28.0" height="64.7" fill="#d4af37"/>
+<text x="478.5" y="95.3" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$431,700</text>
+<text x="462.5" y="188" text-anchor="middle" font-family="Montserrat" font-size="10.5" fill="#6b6763">Nova Scotia</text>
+<rect x="524.2" y="102.4" width="28.0" height="63.6" fill="#161513"/>
+<text x="538.2" y="96.4" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$424,251</text>
+<rect x="556.2" y="106.2" width="28.0" height="59.8" fill="#d4af37"/>
+<text x="570.2" y="100.2" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">$398,700</text>
+<text x="554.2" y="188" text-anchor="middle" font-family="Montserrat" font-size="10.5" fill="#6b6763">Manitoba</text>
+</svg>
+  </div>
+  <div class="verdict"><b>BC's $946,878 average vs Canada's $696,078 average shows the split.</b> British Columbia's June 2026 average of $946,878 sits far above the national average of $696,078, while Alberta and Saskatchewan show tight inventory at 2.8 and 2.5 months - a structural gap driving divergent price paths.</div>
+
+  <!-- SECTION 2 -->
+  <div class="part-wrap">
+    <div class="pill">RATES AND TARIFFS</div>
+    <div class="part-title">How the cycle produced June 2026</div>
+    <div class="part-sub">From starts and construction spending to renewals</div>
+    <p class="part-intro">November 2025 reported 21,870 housing starts and 356k units were under construction, showing a deep pipeline. Investment in residential construction rose 8.3% for Nov 2024-Oct 2025 even as tariffs tightened new-supply economics. By June 2026 five provinces set price records while national benchmarks softened.</p>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="part-wrap">
+    <div class="pill">COST-OUTCOME SQUEEZE</div>
+    <div class="part-title">Tariffs and rates are compressing outcomes</div>
+    <div class="part-sub">Higher build costs meet persistent financing pressure</div>
+  </div>
+  <div class="bullets">
+    <div class="data-eyebrow">COSTS, RATES, AND INVENTORY COLLIDE</div>
+    <ul>
+      <li><b>Average five-year fixed rates were 4.59% as of Aug 12, 2026.</b> The 10-lender average for a five-year fixed was 4.59%, keeping borrowing costs elevated for many renewals.</li><li><b>Mortgage renewals will create a 2026 payment headwind.</b> A large portion of outstanding mortgages are expected to renew in 2026 at higher rates, which will raise carrying costs for many households and encourage some listings.</li><li><b>Tariffs are increasing new-build costs by tens of thousands.</b> The report estimates tariffs will add an estimated $30,000-$50,000 to the cost of a new build, which will push some developers to delay or cancel projects.</li><li><b>Vacancy for purpose-built rentals rose to 3.1% in late 2025.</b> National vacancy increased from 2.2% in 2024 to 3.1% in late 2025, easing some rental-side pressure but reflecting weaker absorption.</li><li><b>Sales-to-new-listings tightened slightly in June 2026 to 50.2%.</b> The national sales-to-new-listings ratio rose to 50.2% from 49.2% in May 2026, signaling marginally stronger demand versus supply.</li>
+    </ul>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Benchmark Annual Change by Province - Newfoundland leads at +10.8% while BC and Ontario lag (Jun 2026)</div>
+    <div class="chart-caption">Annual change in benchmark home prices, June 2026. Source: WOWA (CREA).</div>
+    
+    <svg viewBox="0 0 300 408" width="100%" height="408">
+<line x1="183.0" y1="4" x2="183.0" y2="392" stroke="#c9c4b8"/>
+<rect x="183.0" y="14" width="79.0" height="14" fill="#d4af37"/>
+<rect x="183.0" y="48" width="43.2" height="14" fill="#161513"/>
+<rect x="183.0" y="82" width="35.1" height="14" fill="#161513"/>
+<rect x="183.0" y="116" width="31.5" height="14" fill="#161513"/>
+<rect x="183.0" y="150" width="27.8" height="14" fill="#161513"/>
+<rect x="183.0" y="184" width="10.2" height="14" fill="#161513"/>
+<rect x="170.6" y="218" width="12.4" height="14" fill="#161513"/>
+<rect x="173.5" y="252" width="9.5" height="14" fill="#161513"/>
+<rect x="156.7" y="286" width="26.3" height="14" fill="#161513"/>
+<rect x="149.4" y="320" width="33.6" height="14" fill="#161513"/>
+<rect x="146.4" y="354" width="36.6" height="14" fill="#161513"/>
+<text x="70.0" y="24" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Newfoundland</text>
+<text x="268.0" y="25" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+10.8%</text>
+<text x="70.0" y="58" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">New Brunswick</text>
+<text x="232.2" y="59" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+5.9%</text>
+<text x="70.0" y="92" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Saskatchewan</text>
+<text x="224.1" y="93" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+4.8%</text>
+<text x="70.0" y="126" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Quebec</text>
+<text x="220.5" y="127" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+4.3%</text>
+<text x="70.0" y="160" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Manitoba</text>
+<text x="216.8" y="161" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+3.8%</text>
+<text x="70.0" y="194" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">PEI</text>
+<text x="199.2" y="195" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+1.4%</text>
+<text x="70.0" y="228" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Alberta</text>
+<text x="164.6" y="229" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-1.7%</text>
+<text x="70.0" y="262" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Nova Scotia</text>
+<text x="167.5" y="263" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-1.3%</text>
+<text x="70.0" y="296" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Canada</text>
+<text x="150.7" y="297" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-3.6%</text>
+<text x="70.0" y="330" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Ontario</text>
+<text x="143.4" y="331" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-4.6%</text>
+<text x="70.0" y="364" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">British Columbia</text>
+<text x="140.4" y="365" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-5%</text>
+<line x1="0" y1="392" x2="300" y2="392" stroke="#e3ded4"/>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Lender Rates (Aug 12, 2026) - Lowest vs 10-Lender Average by Term</div>
+    <div class="chart-caption">Lowest advertised rates vs 10-lender average across standard terms. Source: WOWA lender basket.</div>
+    <div class="legend"><span><i style="background:#161513;"></i>Lowest Rates</span><span><i style="background:#d4af37;"></i>Average Rates (10 Lenders)</span></div>
+    <svg viewBox="0 0 300 290" width="100%" height="290">
+<text x="68.0" y="27.5" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">1Y</text>
+<rect x="76.0" y="10.0" width="164.3" height="12" fill="#161513"/>
+<text x="246.3" y="20.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">4.74%</text>
+<rect x="76.0" y="25.0" width="182.0" height="12" fill="#d4af37"/>
+<text x="264.0" y="35.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">5.25%</text>
+<text x="68.0" y="68.5" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">2Y</text>
+<rect x="76.0" y="51.0" width="155.7" height="12" fill="#161513"/>
+<text x="237.7" y="61.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">4.49%</text>
+<rect x="76.0" y="66.0" width="165.4" height="12" fill="#d4af37"/>
+<text x="247.4" y="76.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">4.77%</text>
+<text x="68.0" y="109.5" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">3Y</text>
+<rect x="76.0" y="92.0" width="143.5" height="12" fill="#161513"/>
+<text x="225.5" y="102.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">4.14%</text>
+<rect x="76.0" y="107.0" width="158.8" height="12" fill="#d4af37"/>
+<text x="240.8" y="117.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">4.58%</text>
+<text x="68.0" y="150.5" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">4Y</text>
+<rect x="76.0" y="133.0" width="148.7" height="12" fill="#161513"/>
+<text x="230.7" y="143.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">4.29%</text>
+<rect x="76.0" y="148.0" width="161.2" height="12" fill="#d4af37"/>
+<text x="243.2" y="158.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">4.65%</text>
+<text x="68.0" y="191.5" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">5Y</text>
+<rect x="76.0" y="174.0" width="141.8" height="12" fill="#161513"/>
+<text x="223.8" y="184.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">4.09%</text>
+<rect x="76.0" y="189.0" width="159.1" height="12" fill="#d4af37"/>
+<text x="241.1" y="199.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">4.59%</text>
+<text x="68.0" y="232.5" text-anchor="end" font-family="Montserrat" font-size="9" fill="#6b6763">5Y Var</text>
+<rect x="76.0" y="215.0" width="117.9" height="12" fill="#161513"/>
+<text x="199.9" y="225.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">3.4%</text>
+<rect x="76.0" y="230.0" width="136.9" height="12" fill="#d4af37"/>
+<text x="218.9" y="240.0" font-family="Montserrat" font-size="7.5" font-weight="700" fill="#161513">3.95%</text>
+<rect x="76.0" y="267.0" width="9" height="9" fill="#161513"/>
+<text x="90.0" y="276.0" font-family="Montserrat" font-size="10" fill="#6b6763">Lowest Rates</text>
+<rect x="143.7" y="267.0" width="9" height="9" fill="#d4af37"/>
+<text x="157.7" y="276.0" font-family="Montserrat" font-size="10" fill="#6b6763">Average Rates (10 Lenders)</text>
+</svg>
+  </div>
+  <div class="verdict"><b>Higher rates plus tariff-driven build costs squeeze outcomes.</b> With the five-year average at 4.59% and tariffs adding an estimated $30,000-$50,000 to new-build costs, financing and construction expenses are compressing the supply-side response and shaping where prices can rise.</div>
+
+  <!-- SECTION 4 -->
+  <div class="part-wrap">
+    <div class="pill">TIMELINE TO WATCH</div>
+    <div class="part-title">Events that will decide price direction next</div>
+    <div class="part-sub">Follow these dated milestones for where prices and supply head next</div>
+    <p class="part-intro">Watch mortgage renewals, tariffs, and the construction pipeline closely. Stable BoC-rate expectations to 2027 and the timing of developer decisions will determine whether supply tightness intensifies or eases.</p>
+  </div>
+  
+  <div class="table-wrap">
+    <div class="table-card">
+      <table>
+        <tr></tr>
+        
+        
+      </table>
+    </div>
+  </div>
+  
+  <div class="chart-card">
+    <div class="chart-title">Sequence implies continued regional divergence - renewals, tariffs, and pipeline will drive winners and losers</div>
+    <div class="chart-caption">Key dated milestones from the report that imply the near-term path for supply and price direction.</div>
+    
+    <svg viewBox="0 0 620 492" width="100%" height="492">
+<line x1="34.0" y1="20" x2="34.0" y2="468" stroke="#d4af37" stroke-width="2"/>
+<circle cx="34.0" cy="20" r="6" fill="#161513"/>
+<text x="58.0" y="14" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Nov 2024-Oct 2025</text>
+<text x="58.0" y="33" font-family="Montserrat" font-size="11" fill="#6b6763">Investment in residential construction +8.3% (Nov 2024-Oct 2025)</text>
+<circle cx="34.0" cy="84" r="6" fill="#161513"/>
+<text x="58.0" y="78" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Nov 2025</text>
+<text x="58.0" y="97" font-family="Montserrat" font-size="11" fill="#6b6763">Housing starts reported at 21,870 (Nov 2025)</text>
+<circle cx="34.0" cy="148" r="6" fill="#161513"/>
+<text x="58.0" y="142" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Late 2025</text>
+<text x="58.0" y="161" font-family="Montserrat" font-size="11" fill="#6b6763">Vacancy for purpose-built rentals rose to 3.1% (late 2025)</text>
+<circle cx="34.0" cy="212" r="6" fill="#161513"/>
+<text x="58.0" y="206" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Nov 2025</text>
+<text x="58.0" y="225" font-family="Montserrat" font-size="11" fill="#6b6763">356k units under construction (Nov 2025)</text>
+<circle cx="34.0" cy="276" r="6" fill="#161513"/>
+<text x="58.0" y="270" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Jun 2026</text>
+<text x="58.0" y="289" font-family="Montserrat" font-size="11" fill="#6b6763">Five provinces set price records; national average $696,078</text>
+<circle cx="34.0" cy="340" r="6" fill="#161513"/>
+<text x="58.0" y="334" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Jun 2026</text>
+<text x="58.0" y="353" font-family="Montserrat" font-size="11" fill="#6b6763">National benchmark $665,600; annual -3.6%</text>
+<circle cx="34.0" cy="404" r="6" fill="#161513"/>
+<text x="58.0" y="398" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">Aug 12, 2026</text>
+<text x="58.0" y="417" font-family="Montserrat" font-size="11" fill="#6b6763">Average 5-year fixed rate among 10 lenders 4.59%</text>
+<circle cx="34.0" cy="468" r="7" fill="#d4af37"/>
+<text x="58.0" y="462" font-family="Montserrat" font-weight="800" font-size="13" fill="#d4af37">2026</text>
+<text x="58.0" y="481" font-family="Montserrat" font-size="11" fill="#6b6763">Large wave of mortgage renewals expected through 2026</text>
+</svg>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="part-wrap">
+    <div class="pill">REGIONAL PRESSURES</div>
+    <div class="part-title">Deep data - inventory versus price momentum</div>
+    <div class="part-sub">A dense look at supply and benchmark shifts that explain divergence</div>
+    <p class="part-intro">These charts dig into how supply contrasts with price momentum across jurisdictions. Months of supply and annual benchmark changes together show where prices can keep rising and where buyers have the upper hand.</p>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Months of Supply by Jurisdiction - BC most buyer-friendly at 6.4 months (Jun 2026)</div>
+    <div class="chart-caption">Seasonally adjusted months of supply, June 2026. Source: WOWA (CREA).</div>
+    
+    <svg viewBox="0 0 620 312" width="100%" height="312">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">British Columbia</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">6.4</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">PEI</text>
+<rect x="130.0" y="45" width="396.4" height="18" fill="#8f8a80"/>
+<text x="534.4" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">5.9</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Quebec</text>
+<rect x="130.0" y="77" width="356.1" height="18" fill="#8f8a80"/>
+<text x="494.1" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">5.3</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Canada</text>
+<rect x="130.0" y="109" width="322.5" height="18" fill="#8f8a80"/>
+<text x="460.5" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">4.8</text>
+<text x="122.0" y="153" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Newfoundland</text>
+<rect x="130.0" y="141" width="309.1" height="18" fill="#8f8a80"/>
+<text x="447.1" y="154" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">4.6</text>
+<text x="122.0" y="185" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Nova Scotia</text>
+<rect x="130.0" y="173" width="302.3" height="18" fill="#8f8a80"/>
+<text x="440.3" y="186" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">4.5</text>
+<text x="122.0" y="217" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Ontario</text>
+<rect x="130.0" y="205" width="282.2" height="18" fill="#8f8a80"/>
+<text x="420.2" y="218" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">4.2</text>
+<text x="122.0" y="249" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Alberta</text>
+<rect x="130.0" y="237" width="188.1" height="18" fill="#8f8a80"/>
+<text x="326.1" y="250" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">2.8</text>
+<text x="122.0" y="281" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Saskatchewan</text>
+<rect x="130.0" y="269" width="168.0" height="18" fill="#8f8a80"/>
+<text x="306.0" y="282" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">2.5</text>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Benchmark Annual Change Across Provinces - Newfoundland +10.8% leads, BC -5.0% lags (Jun 2026)</div>
+    <div class="chart-caption">Year-over-year change in benchmark home prices by province, June 2026. Source: WOWA (CREA).</div>
+    
+    <svg viewBox="0 0 620 408" width="100%" height="408">
+<line x1="352.0" y1="4" x2="352.0" y2="392" stroke="#c9c4b8"/>
+<rect x="352.0" y="14" width="218.0" height="14" fill="#d4af37"/>
+<rect x="352.0" y="48" width="119.1" height="14" fill="#161513"/>
+<rect x="352.0" y="82" width="96.9" height="14" fill="#161513"/>
+<rect x="352.0" y="116" width="86.8" height="14" fill="#161513"/>
+<rect x="352.0" y="150" width="76.7" height="14" fill="#161513"/>
+<rect x="352.0" y="184" width="28.3" height="14" fill="#161513"/>
+<rect x="317.7" y="218" width="34.3" height="14" fill="#161513"/>
+<rect x="325.8" y="252" width="26.2" height="14" fill="#161513"/>
+<rect x="279.3" y="286" width="72.7" height="14" fill="#161513"/>
+<rect x="259.1" y="320" width="92.9" height="14" fill="#161513"/>
+<rect x="251.1" y="354" width="100.9" height="14" fill="#161513"/>
+<text x="92.0" y="24" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">Newfoundland</text>
+<text x="576.0" y="25" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+10.8%</text>
+<text x="92.0" y="58" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">New Brunswick</text>
+<text x="477.1" y="59" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+5.9%</text>
+<text x="92.0" y="92" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">Saskatchewan</text>
+<text x="454.9" y="93" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+4.8%</text>
+<text x="92.0" y="126" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">Quebec</text>
+<text x="444.8" y="127" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+4.3%</text>
+<text x="92.0" y="160" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">Manitoba</text>
+<text x="434.7" y="161" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+3.8%</text>
+<text x="92.0" y="194" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">PEI</text>
+<text x="386.3" y="195" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+1.4%</text>
+<text x="92.0" y="228" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">Alberta</text>
+<text x="311.7" y="229" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-1.7%</text>
+<text x="92.0" y="262" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">Nova Scotia</text>
+<text x="319.8" y="263" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-1.3%</text>
+<text x="92.0" y="296" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">Canada</text>
+<text x="273.3" y="297" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-3.6%</text>
+<text x="92.0" y="330" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">Ontario</text>
+<text x="253.1" y="331" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-4.6%</text>
+<text x="92.0" y="364" text-anchor="end" font-family="Montserrat" font-size="10" fill="#6b6763">British Columbia</text>
+<text x="245.1" y="365" text-anchor="end" font-family="Montserrat" font-size="9" fill="#161513">-5%</text>
+<line x1="0" y1="392" x2="620" y2="392" stroke="#e3ded4"/>
+</svg>
+  </div>
+  <div class="verdict"><b>Newfoundland's 10.8% benchmark gain stands out next to BC's -5.0%.</b> The contrast - Newfoundland at +10.8% annual benchmark growth versus British Columbia's -5.0% - shows how inventory and regional demand patterns are producing idiosyncratic price paths rather than a single national trend.</div>
+
+  <hr class="div">
+
+  <!-- ANALYSIS -->
+  <div class="part-wrap" style="margin-top:0;">
+    <div class="pill">ANALYSIS</div>
+    <div class="part-sub" style="font-size:22px; color:var(--ink);">What This Means &mdash; By Who You Are</div>
+  </div>
+
+  <div class="segments" style="margin-top:22px;">
+    <div class="segment">
+      <div class="segment-title">BUYERS</div>
+      <ul>
+        <li><b>Account for higher renewal costs:</b> With the average five-year fixed at 4.59% (Aug 12, 2026) and a large wave of renewals through 2026, buyers should factor higher carrying costs into purchase budgets.</li><li><b>Focus where supply is tight:</b> Provinces with low months of supply - Alberta (2.8) and Saskatchewan (2.5) - are showing stronger benchmark gains, which is a neutral fact about where prices have been supported.</li><li><b>Compare new-build versus resale prices carefully:</b> Tariff-driven added costs of an estimated $30,000-$50,000 on new builds widen the affordability gap between new and resale units.</li>
+      </ul>
+    </div>
+    <div class="segment">
+      <div class="segment-title">SELLERS</div>
+      <ul>
+        <li><b>Recognize pockets of outperformance:</b> Newfoundland's benchmark rose 10.8% year-over-year, and five provinces set records in June 2026, which explains why some sellers are achieving premium pricing.</li><li><b>Expect buyer choice where inventory is high:</b> British Columbia's 6.4 months of supply and PEI's 5.9 months indicate more negotiating leverage for buyers in those provinces.</li><li><b>List around renewal-driven supply waves:</b> The expected 2026 mortgage-renewal wave is increasing listings in some regions as households adjust to higher payments, affecting local supply dynamics.</li>
+      </ul>
+    </div>
+    <div class="segment">
+      <div class="segment-title">DEVELOPERS</div>
+      <ul>
+        <li><b>Anticipate higher construction budgets:</b> Tariffs that add an estimated $30,000-$50,000 to a new build raise project budgets and may delay starts or change product mix.</li><li><b>Target starts where absorption is strongest:</b> Alberta and Saskatchewan show the tightest supply at 2.8 and 2.5 months respectively, signaling stronger absorption for new projects.</li><li><b>Track starts and under-construction pipeline:</b> With housing starts at 21,870 (Nov 2025) and 356k units under construction, developers should monitor starts and completions to time deliveries into demand windows.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <b>The verdict:</b> June 2026 reveals supply-driven divergence: national average price fell to $696,078 and benchmark to $665,600 even as Newfoundland's benchmark rose 10.8% and months of supply range from 2.5 (Saskatchewan) to 6.4 (British Columbia); these exact figures point to inventory as the key determinant while tariffs and steady rates shape supply response. <i>Expect continued provincial divergence as construction costs and the 2026 renewal wave interact with sharply different inventory levels - some provinces will see price floors set by immigration-driven demand while others will offer buyers greater choice.</i>
+  </div>
+
+  <!-- CONTACT & FOOTER (Static from Sample 1) -->
+  <div class="contact">
+    <div class="segment-title" style="margin-bottom:22px;">CONTACT US TO RECEIVE</div>
+    <div class="contact-list">
+      <ul>
+        <li><b>Free Property Assessment</b> &mdash; pricing opinion + strategy to maximize your value in this market</li>
+        <li><b>Free Financial Health Check Consultation</b> &mdash; a personalized session to map your next purchase, investment, or hold decision against current market conditions and plan your next move with clarity</li>
+        <li><b>Access to Off-Market Investment Deals</b> &mdash; vetted opportunities before they hit the public market</li>
+        <li><b>Monthly Market Update</b> &mdash; prices, inventory, rates, and what it means for your next move</li>
+      </ul>
+    </div>
+    <div class="contact-cta">
+      Email <a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a> or call/text <a href="tel:14165402113">416-540-2113</a> to get started.
+    </div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Sarah Jenkins</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Michael Chen</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:mchen@tritoncapitalinc.com">mchen@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="company">Triton Capital Inc.</div>
+      <div class="addr">10473 Islington Ave #204, Kleinburg ON L0J 1G0 &middot; Brokerage</div>
+      <div class="footer-badges">
+        <span class="footer-badge">40+ Years</span>
+        <span class="footer-badge">$4B+ Sold</span>
+        <span class="footer-badge">RE/MAX Diamond</span>
+        <span class="footer-badge">Chairman's Club</span>
+        <span class="footer-badge">Top 100 Canada</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">&copy; 2026 Triton Capital Inc., Brokerage. All rights reserved. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

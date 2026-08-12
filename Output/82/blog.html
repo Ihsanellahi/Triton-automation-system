@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Market Intelligence Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-mid:#8f8a80;
+    --grey-light:#a19c94;
+    --grey-pale:#d7d2c5;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+    --shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{ width:100%; max-width:680px; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(22,21,19,0.10); }
+
+  .topbar{ padding:26px 40px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--hairline); }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; line-height:1.4; }
+
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); }
+
+  .hero{ padding:40px 40px 30px; text-align:center; }
+  .h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:30px; line-height:1.28; color:var(--ink); margin-bottom:20px; }
+  .h1 .accent{ color:var(--gold); }
+  .intro{ color:var(--grey); font-size:14px; line-height:1.85; max-width:540px; margin:0 auto 22px; }
+  .meta{ font-size:10.5px; letter-spacing:1.2px; color:var(--grey-light); text-transform:uppercase; font-weight:600; }
+
+  .kpis{ display:flex; gap:10px; padding:26px 40px 6px; }
+  .kpi{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:16px 12px; text-align:center; box-shadow:var(--shadow); }
+  .kpi-label{ font-size:8.5px; letter-spacing:0.7px; color:var(--grey-light); font-weight:600; text-transform:uppercase; margin-bottom:10px; line-height:1.4; }
+  .kpi-value{ font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+  .kpi-sub{ font-size:9px; color:var(--grey); line-height:1.4; }
+
+  .part-wrap{ padding:0 40px; margin-top:44px; text-align:center; }
+  .part-wrap .pill{ margin-bottom:16px; }
+  .part-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; line-height:1.3; color:var(--ink); margin-bottom:4px; }
+  .part-sub{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--gold); margin-bottom:18px; }
+  .part-intro{ font-size:13px; line-height:1.75; color:var(--grey); border-left:2px solid var(--gold); padding-left:16px; margin:0 auto 6px; max-width:520px; text-align:left; }
+
+  .data-eyebrow{ font-size:9.5px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:14px; }
+
+  .bullets{ padding:24px 40px 0; }
+  .bullets ul{ list-style:none; }
+  .bullets li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:13px; }
+  .bullets li:last-child{ margin-bottom:0; }
+  .bullets li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .bullets li b{ color:var(--ink); font-weight:700; }
+
+  .chart-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 20px 16px; margin:24px 40px 0; box-shadow:var(--shadow); }
+  .chart-title{ font-size:11px; letter-spacing:0.3px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .chart-caption{ font-size:9.5px; color:var(--grey-light); margin-bottom:16px; }
+  .legend{ display:flex; gap:18px; font-size:9.5px; color:var(--grey); margin-bottom:10px; flex-wrap:wrap; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .stat-dark-row{ display:flex; gap:10px; padding:24px 40px 0; }
+  .stat-dark{ flex:1; background:var(--ink); border-radius:var(--radius-sm); padding:18px 14px; text-align:center; }
+  .stat-dark .val{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--gold-light); margin-bottom:6px; letter-spacing:-0.2px; }
+  .stat-dark .lbl{ font-size:9px; color:#cfc9bc; line-height:1.5; }
+
+  .callout{ margin:24px 40px 0; background:var(--gold-tint); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:18px 20px; font-size:12.5px; line-height:1.75; color:var(--grey); }
+  .callout b{ color:var(--ink); }
+
+  .verdict{ margin:28px 40px 0; background:var(--ink); border-radius:var(--radius); padding:22px 24px; color:#e8e4da; font-size:12.5px; line-height:1.7; }
+  .verdict b{ color:var(--gold-light); }
+  .verdict i{ color:#e8e4da; }
+
+  hr.div{ border:none; border-top:1px solid var(--hairline); margin:40px 40px; }
+
+  .segments{ padding:0 40px; display:flex; flex-direction:column; gap:14px; }
+  .segment{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 22px; box-shadow:var(--shadow); }
+  .segment-title{ display:inline-flex; font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); margin-bottom:14px; }
+  .segment ul{ list-style:none; }
+  .segment li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:12px; }
+  .segment li:last-child{ margin-bottom:0; }
+  .segment li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .segment li b{ color:var(--ink); font-weight:700; }
+
+  .table-wrap{ padding:24px 40px 0; }
+  .table-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+  table{ width:100%; border-collapse:collapse; text-align:left; font-size:12px; }
+  th{ background:var(--ink); color:#ffffff; font-weight:600; padding:14px 16px; font-size:10px; letter-spacing:1px; text-transform:uppercase; border-bottom:1px solid var(--hairline); }
+  td{ padding:12px 16px; color:var(--grey); border-bottom:1px solid var(--hairline); }
+  tr:last-child td{ border-bottom:none; }
+  tr:nth-child(even) td{ background:var(--bg); }
+  tr td:first-child{ font-weight:600; color:var(--ink); }
+  tr.total td{ background:var(--gold-tint); font-weight:700; color:var(--ink); }
+
+  .contact{ margin:38px 40px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:30px 26px 24px; text-align:center; box-shadow:var(--shadow); }
+  .contact-list{ text-align:left; max-width:520px; margin:0 auto 22px; }
+  .contact-list ul{ list-style:none; }
+  .contact-list li{ position:relative; padding-left:20px; font-size:12.5px; line-height:1.7; color:var(--grey); margin-bottom:11px; }
+  .contact-list li:last-child{ margin-bottom:0; }
+  .contact-list li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .contact-list li b{ color:var(--ink); font-weight:700; }
+  .contact-cta{ padding-top:20px; border-top:1px solid var(--hairline); font-size:11px; color:var(--grey-light); }
+  .contact-cta a{ color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold); }
+
+  .forward{ text-align:center; padding:30px 40px; color:var(--grey-light); font-size:11px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  .signatures{ display:flex; gap:12px; padding:0 40px; }
+  .sig{ flex:1; display:flex; flex-direction:column; align-items:center; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:24px 10px 20px; font-size:11px; line-height:1.7; color:var(--grey); text-align:center; box-shadow:var(--shadow); }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9.5px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9.5px; }
+
+  .footer{ padding:0; }
+  .footer-top{ padding:30px 40px 24px; text-align:center; border-top:1px solid var(--hairline); }
+  .footer-top .company{ font-family:'Cormorant Garamond',serif; color:var(--ink); font-size:17px; font-weight:600; margin-bottom:8px; }
+  .footer-top .addr{ color:var(--grey); font-size:10.5px; margin-bottom:14px; }
+  .footer-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer-badge{ font-size:9px; letter-spacing:0.5px; font-weight:600; color:var(--gold); background:var(--gold-tint); padding:5px 12px; border-radius:var(--radius-pill); }
+  .footer-bottom{ background:var(--ink); padding:16px 40px; text-align:center; }
+  .footer-bottom .legal{ color:#a19c94; font-size:8.5px; line-height:1.7; max-width:460px; margin:0 auto; }
+  .footer-bottom .legal a{ color:#c9c4b8; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">MARKET INTELLIGENCE REPORT<br>AUGUST 12, 2026</div>
+  </div>
+
+  <div class="hero">
+    <div class="h1">Townhouse Momentum Is Concentrating Supply - <span class="accent">Three Numbers to Watch</span> and they point to uneven approvals, delivery and rental flows across Toronto, Ottawa and Calgary.</div>
+    <p class="intro">Townhouse sales now dominate transactions in the GTHA. Zonda's Q3-2024 survey shows townhouses were 56% of multi-family transactions. Ottawa reported 75% new housing growth and Calgary faces roughly 5,000 incoming rental units.</p>
+    <div class="meta">August 12, 2026 &middot; Triton Capital Inc.</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-label">GTHA townhouse share (Q3-2024)</div><div class="kpi-value">56%</div><div class="kpi-sub">Share of multi-family transactions in the Greater Toronto and Hamilton Area.</div></div>
+    <div class="kpi"><div class="kpi-label">Ottawa new housing growth (reported Jan-2025)</div><div class="kpi-value">75%</div><div class="kpi-sub">Reported increase in new housing activity concentrated in townhouses.</div></div>
+    <div class="kpi"><div class="kpi-label">Calgary expected new rental units (reported Jan-2024)</div><div class="kpi-value">≈5,000 units</div><div class="kpi-sub">Estimated purpose-built rental units expected to come on stream in Calgary.</div></div>
+    
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="part-wrap">
+    <div class="pill">TOWNHOUSE SURGE</div>
+    <div class="part-title">The Current Divide: Ground-Oriented Product Now Dominates Transaction Flow</div>
+  </div>
+  <div class="bullets">
+    <div class="data-eyebrow">TRANSACTION SHARE SWEEP</div>
+    <ul>
+      <li><b>GTHA townhouses made up 56% of multi-family transactions in Q3-2024.</b> Zonda Urban's Q3-2024 survey reports the 56% share, signalling a majority split in recent transactions.</li><li><b>Ottawa recorded 75% new housing growth in early 2025.</b> Canada Newswire's Jan-21-2025 release states the 75% headline increase, concentrated in ground-related product.</li><li><b>Calgary's pipeline includes roughly 5,000 new purpose-built rental units expected to enter supply.</b> CBC's Jan-5-2024 coverage cites the ≈5,000-unit estimate for forthcoming completions.</li><li><b>For the first time in over a decade, townhouse sales surpassed condos in the GTHA.</b> PRWeb and Zonda Urban coverage note townhouse transactions reached 56% of the Q3-2024 total, a historic reallocation of demand.</li><li><b>Large approvals continue in pockets even as demand shifts to townhouses.</b> The Vancouver Sun reported an 80-storey Burnaby approval on Nov-28-2024, highlighting geographic concentration of approvals.</li>
+    </ul>
+  </div>
+  
+  <div class="stat-dark-row">
+    
+    <div class="stat-dark"><div class="val">56%</div><div class="lbl">GTHA townhouse share (Q3-2024)</div></div>
+    
+    <div class="stat-dark"><div class="val">75%</div><div class="lbl">Ottawa new housing growth (Jan-2025)</div></div>
+    
+    <div class="stat-dark"><div class="val">80 storeys</div><div class="lbl">Burnaby approved tower height (Nov-28-2024)</div></div>
+    
+  </div>
+  
+  <div class="chart-card">
+    <div class="chart-title">Leading current-state splits: Ottawa's 75% and GTHA's 56% show where activity concentrates</div>
+    <div class="chart-caption">Source: Zonda Urban Q3-2024; Canada Newswire Jan-21-2025</div>
+    
+    <svg viewBox="0 0 620 88" width="100%" height="88">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Ottawa</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">75%</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">GTHA</text>
+<rect x="130.0" y="45" width="321.1" height="18" fill="#8f8a80"/>
+<text x="459.1" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">56%</text>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Headlines plotted: unit-volume versus percentage-shift signals across cities</div>
+    <div class="chart-caption">Points plot the single headline figure cited in each press item (units, percentage or storeys as reported).</div>
+    
+    <svg viewBox="0 0 620 260" width="100%" height="260">
+<line x1="58.0" y1="16.0" x2="600.0" y2="16.0" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="80.7" x2="600.0" y2="80.7" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="145.3" x2="600.0" y2="145.3" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="210.0" x2="600.0" y2="210.0" stroke="#e3ded4" stroke-width="0.75"/>
+<line x1="58.0" y1="16" x2="58.0" y2="210.0" stroke="#c9c4b8"/>
+<line x1="58.0" y1="210.0" x2="600.0" y2="210.0" stroke="#c9c4b8"/>
+<text x="52.0" y="19.0" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">5494.4</text>
+<text x="52.0" y="83.7" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">3516.8</text>
+<text x="52.0" y="148.3" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">1539.2</text>
+<text x="52.0" y="213.0" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#a19c94">-438.4</text>
+<text x="58.0" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">0.7</text>
+<text x="238.7" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">1.9</text>
+<text x="419.3" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">3.1</text>
+<text x="600.0" y="223.0" text-anchor="middle" font-family="Montserrat" font-size="8.5" fill="#a19c94">4.3</text>
+<circle cx="103.2" cy="32.2" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="107.2" y="28.2" text-anchor="start" transform="rotate(-35 107.2 28.2)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Calgary</text>
+<circle cx="253.7" cy="193.2" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="257.7" y="189.2" text-anchor="start" transform="rotate(-35 257.7 189.2)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Ottawa</text>
+<circle cx="404.3" cy="193.8" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="408.3" y="189.8" text-anchor="start" transform="rotate(-35 408.3 189.8)" font-family="Montserrat" font-size="8.5" fill="#6b6763">GTHA</text>
+<circle cx="554.8" cy="193.0" r="5" fill="#d4af37" fill-opacity="0.85"/>
+<text x="558.8" y="189.0" text-anchor="start" transform="rotate(-35 558.8 189.0)" font-family="Montserrat" font-size="8.5" fill="#6b6763">Burnaby</text>
+<text x="329.0" y="246" text-anchor="middle" font-family="Montserrat" font-size="10" fill="#a19c94">Index</text>
+<text x="28.0" y="113.0" text-anchor="middle" font-family="Montserrat" font-size="10" fill="#a19c94" transform="rotate(-90 28.0 113.0)">Reported headline value (raw)</text>
+</svg>
+  </div>
+  <div class="verdict"><b>Townhouse transactions now dominate the GTHA ledger.</b> The 56% townhouse share in Q3-2024 and Ottawa's 75% early-2025 growth are concrete signals that transaction demand has shifted toward ground-related product, while Calgary's ≈5,000-unit pipeline and an 80-storey Burnaby approval show supply signals remain uneven by place and type.</div>
+
+  <!-- SECTION 2 -->
+  <div class="part-wrap">
+    <div class="pill">SHIFT CHRONOLOGY</div>
+    <div class="part-title">How the Cycle Unfolded: Press Signals That Reordered Starts and Sales</div>
+    <div class="part-sub">A short chain of dated headlines that altered supply and demand focus</div>
+    <p class="part-intro">Jan 5, 2024 reporting flagged Calgary's roughly 5,000-unit rental pipeline. Zonda's Q3-2024 survey then recorded townhouses at 56% in the GTHA. Late-2024 approvals and early-2025 coverage amplified the reallocation into 2025.</p>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="part-wrap">
+    <div class="pill">OUTCOME SQUEEZE</div>
+    <div class="part-title">The Cost/Outcome Squeeze: A Pause in Apartments Meets a Townhouse Surge</div>
+    <div class="part-sub">Why split sales and approvals are producing uneven supply outcomes in timing and type</div>
+  </div>
+  <div class="bullets">
+    <div class="data-eyebrow">SALES SHIFT, SUPPLY PRESSURE</div>
+    <ul>
+      <li><b>Apartment sales stalled while townhouses rose to a 56% share in Q3-2024.</b> The Zonda Q3-2024 figure documents a sectoral shift in transaction activity.</li><li><b>Ottawa's 75% surge in new housing activity concentrates starts in ground-oriented product.</b> Canada Newswire's Jan-21-2025 item reports the 75% increase and links it to townhouse-dominated starts.</li><li><b>Calgary's incoming ≈5,000 rental units will materially affect local rental flows.</b> CBC's Jan-5-2024 coverage cites the ≈5,000-unit pipeline as a notable upcoming volume of completions.</li><li><b>Approvals and developer sentiment are diverging in specific corridors.</b> The Nov-28-2024 Vancouver Sun story on an 80-storey Burnaby approval highlights concentrated large-scale permissions amid broader caution.</li><li><b>The combined headlines create timing mismatches between types and places of supply.</b> The trio of 56% (GTHA), 75% (Ottawa) and ≈5,000 (Calgary) shows product-mix reallocation that will finish in different windows across cities.</li>
+    </ul>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">GTHA transaction split: townhouses versus other product (Q3-2024)</div>
+    <div class="chart-caption">Zonda Urban Q3-2024 survey reported townhouse share; 'Other' shown as the remainder.</div>
+    
+    <svg viewBox="0 0 300 102" width="100%" height="102">
+<line x1="183.0" y1="4" x2="183.0" y2="86" stroke="#c9c4b8"/>
+<rect x="183.0" y="14" width="79.0" height="14" fill="#d4af37"/>
+<rect x="183.0" y="48" width="62.1" height="14" fill="#161513"/>
+<text x="70.0" y="24" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Townhouses</text>
+<text x="268.0" y="25" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+56%</text>
+<text x="70.0" y="58" text-anchor="end" font-family="Montserrat" font-size="8.5" fill="#6b6763">Other</text>
+<text x="251.1" y="59" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">+44%</text>
+<line x1="0" y1="86" x2="300" y2="86" stroke="#e3ded4"/>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Raw headline scale: Calgary pipeline versus Burnaby approval (different metrics)</div>
+    <div class="chart-caption">Presented as a side-by-side reference of two different headline figures reported in the press (units versus storeys).</div>
+    
+    <svg viewBox="0 0 500 170" width="100%" height="170">
+<rect x="10" y="20" width="220" height="90" rx="8" fill="#ffffff" stroke="#e3ded4"/>
+<text x="120.0" y="42" text-anchor="middle" font-family="Montserrat" font-size="9.5" letter-spacing="1" fill="#a19c94">Calgary pipeline</text>
+<text x="120.0" y="78" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="22" fill="#161513">≈5,000 units</text>
+<rect x="270" y="20" width="220" height="90" rx="8" fill="#161513"/>
+<text x="380.0" y="42" text-anchor="middle" font-family="Montserrat" font-size="9.5" letter-spacing="1" fill="#cfc9bc">Burnaby approval</text>
+<text x="380.0" y="78" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="22" fill="#e6c767">80 storeys</text>
+<text x="250.0" y="69.0" text-anchor="middle" font-family="Montserrat" font-size="16" fill="#a19c94">&#8594;</text>
+</svg>
+  </div>
+  <div class="verdict"><b>Different headline types are pulling supply in different directions.</b> The 56% townhouse share in the GTHA and Ottawa's 75% growth point to concentrated starts in ground-oriented product, while Calgary's ≈5,000-unit pipeline and Burnaby's 80-storey approval show large but place-specific supply signals that will complete on different schedules.</div>
+
+  <!-- SECTION 4 -->
+  <div class="part-wrap">
+    <div class="pill">WATCHLIST</div>
+    <div class="part-title">What Happens Next: Approvals, Starts and Completions Will Reveal Who Relents</div>
+    <div class="part-sub">Key milestones to track over the next 12-24 months that test whether volume or mix relieves local pressure</div>
+    <p class="part-intro">Expect the next 12-24 months to show whether Calgary's rental volume eases pressure or whether GTHA and Ottawa's townhouse tilt concentrates supply in specific corridors. Track starts, completions and where approvals continue to cluster.</p>
+  </div>
+  
+  <div class="table-wrap">
+    <div class="table-card">
+      <table>
+        <tr></tr>
+        
+        
+      </table>
+    </div>
+  </div>
+  
+  <div class="chart-card">
+    <div class="chart-title">Press milestones imply supply concentration in ground-related product and isolated large approvals into 2026</div>
+    <div class="chart-caption">Chronology of the key items cited in public reports; sequence highlights timing pressure for completions and approvals.</div>
+    
+    <svg viewBox="0 0 620 428" width="100%" height="428">
+<line x1="34.0" y1="20" x2="34.0" y2="404" stroke="#d4af37" stroke-width="2"/>
+<circle cx="34.0" cy="20" r="6" fill="#161513"/>
+<text x="58.0" y="14" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2024-01-05</text>
+<text x="58.0" y="33" font-family="Montserrat" font-size="11" fill="#6b6763">CBC flags ≈5,000 Calgary rental units expected</text>
+<circle cx="34.0" cy="84" r="6" fill="#161513"/>
+<text x="58.0" y="78" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2024-Q3</text>
+<text x="58.0" y="97" font-family="Montserrat" font-size="11" fill="#6b6763">Zonda Q3-2024 shows townhouses = 56% in GTHA</text>
+<circle cx="34.0" cy="148" r="6" fill="#161513"/>
+<text x="58.0" y="142" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2024-11-28</text>
+<text x="58.0" y="161" font-family="Montserrat" font-size="11" fill="#6b6763">Vancouver Sun reports Burnaby 80-storey approval</text>
+<circle cx="34.0" cy="212" r="6" fill="#161513"/>
+<text x="58.0" y="206" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2024-11-28</text>
+<text x="58.0" y="225" font-family="Montserrat" font-size="11" fill="#6b6763">PRWeb reports townhouse sales surpass condos in GTHA</text>
+<circle cx="34.0" cy="276" r="6" fill="#161513"/>
+<text x="58.0" y="270" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2025-01-21</text>
+<text x="58.0" y="289" font-family="Montserrat" font-size="11" fill="#6b6763">Canada Newswire: Ottawa new housing grows by 75%</text>
+<circle cx="34.0" cy="340" r="6" fill="#161513"/>
+<text x="58.0" y="334" font-family="Montserrat" font-weight="800" font-size="13" fill="#161513">2025-01-23</text>
+<text x="58.0" y="353" font-family="Montserrat" font-size="11" fill="#6b6763">Canada Newswire: GTHA townhouses best quarter as apartments stall</text>
+<circle cx="34.0" cy="404" r="7" fill="#d4af37"/>
+<text x="58.0" y="398" font-family="Montserrat" font-weight="800" font-size="13" fill="#d4af37">2025-08-12</text>
+<text x="58.0" y="417" font-family="Montserrat" font-size="11" fill="#6b6763">Globe and Mail: fewer Toronto condos being built than federal figures</text>
+<text x="58.0" y="431" font-family="Montserrat" font-size="11" fill="#6b6763">indicate</text>
+</svg>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="part-wrap">
+    <div class="pill">DEEP DIG</div>
+    <div class="part-title">How Volume and Share Paint Different Delivery Timelines</div>
+    <div class="part-sub">A focused look at the numeric signals that will drive approvals and delivery windows</div>
+    <p class="part-intro">These charts bring together the three clearest numeric signals in recent coverage: GTHA's 56% townhouse share, Ottawa's 75% new housing growth, and Calgary's ≈5,000-unit pipeline. They show how product-mix shifts and place-specific volume effects will shape approvals and completions timing.</p>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Headline magnitudes shown together for scale: Calgary units versus percentage shifts</div>
+    <div class="chart-caption">Calgary's unit pipeline is a raw volume figure while Ottawa and GTHA are percentage shifts; presented for scale context only.</div>
+    
+    <svg viewBox="0 0 620 152" width="100%" height="152">
+<text x="122.0" y="25" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Calgary (units)</text>
+<rect x="130.0" y="13" width="430.0" height="18" fill="#d4af37"/>
+<text x="568.0" y="26" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">5000</text>
+<text x="122.0" y="57" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Burnaby (storeys)</text>
+<rect x="130.0" y="45" width="6.9" height="18" fill="#8f8a80"/>
+<text x="144.9" y="58" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">80</text>
+<text x="122.0" y="89" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">Ottawa (%)</text>
+<rect x="130.0" y="77" width="6.5" height="18" fill="#8f8a80"/>
+<text x="144.4" y="90" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">75</text>
+<text x="122.0" y="121" text-anchor="end" font-family="Montserrat" font-size="11" fill="#6b6763">GTHA (%)</text>
+<rect x="130.0" y="109" width="4.8" height="18" fill="#8f8a80"/>
+<text x="142.8" y="122" font-family="Montserrat" font-weight="800" font-size="11" fill="#161513">56</text>
+</svg>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">GTHA townhouse share (56%) versus remaining transaction share (44%)</div>
+    <div class="chart-caption">Q3-2024 Zonda Urban survey headline compared to the implied remainder of transactions.</div>
+    <div class="legend"><span><i style="background:#161513;"></i>Share</span></div>
+    <svg viewBox="0 0 620 200" width="100%" height="200">
+<line x1="50.0" y1="166" x2="610" y2="166" stroke="#161513" stroke-width="1.5"/>
+<line x1="50.0" y1="24" x2="50.0" y2="166" stroke="#161513" stroke-width="1.5"/>
+<rect x="173.5" y="24.0" width="28.0" height="142.0" fill="#d4af37"/>
+<text x="187.5" y="18.0" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">56%</text>
+<text x="187.5" y="188" text-anchor="middle" font-family="Montserrat" font-size="10.5" fill="#6b6763">Townhouses</text>
+<rect x="448.5" y="54.4" width="28.0" height="111.6" fill="#d4af37"/>
+<text x="462.5" y="48.4" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">44%</text>
+<text x="462.5" y="188" text-anchor="middle" font-family="Montserrat" font-size="10.5" fill="#6b6763">Other</text>
+</svg>
+  </div>
+  <div class="verdict"><b>Volume and share tell different stories about relief and concentration.</b> Calgary's ≈5,000-unit headline is a volume signal that can materially alter rental flows, while GTHA's 56% townhouse share and Ottawa's 75% growth indicate a product-mix reallocation that changes where and when completions will relieve pressure.</div>
+
+  <hr class="div">
+
+  <!-- ANALYSIS -->
+  <div class="part-wrap" style="margin-top:0;">
+    <div class="pill">ANALYSIS</div>
+    <div class="part-sub" style="font-size:22px; color:var(--ink);">What This Means &mdash; By Who You Are</div>
+  </div>
+
+  <div class="segments" style="margin-top:22px;">
+    <div class="segment">
+      <div class="segment-title">BUYERS</div>
+      <ul>
+        <li><b>Shift search emphasis toward townhouses:</b> Q3-2024 data shows townhouses represented 56% of GTHA multi-family transactions, changing the available product composition in Toronto-area transactions.</li><li><b>Monitor Calgary delivery timing:</b> The press reports of roughly 5,000 new purpose-built rental units indicate a substantial influx that will affect regional rental stock over the next delivery window.</li><li><b>Anticipate clustered approvals:</b> Large approvals like the 80-storey Burnaby project demonstrate approvals can be concentrated geographically and will affect local delivery sequencing.</li>
+      </ul>
+    </div>
+    <div class="segment">
+      <div class="segment-title">SELLERS</div>
+      <ul>
+        <li><b>Price ground-oriented units to demand:</b> Ground-related product made up 56% of GTHA transactions in Q3-2024 and will influence comparative pricing for similar listings.</li><li><b>Highlight townhouse scarcity where relevant:</b> With townhouse transactions surpassing condos in the GTHA, listings for townhouses will face a different buyer set and capture dynamic.</li><li><b>Factor nearby rental completions into absorption timing:</b> Calgary's roughly 5,000-unit pipeline is a measurable upcoming supply factor to include when evaluating absorption timing and pricing.</li>
+      </ul>
+    </div>
+    <div class="segment">
+      <div class="segment-title">DEVELOPERS</div>
+      <ul>
+        <li><b>Consider more ground-oriented product where demand is clear:</b> The 56% townhouse transaction share in the GTHA and Ottawa's 75% growth document clear selling strength for ground-oriented product.</li><li><b>Sequence projects around delivery windows:</b> Large approvals such as Burnaby's 80-storey project coexist with ground-oriented starts, so phasing will affect absorption.</li><li><b>Model Calgary pipeline into phasing and capture estimates:</b> The reported ≈5,000 forthcoming rental units is a concrete figure to reflect in phasing and capture estimates for nearby projects.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <b>The verdict:</b> Press coverage shows a concentrated reallocation of activity: townhouses accounted for 56% of GTHA transactions in Q3-2024, Ottawa reported 75% new housing growth in early 2025, and Calgary has roughly 5,000 purpose-built rental units expected; these specific figures together signal product-mix and timing shifts that will produce uneven supply outcomes across cities. <i>Approvals and completions over the next 12-24 months will determine whether Calgary's volume eases local pressure or whether the GTHA and Ottawa tilt toward townhouses continues to concentrate supply and delivery timing in specific corridors.</i>
+  </div>
+
+  <!-- CONTACT & FOOTER (Static from Sample 1) -->
+  <div class="contact">
+    <div class="segment-title" style="margin-bottom:22px;">CONTACT US TO RECEIVE</div>
+    <div class="contact-list">
+      <ul>
+        <li><b>Free Property Assessment</b> &mdash; pricing opinion + strategy to maximize your value in this market</li>
+        <li><b>Free Financial Health Check Consultation</b> &mdash; a personalized session to map your next purchase, investment, or hold decision against current market conditions and plan your next move with clarity</li>
+        <li><b>Access to Off-Market Investment Deals</b> &mdash; vetted opportunities before they hit the public market</li>
+        <li><b>Monthly Market Update</b> &mdash; prices, inventory, rates, and what it means for your next move</li>
+      </ul>
+    </div>
+    <div class="contact-cta">
+      Email <a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a> or call/text <a href="tel:14165402113">416-540-2113</a> to get started.
+    </div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Sarah Jenkins</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Michael Chen</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:mchen@tritoncapitalinc.com">mchen@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="company">Triton Capital Inc.</div>
+      <div class="addr">10473 Islington Ave #204, Kleinburg ON L0J 1G0 &middot; Brokerage</div>
+      <div class="footer-badges">
+        <span class="footer-badge">40+ Years</span>
+        <span class="footer-badge">$4B+ Sold</span>
+        <span class="footer-badge">RE/MAX Diamond</span>
+        <span class="footer-badge">Chairman's Club</span>
+        <span class="footer-badge">Top 100 Canada</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">&copy; 2026 Triton Capital Inc., Brokerage. All rights reserved. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

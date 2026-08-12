@@ -1,0 +1,80 @@
+[
+  {
+    "field": "kpi_1_value",
+    "claim": "Count of 'Popular Canadian Markets' city links shown on the page",
+    "value": "31",
+    "unit": "items",
+    "period": "Page content as provided",
+    "source": "Royal LePage page content",
+    "source_passage": "Find Homes For Sale in These Popular Canadian Markets\n\n\u007f Barrie, ON\n\u007f Brantford, ON\n\u007f Calgary, AB\n\u007f Cambridge, ON\n\u007f Collingwood, ON\n\u007f Edmonton, AB\n\u007f Etobicoke, ON\n\u007f Gander, NL\n\u007f Gatineau, QC\n\u007f Grande Prairie, AB\n\u007f Kelowna, BC\n\u007f Kitchener, ON\n\u007f Langley, BC\n\u007f Laval, QC\n\u007f Medicine Hat, AB\n\u007f Mississauga, ON\n\u007f Moncton, NB\n\u007f Montreal, QC\n\u007f Nanaimo, BC\n\u007f Oakville, ON\n\u007f Ottawa, ON\n\u007f Quebec, QC\n\u007f Red Deer, AB\n\u007f Saskatoon, SK\n\u007f St. John\u007fs, NL\n\u007f Sudbury, ON\n\u007f Surrey, BC\n\u007f Toronto, ON\n\u007f Vancouver, BC\n\u007f Whitby, ON\n\u007f Winnipeg, MB",
+    "value_type": "calculated",
+    "formula": "Count the listed city entries under 'Find Homes For Sale in These Popular Canadian Markets'.",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_2_value",
+    "claim": "Count of provinces and territories linked in the 'Find a home in' footer line",
+    "value": "13",
+    "unit": "items",
+    "period": "Page content as provided",
+    "source": "Royal LePage footer content",
+    "source_passage": "Find a home in Ontario | Quebec | Alberta | British Columbia | Manitoba | Saskatchewan | New Brunswick | Newfoundland and Labrador | Northwest Territories | Nova Scotia | Prince Edward Island | Yukon | Nunavut",
+    "value_type": "calculated",
+    "formula": "Count the province/territory names separated by '|' in the 'Find a home in' footer line.",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_3_value",
+    "claim": "Number of Ontario city links present in the 'Popular Canadian Markets' list",
+    "value": "12",
+    "unit": "items",
+    "period": "Page content as provided",
+    "source": "Royal LePage 'Popular Canadian Markets' list",
+    "source_passage": "Barrie, ON\nBrantford, ON\nCambridge, ON\nCollingwood, ON\nEtobicoke, ON\nKitchener, ON\nMississauga, ON\nOakville, ON\nOttawa, ON\nSudbury, ON\nToronto, ON\nWhitby, ON",
+    "value_type": "calculated",
+    "formula": "Count entries in the popular city list with ', ON' suffix.",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_0",
+    "claim": "Count of top-level management sections listed on the page header",
+    "value": "6 sections",
+    "unit": "sections",
+    "period": "Page content as provided",
+    "source": "Royal LePage page management",
+    "source_passage": "*   [BUY]\n*   [SELL]\n*   [FIND AN AGENT]\n*   [INFO & ADVICE]\n*   [JOIN OUR TEAM]\n*   [ABOUT US]",
+    "value_type": "calculated",
+    "formula": "Count the primary header/bullet items shown in the page management.",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_1",
+    "claim": "Count of social channels explicitly listed in the footer",
+    "value": "4 links",
+    "unit": "links",
+    "period": "Page content as provided",
+    "source": "Royal LePage footer social links",
+    "source_passage": "*   [Facebook]\n*   [LinkedIn]\n*   [YouTube]\n*   [Instagram]",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_2",
+    "claim": "Count of mobile store badges present on the page",
+    "value": "2 stores",
+    "unit": "stores",
+    "period": "Page content as provided",
+    "source": "Royal LePage app badges",
+    "source_passage": "Explore the new Royal LePage\u0000ae App\n\nDownload on the App Store  Get it on Google Play",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  }
+]

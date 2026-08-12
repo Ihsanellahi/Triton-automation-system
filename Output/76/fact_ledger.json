@@ -1,0 +1,80 @@
+[
+  {
+    "field": "kpi_1_value",
+    "claim": "The site displays a hard free-reading cap",
+    "value": "20",
+    "unit": "articles",
+    "period": "August 2026",
+    "source": "Financial Post (page content snapshot)",
+    "source_passage": "You've reached the 20 article limit",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_2_value",
+    "claim": "The site advertises how many articles a user can save",
+    "value": "100",
+    "unit": "articles",
+    "period": "August 2026",
+    "source": "Financial Post (page content snapshot)",
+    "source_passage": "and save up to 100 articles!",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_3_value",
+    "claim": "Number of Top Stories enumerated on the page",
+    "value": "5",
+    "unit": "stories",
+    "period": "August 2026",
+    "source": "Financial Post (page content snapshot)",
+    "source_passage": "Top Stories\n\n1.   [![Image 1: The Wall Street Bull in the Financial District, home to the New York Stock Exchange, in Manhattan, New York City.](https://smartcdn.gprod.postmedia.digital/financialpost/wp-content/uploads/2026/08/no0807bullmarket.jpg?quality=90&strip=all&w=232&sig=Ch5U0acrsK7kGUnR3uXIyg)](https://financialpost.com/investing/stock-market-bull-case-just-got-stronger)You can save this article by registering for free [here](https://financialpost.com/register/). Or [sign-in](https://financialpost.com/sign-in/) if you have an account.  \n2.   [![Image 2: Oilsands](https://smartcdn.gprod.postmedia.digital/financialpost/wp-content/uploads/2026/08/oilsands-expansion-gs0810-2.jpg?quality=90&strip=all&w=232&sig=vcrJsQbts4YtquIFlAYPdA)](https://financialpost.com/commodities/energy/oil-gas/why-oilsands-majors-are-holding-back-on-expansion)You can save this article by registering for free [here](https://financialpost.com/register/). Or [sign-in](https://financialpost.com/sign-in/) if you have an account.  \n3.   [![Image 3: A drone photo taken on Aug. 5, 2025 shows China's research icebreaker Xuelong 2 breaking the ice to lead the way in the Arctic Ocean.](https://smartcdn.gprod.postmedia.digital/financialpost/wp-content/uploads/2026/08/0811-mg-china-arctic.png?quality=90&strip=all&w=232&sig=mdxj-UR1WUONnmNDfMLaoA)](https://financialpost.com/financial-times/china-bypasses-shipping-chokepoints-arctic-ice-silk-road)You can save this article by registering for free [here](https://financialpost.com/register/). Or [sign-in](https://financialpost.com/sign-in/) if you have an account.  \n4.   [![Image 4: Interest rate financial and mortgage rates concept. Hand putting wood cube block increasing on top with icon percentage symbol upward direction getty](https://smartcdn.gprod.postmedia.digital/financialpost/wp-content/uploads/2026/08/0808-mg-mortgage-rates.jpg?quality=90&strip=all&w=232&sig=5pJ8utD7xnscE_kC32J8yQ)](https://financialpost.com/real-estate/mortgages/window-for-cheap-mortgage-money-may-be-narrowing)You can save this article by registering for free [here](https://financialpost.com/register/). Or [sign-in](https://financialpost.com/sign-in/) if you have an account.  \n5.   [![Image 5: Real estate home for sale signage on Beach Boulevard in Hamilton, Ontario on Wednesday, July 8, 2026.](https://smartcdn.gprod.postmedia.digital/financialpost/wp-content/uploads/2026/08/0806-mg-home-for-sale-resize.jpg?quality=90&strip=all&w=232&sig=ADiZ-99IhouVD7F2rYfftw)](https://financialpost.com/real-estate/has-the-canadian-housing-market-hit-bottom)You can save this article by registering for free [here](https://financialpost.com/register/). Or [sign-in](https://financialpost.com/sign-in/) if you have an account.",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_0",
+    "claim": "HTTP status code shown where the article should be",
+    "value": "404",
+    "unit": "code",
+    "period": "August 2026",
+    "source": "Financial Post (page content snapshot)",
+    "source_passage": "## 404",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_1",
+    "claim": "Repetition of the site's free-article cap",
+    "value": "20",
+    "unit": "articles",
+    "period": "August 2026",
+    "source": "Financial Post (page content snapshot)",
+    "source_passage": "You've reached the 20 article limit",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_2",
+    "claim": "Repetition of the site's saved-article allowance",
+    "value": "100",
+    "unit": "articles",
+    "period": "August 2026",
+    "source": "Financial Post (page content snapshot)",
+    "source_passage": "and save up to 100 articles!",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  }
+]

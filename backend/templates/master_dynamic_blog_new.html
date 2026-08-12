@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triton Capital — Market Intelligence Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+  :root{
+    --ink:#161513;
+    --grey:#6b6763;
+    --grey-mid:#8f8a80;
+    --grey-light:#a19c94;
+    --grey-pale:#d7d2c5;
+    --hairline:#e3ded4;
+    --bg:#fbfaf8;
+    --card-bg:#ffffff;
+    --gold:#d4af37;
+    --gold-tint:#faf3dc;
+    --gold-light:#e6c767;
+    --radius:14px;
+    --radius-sm:8px;
+    --radius-pill:999px;
+    --shadow:0 2px 10px rgba(22,21,19,0.045);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#efece6;
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:50px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{ width:100%; max-width:680px; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(22,21,19,0.10); }
+
+  .topbar{ padding:26px 40px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--hairline); }
+  .wordmark{ font-size:11px; letter-spacing:4px; font-weight:600; color:var(--ink); }
+  .kicker-top{ font-size:10px; letter-spacing:2.5px; color:var(--grey-light); font-weight:500; text-align:right; line-height:1.4; }
+
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); }
+
+  .hero{ padding:40px 40px 30px; text-align:center; }
+  .h1{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:30px; line-height:1.28; color:var(--ink); margin-bottom:20px; }
+  .h1 .accent{ color:var(--gold); }
+  .intro{ color:var(--grey); font-size:14px; line-height:1.85; max-width:540px; margin:0 auto 22px; }
+  .meta{ font-size:10.5px; letter-spacing:1.2px; color:var(--grey-light); text-transform:uppercase; font-weight:600; }
+
+  .kpis{ display:flex; gap:10px; padding:26px 40px 6px; }
+  .kpi{ flex:1; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:16px 12px; text-align:center; box-shadow:var(--shadow); }
+  .kpi-label{ font-size:8.5px; letter-spacing:0.7px; color:var(--grey-light); font-weight:600; text-transform:uppercase; margin-bottom:10px; line-height:1.4; }
+  .kpi-value{ font-family:'Montserrat',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:6px; letter-spacing:-0.2px; }
+  .kpi-sub{ font-size:9px; color:var(--grey); line-height:1.4; }
+
+  .part-wrap{ padding:0 40px; margin-top:44px; text-align:center; }
+  .part-wrap .pill{ margin-bottom:16px; }
+  .part-title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:23px; line-height:1.3; color:var(--ink); margin-bottom:4px; }
+  .part-sub{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--gold); margin-bottom:18px; }
+  .part-intro{ font-size:13px; line-height:1.75; color:var(--grey); border-left:2px solid var(--gold); padding-left:16px; margin:0 auto 6px; max-width:520px; text-align:left; }
+
+  .data-eyebrow{ font-size:9.5px; letter-spacing:2px; font-weight:700; color:var(--gold); margin-bottom:14px; }
+
+  .bullets{ padding:24px 40px 0; }
+  .bullets ul{ list-style:none; }
+  .bullets li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:13px; }
+  .bullets li:last-child{ margin-bottom:0; }
+  .bullets li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .bullets li b{ color:var(--ink); font-weight:700; }
+
+  .chart-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 20px 16px; margin:24px 40px 0; box-shadow:var(--shadow); }
+  .chart-title{ font-size:11px; letter-spacing:0.3px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+  .chart-caption{ font-size:9.5px; color:var(--grey-light); margin-bottom:16px; }
+  .legend{ display:flex; gap:18px; font-size:9.5px; color:var(--grey); margin-bottom:10px; flex-wrap:wrap; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .stat-dark-row{ display:flex; gap:10px; padding:24px 40px 0; }
+  .stat-dark{ flex:1; background:var(--ink); border-radius:var(--radius-sm); padding:18px 14px; text-align:center; }
+  .stat-dark .val{ font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--gold-light); margin-bottom:6px; letter-spacing:-0.2px; }
+  .stat-dark .lbl{ font-size:9px; color:#cfc9bc; line-height:1.5; }
+
+  .callout{ margin:24px 40px 0; background:var(--gold-tint); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:18px 20px; font-size:12.5px; line-height:1.75; color:var(--grey); }
+  .callout b{ color:var(--ink); }
+
+  .verdict{ margin:28px 40px 0; background:var(--ink); border-radius:var(--radius); padding:22px 24px; color:#e8e4da; font-size:12.5px; line-height:1.7; }
+  .verdict b{ color:var(--gold-light); }
+  .verdict i{ color:#e8e4da; }
+
+  hr.div{ border:none; border-top:1px solid var(--hairline); margin:40px 40px; }
+
+  .segments{ padding:0 40px; display:flex; flex-direction:column; gap:14px; }
+  .segment{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:22px 22px; box-shadow:var(--shadow); }
+  .segment-title{ display:inline-flex; font-size:10.5px; letter-spacing:2.2px; font-weight:700; color:#ffffff; background:var(--ink); padding:7px 18px; border-radius:var(--radius-pill); margin-bottom:14px; }
+  .segment ul{ list-style:none; }
+  .segment li{ position:relative; padding-left:20px; font-size:13px; line-height:1.75; color:var(--grey); margin-bottom:12px; }
+  .segment li:last-child{ margin-bottom:0; }
+  .segment li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .segment li b{ color:var(--ink); font-weight:700; }
+
+  .table-wrap{ padding:24px 40px 0; }
+  .table-card{ background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+  table{ width:100%; border-collapse:collapse; text-align:left; font-size:12px; }
+  th{ background:var(--ink); color:#ffffff; font-weight:600; padding:14px 16px; font-size:10px; letter-spacing:1px; text-transform:uppercase; border-bottom:1px solid var(--hairline); }
+  td{ padding:12px 16px; color:var(--grey); border-bottom:1px solid var(--hairline); }
+  tr:last-child td{ border-bottom:none; }
+  tr:nth-child(even) td{ background:var(--bg); }
+  tr td:first-child{ font-weight:600; color:var(--ink); }
+  tr.total td{ background:var(--gold-tint); font-weight:700; color:var(--ink); }
+
+  .contact{ margin:38px 40px 0; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:30px 26px 24px; text-align:center; box-shadow:var(--shadow); }
+  .contact-list{ text-align:left; max-width:520px; margin:0 auto 22px; }
+  .contact-list ul{ list-style:none; }
+  .contact-list li{ position:relative; padding-left:20px; font-size:12.5px; line-height:1.7; color:var(--grey); margin-bottom:11px; }
+  .contact-list li:last-child{ margin-bottom:0; }
+  .contact-list li::before{ content:''; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .contact-list li b{ color:var(--ink); font-weight:700; }
+  .contact-cta{ padding-top:20px; border-top:1px solid var(--hairline); font-size:11px; color:var(--grey-light); }
+  .contact-cta a{ color:var(--ink); font-weight:700; text-decoration:none; border-bottom:1px solid var(--gold); }
+
+  .forward{ text-align:center; padding:30px 40px; color:var(--grey-light); font-size:11px; line-height:1.7; }
+  .forward b{ color:var(--grey); font-weight:700; }
+
+  .signatures{ display:flex; gap:12px; padding:0 40px; }
+  .sig{ flex:1; display:flex; flex-direction:column; align-items:center; background:var(--card-bg); border:1px solid var(--hairline); border-radius:var(--radius); padding:24px 10px 20px; font-size:11px; line-height:1.7; color:var(--grey); text-align:center; box-shadow:var(--shadow); }
+  .sig .name{ font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--ink); margin-bottom:8px; }
+  .sig .role{ color:var(--gold); font-size:8.5px; letter-spacing:1px; font-weight:700; line-height:1.5; margin-bottom:14px; min-height:22px; display:flex; align-items:center; }
+  .sig .contact-line{ margin-top:auto; padding-top:10px; border-top:1px solid var(--hairline); width:100%; font-size:9.5px; }
+  .sig a{ color:var(--grey); text-decoration:none; white-space:nowrap; font-size:9.5px; }
+
+  .footer{ padding:0; }
+  .footer-top{ padding:30px 40px 24px; text-align:center; border-top:1px solid var(--hairline); }
+  .footer-top .company{ font-family:'Cormorant Garamond',serif; color:var(--ink); font-size:17px; font-weight:600; margin-bottom:8px; }
+  .footer-top .addr{ color:var(--grey); font-size:10.5px; margin-bottom:14px; }
+  .footer-badges{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer-badge{ font-size:9px; letter-spacing:0.5px; font-weight:600; color:var(--gold); background:var(--gold-tint); padding:5px 12px; border-radius:var(--radius-pill); }
+  .footer-bottom{ background:var(--ink); padding:16px 40px; text-align:center; }
+  .footer-bottom .legal{ color:#a19c94; font-size:8.5px; line-height:1.7; max-width:460px; margin:0 auto; }
+  .footer-bottom .legal a{ color:#c9c4b8; text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="topbar">
+    <div class="wordmark">TRITON CAPITAL</div>
+    <div class="kicker-top">MARKET INTELLIGENCE REPORT<br>{{ data.report_date | upper }}</div>
+  </div>
+
+  <div class="hero">
+    <div class="h1">{{ data.hero_headline_before_accent }} <span class="accent">{{ data.hero_headline_accent }}</span> {{ data.hero_headline_after_accent }}</div>
+    <p class="intro">{{ data.hero_intro }}</p>
+    <div class="meta">{{ data.report_date }} &middot; Triton Capital Inc.</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-label">{{ data.kpi_1_label }}</div><div class="kpi-value">{{ data.kpi_1_value }}</div><div class="kpi-sub">{{ data.kpi_1_context }}</div></div>
+    <div class="kpi"><div class="kpi-label">{{ data.kpi_2_label }}</div><div class="kpi-value">{{ data.kpi_2_value }}</div><div class="kpi-sub">{{ data.kpi_2_context }}</div></div>
+    <div class="kpi"><div class="kpi-label">{{ data.kpi_3_label }}</div><div class="kpi-value">{{ data.kpi_3_value }}</div><div class="kpi-sub">{{ data.kpi_3_context }}</div></div>
+    {% if data.kpi_4_label %}
+    <div class="kpi"><div class="kpi-label">{{ data.kpi_4_label }}</div><div class="kpi-value">{{ data.kpi_4_value }}</div><div class="kpi-sub">{{ data.kpi_4_context }}</div></div>
+    {% endif %}
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="part-wrap">
+    <div class="pill">{{ data.section_1_pill }}</div>
+    <div class="part-title">{{ data.section_1_title }}</div>
+  </div>
+  <div class="bullets">
+    <div class="data-eyebrow">{{ data.section_1_eyebrow }}</div>
+    <ul>
+      {% for bullet in data.section_1_bullets %}<li>{{ bullet | safe }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% if data.section_1_dark_stats %}
+  <div class="stat-dark-row">
+    {% for stat in data.section_1_dark_stats %}
+    <div class="stat-dark"><div class="val">{{ stat.val }}</div><div class="lbl">{{ stat.lbl }}</div></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <div class="chart-card">
+    <div class="chart-title">{{ data.section_1_chart_1.title }}</div>
+    <div class="chart-caption">{{ data.section_1_chart_1.caption }}</div>
+    {% if data.section_1_chart_1.legend %}<div class="legend">{% for l in data.section_1_chart_1.legend %}<span><i style="background:{{ l.color }};"></i>{{ l.label }}</span>{% endfor %}</div>{% endif %}
+    {{ data.section_1_chart_1.svg_html | safe }}
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">{{ data.section_1_chart_2.title }}</div>
+    <div class="chart-caption">{{ data.section_1_chart_2.caption }}</div>
+    {% if data.section_1_chart_2.legend %}<div class="legend">{% for l in data.section_1_chart_2.legend %}<span><i style="background:{{ l.color }};"></i>{{ l.label }}</span>{% endfor %}</div>{% endif %}
+    {{ data.section_1_chart_2.svg_html | safe }}
+  </div>
+  <div class="verdict">{{ data.section_1_callout | safe }}</div>
+
+  <!-- SECTION 2 -->
+  <div class="part-wrap">
+    <div class="pill">{{ data.section_2_pill }}</div>
+    <div class="part-title">{{ data.section_2_title }}</div>
+    <div class="part-sub">{{ data.section_2_subtitle }}</div>
+    <p class="part-intro">{{ data.section_2_intro }}</p>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="part-wrap">
+    <div class="pill">{{ data.section_3_pill }}</div>
+    <div class="part-title">{{ data.section_3_title }}</div>
+    <div class="part-sub">{{ data.section_3_subtitle }}</div>
+  </div>
+  <div class="bullets">
+    <div class="data-eyebrow">{{ data.section_3_eyebrow }}</div>
+    <ul>
+      {% for bullet in data.section_3_bullets %}<li>{{ bullet | safe }}</li>{% endfor %}
+    </ul>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">{{ data.section_3_chart_pair_1.title }}</div>
+    <div class="chart-caption">{{ data.section_3_chart_pair_1.caption }}</div>
+    {% if data.section_3_chart_pair_1.legend %}<div class="legend">{% for l in data.section_3_chart_pair_1.legend %}<span><i style="background:{{ l.color }};"></i>{{ l.label }}</span>{% endfor %}</div>{% endif %}
+    {{ data.section_3_chart_pair_1.svg_html | safe }}
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">{{ data.section_3_chart_pair_2.title }}</div>
+    <div class="chart-caption">{{ data.section_3_chart_pair_2.caption }}</div>
+    {% if data.section_3_chart_pair_2.legend %}<div class="legend">{% for l in data.section_3_chart_pair_2.legend %}<span><i style="background:{{ l.color }};"></i>{{ l.label }}</span>{% endfor %}</div>{% endif %}
+    {{ data.section_3_chart_pair_2.svg_html | safe }}
+  </div>
+  <div class="verdict">{{ data.section_3_callout | safe }}</div>
+
+  <!-- SECTION 4 -->
+  <div class="part-wrap">
+    <div class="pill">{{ data.section_4_pill }}</div>
+    <div class="part-title">{{ data.section_4_title }}</div>
+    <div class="part-sub">{{ data.section_4_subtitle }}</div>
+    <p class="part-intro">{{ data.section_4_intro }}</p>
+  </div>
+  {% if data.section_4_table %}
+  <div class="table-wrap">
+    <div class="table-card">
+      <table>
+        <tr>{% for h in data.section_4_table.headers %}<th>{{ h }}</th>{% endfor %}</tr>
+        {% for row in data.section_4_table.rows %}
+        <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+        {% endfor %}
+        {% if data.section_4_table.total_row %}
+        <tr class="total">
+            <td colspan="{{ data.section_4_table.headers|length - data.section_4_table.total_row|length + 1 }}">{{ data.section_4_table.total_row[0] }}</td>
+            {% for cell in data.section_4_table.total_row[1:] %}
+            <td>{{ cell }}</td>
+            {% endfor %}
+        </tr>
+        {% endif %}
+      </table>
+    </div>
+  </div>
+  {% endif %}
+  <div class="chart-card">
+    <div class="chart-title">{{ data.section_4_chart.title }}</div>
+    <div class="chart-caption">{{ data.section_4_chart.caption }}</div>
+    {% if data.section_4_chart.legend %}<div class="legend">{% for l in data.section_4_chart.legend %}<span><i style="background:{{ l.color }};"></i>{{ l.label }}</span>{% endfor %}</div>{% endif %}
+    {{ data.section_4_chart.svg_html | safe }}
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="part-wrap">
+    <div class="pill">{{ data.section_5_pill }}</div>
+    <div class="part-title">{{ data.section_5_title }}</div>
+    <div class="part-sub">{{ data.section_5_subtitle }}</div>
+    <p class="part-intro">{{ data.section_5_intro }}</p>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">{{ data.section_5_chart_1.title }}</div>
+    <div class="chart-caption">{{ data.section_5_chart_1.caption }}</div>
+    {% if data.section_5_chart_1.legend %}<div class="legend">{% for l in data.section_5_chart_1.legend %}<span><i style="background:{{ l.color }};"></i>{{ l.label }}</span>{% endfor %}</div>{% endif %}
+    {{ data.section_5_chart_1.svg_html | safe }}
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">{{ data.section_5_chart_2.title }}</div>
+    <div class="chart-caption">{{ data.section_5_chart_2.caption }}</div>
+    {% if data.section_5_chart_2.legend %}<div class="legend">{% for l in data.section_5_chart_2.legend %}<span><i style="background:{{ l.color }};"></i>{{ l.label }}</span>{% endfor %}</div>{% endif %}
+    {{ data.section_5_chart_2.svg_html | safe }}
+  </div>
+  <div class="verdict">{{ data.section_5_callout | safe }}</div>
+
+  <hr class="div">
+
+  <!-- ANALYSIS -->
+  <div class="part-wrap" style="margin-top:0;">
+    <div class="pill">ANALYSIS</div>
+    <div class="part-sub" style="font-size:22px; color:var(--ink);">What This Means &mdash; By Who You Are</div>
+  </div>
+
+  <div class="segments" style="margin-top:22px;">
+    <div class="segment">
+      <div class="segment-title">BUYERS</div>
+      <ul>
+        {% for b in data.buyer_recommendations %}<li>{{ b | safe }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="segment">
+      <div class="segment-title">SELLERS</div>
+      <ul>
+        {% for b in data.seller_recommendations %}<li>{{ b | safe }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="segment">
+      <div class="segment-title">DEVELOPERS</div>
+      <ul>
+        {% for b in data.developer_recommendations %}<li>{{ b | safe }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <b>The verdict:</b> {{ data.bottom_line }} <i>{{ data.closing_implication }}</i>
+  </div>
+
+  <!-- CONTACT & FOOTER (Static from Sample 1) -->
+  <div class="contact">
+    <div class="segment-title" style="margin-bottom:22px;">CONTACT US TO RECEIVE</div>
+    <div class="contact-list">
+      <ul>
+        <li><b>Free Property Assessment</b> &mdash; pricing opinion + strategy to maximize your value in this market</li>
+        <li><b>Free Financial Health Check Consultation</b> &mdash; a personalized session to map your next purchase, investment, or hold decision against current market conditions and plan your next move with clarity</li>
+        <li><b>Access to Off-Market Investment Deals</b> &mdash; vetted opportunities before they hit the public market</li>
+        <li><b>Monthly Market Update</b> &mdash; prices, inventory, rates, and what it means for your next move</li>
+      </ul>
+    </div>
+    <div class="contact-cta">
+      Email <a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a> or call/text <a href="tel:14165402113">416-540-2113</a> to get started.
+    </div>
+  </div>
+
+  <div class="forward">
+    <b>Know someone who'd find this useful?</b><br>
+    Feel free to forward this to a friend, family member, or colleague watching the market.
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div class="name">Sarah Jenkins</div>
+      <div class="role">BROKER OF RECORD</div>
+      <div class="contact-line">+1 (416) 540-2113<br><a href="mailto:sales@tritoncapitalinc.com">sales@tritoncapitalinc.com</a></div>
+    </div>
+    <div class="sig">
+      <div class="name">Michael Chen</div>
+      <div class="role">SALES REPRESENTATIVE<br>B.ARCH | CET</div>
+      <div class="contact-line">+1 (647) 540-3325<br><a href="mailto:mchen@tritoncapitalinc.com">mchen@tritoncapitalinc.com</a></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <div class="company">Triton Capital Inc.</div>
+      <div class="addr">10473 Islington Ave #204, Kleinburg ON L0J 1G0 &middot; Brokerage</div>
+      <div class="footer-badges">
+        <span class="footer-badge">40+ Years</span>
+        <span class="footer-badge">$4B+ Sold</span>
+        <span class="footer-badge">RE/MAX Diamond</span>
+        <span class="footer-badge">Chairman's Club</span>
+        <span class="footer-badge">Top 100 Canada</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">&copy; 2026 Triton Capital Inc., Brokerage. All rights reserved. Not intended to solicit individuals currently under contract with another brokerage. <a href="#">Unsubscribe</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

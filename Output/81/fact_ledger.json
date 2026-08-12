@@ -1,0 +1,80 @@
+[
+  {
+    "field": "kpi_1_value",
+    "claim": "Count of city links presented on the page's 'Popular Canadian Markets' list",
+    "value": "31",
+    "unit": "links",
+    "period": "Page content (as crawled)",
+    "source": "Royal LePage page content",
+    "source_passage": "Find Homes For Sale in These Popular Canadian Markets\n\n\u007f Barrie, ON\n\u007f Brantford, ON\n\u007f Calgary, AB\n\u007f Cambridge, ON\n\u007f Collingwood, ON\n\u007f Edmonton, AB\n\u007f Etobicoke, ON\n\u007f Gander, NL\n\u007f Gatineau, QC\n\u007f Grande Prairie, AB\n\u007f Kelowna, BC\n\u007f Kitchener, ON\n\u007f Langley, BC\n\u007f Laval, QC\n\u007f Medicine Hat, AB\n\u007f Mississauga, ON\n\u007f Moncton, NB\n\u007f Montreal, QC\n\u007f Nanaimo, BC\n\u007f Oakville, ON\n\u007f Ottawa, ON\n\u007f Quebec, QC\n\u007f Red Deer, AB\n\u007f Saskatoon, SK\n\u007f St. John\u0019s, NL\n\u007f Sudbury, ON\n\u007f Surrey, BC\n\u007f Toronto, ON\n\u007f Vancouver, BC\n\u007f Whitby, ON\n\u007f Winnipeg, MB",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_2_value",
+    "claim": "Count of provinces and territories linked in the footer",
+    "value": "13",
+    "unit": "regions",
+    "period": "Page footer (as crawled)",
+    "source": "Royal LePage page footer",
+    "source_passage": "Find a home in Ontario | Quebec | Alberta | British Columbia | Manitoba | Saskatchewan | New Brunswick | Newfoundland and Labrador | Northwest Territories | Nova Scotia | Prince Edward Island | Yukon | Nunavut",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_3_value",
+    "claim": "Count of alternate 'head back' links presented on the error page",
+    "value": "10",
+    "unit": "items",
+    "period": "Error page content",
+    "source": "Royal LePage error page content",
+    "source_passage": "You can head back to our homepage or try one of the pages below:\n\n\u007f Search for a Property\n\u007f Carriage Trade Luxury Properties\n\u007f Find Real Estate Agents or Offices\n\u007f Advice on Buying or Selling your Home\n\u007f Media Room\n\u007f Reports and Surveys\n\u007f Join our Team\n\u007f About Us\n\u007f Contact Us",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_0",
+    "claim": "Count of alternate 'head back' links presented on the error page",
+    "value": "10",
+    "unit": "items",
+    "period": "Error page content",
+    "source": "Royal LePage error page content",
+    "source_passage": "You can head back to our homepage or try one of the pages below:\n\n\u007f Search for a Property\n\u007f Carriage Trade Luxury Properties\n\u007f Find Real Estate Agents or Offices\n\u007f Advice on Buying or Selling your Home\n\u007f Media Room\n\u007f Reports and Surveys\n\u007f Join our Team\n\u007f About Us\n\u007f Contact Us",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_1",
+    "claim": "Count of distinct tools listed under the BUY menu",
+    "value": "5",
+    "unit": "items",
+    "period": "BUY menu content",
+    "source": "Royal LePage site menu",
+    "source_passage": "BUY\n\n\u007f School Search\n\u007f Travel TIme Search\n\u007f Lifestyle Search\n\u007f INCOME PROPERTY SEARCH\n\u007f Rent-To-Own",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_2",
+    "claim": "Count of login-related quick links shown under LOGIN",
+    "value": "6",
+    "unit": "items",
+    "period": "Login menu content",
+    "source": "Royal LePage login area",
+    "source_passage": "LOGIN\n\n\u007f Saved Listings\n\u007f Recently Viewed\n\u007f Saved Searches\n\u007f Recent Searches\n\u007f My Profile\n\u007f Log Out",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "field": "kpi_1_value",
+    "claim": "Count of city pages listed under the 'Find Homes For Sale in These Popular Canadian Markets' list.",
+    "value": "31",
+    "unit": "cities",
+    "period": "page content (as captured)",
+    "source": "Royal LePage site page content",
+    "source_passage": "Find Homes For Sale in These Popular Canadian Markets\n\n*   [Barrie, ON] ... [Winnipeg, MB](https://www.royallepage.ca/en/mb/winnipeg/properties/)",
+    "value_type": "calculated",
+    "formula": "Count the bullet items listed under 'Find Homes For Sale in These Popular Canadian Markets'.",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_2_value",
+    "claim": "Number of Ontario cities appearing inside the 'Popular Canadian Markets' list.",
+    "value": "12",
+    "unit": "cities",
+    "period": "page content (as captured)",
+    "source": "Royal LePage site page content",
+    "source_passage": "From the list above: Barrie, Brantford, Cambridge, Collingwood, Etobicoke, Kitchener, Mississauga, Oakville, Ottawa, Sudbury, Toronto, Whitby",
+    "value_type": "calculated",
+    "formula": "Count the listed city items in the popular-cities list annotated as Ontario.",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_3_value",
+    "claim": "Count of provinces and territories enumerated in the site footer.",
+    "value": "13",
+    "unit": "provinces/territories",
+    "period": "page content (as captured)",
+    "source": "Royal LePage site page content",
+    "source_passage": "Find a home inOntario | Quebec | Alberta | British Columbia | Manitoba | Saskatchewan | New Brunswick | Newfoundland and Labrador | Northwest Territories | Nova Scotia | Prince Edward Island | Yukon | Nunavut",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_0",
+    "claim": "Total featured city pages counted in the popular list.",
+    "value": "31",
+    "unit": "cities",
+    "period": "page content (as captured)",
+    "source": "Royal LePage site page content",
+    "source_passage": "Find Homes For Sale in These Popular Canadian Markets (followed by the 31 city bullet list)",
+    "value_type": "calculated",
+    "formula": "Count of bullet items under the 'Popular Canadian Markets' section.",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_1",
+    "claim": "Number of those featured cities located in Ontario.",
+    "value": "12",
+    "unit": "cities",
+    "period": "page content (as captured)",
+    "source": "Royal LePage site page content",
+    "source_passage": "Ontario entries in the popular-city list include Barrie, Brantford, Cambridge, Collingwood, Etobicoke, Kitchener, Mississauga, Oakville, Ottawa, Sudbury, Toronto, Whitby",
+    "value_type": "calculated",
+    "formula": "Count of cities in the popular-city list marked as Ontario.",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_2",
+    "claim": "Count of provinces and territories named in the footer index.",
+    "value": "13",
+    "unit": "provinces/territories",
+    "period": "page content (as captured)",
+    "source": "Royal LePage site page content",
+    "source_passage": "Find a home inOntario | Quebec | Alberta | British Columbia | Manitoba | Saskatchewan | New Brunswick | Newfoundland and Labrador | Northwest Territories | Nova Scotia | Prince Edward Island | Yukon | Nunavut",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  }
+]

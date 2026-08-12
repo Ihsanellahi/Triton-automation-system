@@ -1,0 +1,80 @@
+[
+  {
+    "field": "kpi_1_value",
+    "claim": "Page header date displayed on the page",
+    "value": "12th August 2026",
+    "unit": "date",
+    "period": "12 August 2026",
+    "source": "iDEALtoronto page content",
+    "source_passage": "12th August 2026 Wednesday!",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_2_value",
+    "claim": "OTP length required by the verification form",
+    "value": "6 digits",
+    "unit": "digits",
+    "period": "page content (current)",
+    "source": "iDEALtoronto page content",
+    "source_passage": "Please enter the 6-digit OTP sent to your email.",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "kpi_3_value",
+    "claim": "OTP verification countdown displayed on the page",
+    "value": "05:00",
+    "unit": "minutes:seconds",
+    "period": "page content (current)",
+    "source": "iDEALtoronto page content",
+    "source_passage": "Time remaining: 05:00",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_0",
+    "claim": "Count of image file paths on the page containing '2017'",
+    "value": "3 files",
+    "unit": "files",
+    "period": "page content (current)",
+    "source": "iDEALtoronto page content",
+    "source_passage": "[![Image 1: iDEALtoronto Logo](https://idealtorontocondos.com/wp-content/uploads/2017/10/iDEALtorontoLogo.png)] ...\n![Image 7: children's miracle hospitals](https://idealtorontocondos.com/wp-content/uploads/2017/09/REMAX_childrensMiracle.png)\n[![Image 8: iDEALtoronto Logo](https://idealtorontocondos.com/wp-content/uploads/2017/10/iDEALtorontoLogo.png)]",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_1",
+    "claim": "Count of image file paths on the page containing '2018'",
+    "value": "3 files",
+    "unit": "files",
+    "period": "page content (current)",
+    "source": "iDEALtoronto page content",
+    "source_passage": "![Image 3: Remax condos plus logo](https://idealtorontocondos.com/wp-content/uploads/2018/10/REMAX-CONDOS-LOGO-White.png) ... ![Image 4: chairmans Team Logo white](https://idealtorontocondos.com/wp-content/uploads/2018/10/Chairmans-TEAM-logo.png) ![Image 5: remax logo hall of fame](https://idealtorontocondos.com/wp-content/uploads/2018/10/Hall-of-Fame-remax-logo.png)",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "field": "section_1_dark_stats_2",
+    "claim": "Count of image file paths on the page containing '2021'",
+    "value": "1 file",
+    "unit": "files",
+    "period": "page content (current)",
+    "source": "iDEALtoronto page content",
+    "source_passage": "![Image 6: remax logo hall of fame](https://idealtorontocondos.com/wp-content/uploads/2021/01/REMAX-lifetime-achievement-logo-png.png)",
+    "value_type": "reported",
+    "formula": "",
+    "confidence": "high",
+    "status": "approved"
+  }
+]
