@@ -58,7 +58,7 @@ HEADLINE_CONNECTOR_WORDS = {
 VALID_CHART_TYPES = {
     "chart_donut", "chart_line", "chart_bar", "chart_bar_horizontal", "chart_bar_ranked",
     "chart_comparison", "chart_comparison_horizontal", "chart_timeline",
-    "chart_before_after", "chart_composition", "chart_scatter",
+    "chart_before_after", "chart_composition",
 }
 
 # Chart types that draw every value on ONE shared scale, so a scale-mismatch or
@@ -89,7 +89,6 @@ CHART_TYPE_REQUIREMENTS = {
         ("after_label", "value"), ("after_value", "value"),
     ],
     "chart_composition": [("segments", "list")],
-    "chart_scatter": [("points", "list")],
 }
 
 # Client feedback: the vertical timeline needs full-width space and must never be
@@ -385,7 +384,11 @@ def _validate_chart(field_name: str, chart: dict, errors: list):
         errors.append(f"'{field_name}' is missing or not an object")
         return
     chart_type = chart.get("type")
-    if chart_type not in VALID_CHART_TYPES:
+    if chart_type in ("chart_scatter", "scatter"):
+        errors.append(
+            f"'{field_name}' uses forbidden scatter graph type '{chart_type}' - scatter graphs are strictly forbidden. Use chart_bar_ranked, chart_comparison, or chart_line instead."
+        )
+    elif chart_type not in VALID_CHART_TYPES:
         errors.append(
             f"'{field_name}.type' must be one of {sorted(VALID_CHART_TYPES)}, got: {chart_type!r}"
         )

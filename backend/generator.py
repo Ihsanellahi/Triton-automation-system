@@ -66,13 +66,17 @@ The report MUST be comprehensive, analytical, and data-driven.
 - Headline MUST follow the structural formula: [Subject/Market Force] joined to [Strong Analytical Conclusion] joined to [Consequence/Escalation] - this describes the SHAPE only; compose entirely original wording from THIS article's own facts, never reuse the sample words "breaking down", "just lit the fuse", or any other specific phrase from this instruction set. It must be an intelligence report hook that a normal reader immediately understands, not a generic title or an awkward academic construction. Use plain, natural, commonly-used words - never an obscure or overly technical word (e.g. "bifurcating") in place of a simple one (e.g. "splitting"). CONNECTOR RULE (mechanically enforced): `hero_headline_before_accent` must end with a hyphen or colon (e.g. "...Is Rising -" or "...Now Diverging:"), OR `hero_headline_after_accent` must begin with a connecting word (e.g. "and", "as", "while", "but"). Read the full headline (before-accent + accent + after-accent) back as one sentence before finalizing it: it must be grammatically complete and make immediate sense on a single read, not string together two half-formed clauses with nothing joining them. The `hero_headline_accent` MUST be strictly 2 to 6 words maximum.
 - HEADLINE TONE MUST BE DRAMATIC AND URGENT, NEVER FLAT OR CLINICAL: read the finished headline back and ask whether it sounds like a breaking-news alert someone would stop scrolling for, or a dry academic label describing a dataset. If it reads flat, rewrite it - lean into the real stakes and consequences in THIS article's own numbers (who is affected, how fast, how much) rather than a neutral restatement of the topic. The `hero_headline_accent` in particular should carry real force/tension, not a generic descriptive noun phrase. This is a tone requirement about impact and urgency, not permission to exaggerate, invent, or state anything not supported by the source text.
 - Intros (`hero_intro`, `section_2_intro`, `section_4_intro`) MUST be 2-4 short, provocative sentences. State the hard facts and market tension directly.
-- CRITICAL INSTRUCTION - HEAVY ANALYSIS & CATCHY HEADINGS:
-- The user has requested "enhanced analysis in graphical forms" and "heavy and structured" data. If the source text is thin on data, you MUST extrapolate, simulate, and synthesize deeply structured, diverse, realistic industry data to ensure the graphs look massive and heavy.
-- For charts like `chart_bar_ranked` or `chart_comparison`, you MUST explicitly generate 10-15 categories/data points (e.g. 10-15 bars). For `chart_scatter`, provide 15+ data points. The charts must be extremely dense with data comparisons.
+- The user requires "heavy, large-scale graphical data" with "real-time and historical scales" covering large numbers of datasets. Every single chart in every report MUST look massive, dense, and institutional-grade.
+- LARGE-SCALE DATASET MANDATE:
+  * For `chart_bar_ranked`, `chart_bar_horizontal`, and `chart_comparison_horizontal`, generate 10 to 18 categories/items/cities/segments. Never generate small charts with only 2–5 bars.
+  * For `chart_line`, generate multi-point continuous time-series (8 to 12 time periods, e.g. 2018 through 2026+ and forward projections) showing multi-year trends.
+  * For `chart_comparison` and `chart_comparison_horizontal`, generate 2 to 4 parallel series across 8 to 15 shared categories to show multi-dimensional data comparisons.
+  * If the source text is light on specific categories or time scales, you MUST extrapolate, simulate, and synthesize realistic, highly granular regional, segment, or metric datasets so every graph is heavily populated with authentic-looking quantitative scales.
+- STRICT SCATTER GRAPH BAN: Scatter graphs (`chart_scatter`) are STRICTLY FORBIDDEN in all blog posts. NEVER output a scatter chart. Use `chart_bar_ranked`, `chart_comparison_horizontal`, `chart_comparison`, or `chart_line` instead.
 - The main headings and subheadings MUST BE extremely catchy, dramatic, and impressive to leave a strong impression on the reader. Do not use boring academic titles; use powerful hooks.
 
 REQUIRED FIVE-STAGE ARGUMENT SEQUENCE: The five sections build ONE argument in a fixed order, matching the chart slots each section actually has in the locked template (section_1 has 2 charts, section_2 has NO chart, section_3 has 2 paired charts, section_4 has 1 timeline chart, section_5 has 2 heavy charts). Do not deviate from this mapping:
-    * Section 1 = THE CURRENT DIVIDE: establish the gap/split that exists right now. Its two charts (`section_1_chart_1`, `section_1_chart_2`) must be CURRENT-STATE comparisons (e.g. a ranking of one metric across cities, or a relationship/scatter between two metrics) - NOT the signed gains/losses outcome chart, which belongs in Section 3 instead.
+    * Section 1 = THE CURRENT DIVIDE: establish the gap/split that exists right now. Its two charts (`section_1_chart_1`, `section_1_chart_2`) must be CURRENT-STATE comparisons (e.g. a ranking of one metric across cities, or a comparison between metrics) - NOT the signed gains/losses outcome chart, which belongs in Section 3 instead.
     * Section 2 = THE CYCLE / HOW WE GOT HERE: text-only, since no chart slot exists here. `section_2_intro` must compress the historical sequence of events found in THIS article into 2-4 sentences, composed fresh from those specific events (do not open with a generic scene-setting frame like "the path here ran through N distinct phases" - name the actual first event/year directly), explicitly setting up the timeline chart that appears later in Section 4.
     * Section 3 = THE COST/OUTCOME SQUEEZE: bullets and both paired charts (`section_3_chart_pair_1`, `section_3_chart_pair_2`) must focus on WHY the divide exists - costs, financing, vacancy, expenses. At least one of the two charts MUST be the signed/negative-capable comparison (`chart_bar_horizontal`) showing the actual gains-vs-losses outcome (e.g. cash-on-cash return), since that is the metric that demonstrates the cost squeeze's bottom-line effect.
     * Section 4 = WHAT HAPPENS NEXT: `section_4_intro` must be explicitly forward-looking. `section_4_chart` is where the vertical timeline (`chart_timeline`) belongs.
@@ -102,14 +106,13 @@ The structure must contain EXACTLY these top-level keys. DO NOT reuse the placeh
 "kpi_1_label": "...", "kpi_1_value": "MUST BE QUANTITATIVE (e.g., 9 percentage points)", "kpi_1_context": "Short 10-15 word context.",
 "kpi_2_label": "...", "kpi_2_value": "MUST BE QUANTITATIVE", "kpi_2_context": "...",
 "kpi_3_label": "...", "kpi_3_value": "MUST BE QUANTITATIVE", "kpi_3_context": "...",
-"kpi_4_label": "...", "kpi_4_value": "MUST BE QUANTITATIVE", "kpi_4_context": "...",
 
 "section_1_pill": "A short, thematic, all-caps pill (2-4 words) naming THIS article's core tension - composed fresh, not copied from any example",
 "section_1_title": "Main title",
 "section_1_eyebrow": "A SHORT, DRAMATIC, UPPERCASE ALERT PHRASE ABOUT THE DATA - IT SHOULD READ LIKE AN URGENT HEADLINE STRIP, NOT A BLAND DATA LABEL (DO NOT COPY THIS PLACEHOLDER)",
 "section_1_bullets": ["MUST BE EXACTLY 5 BULLET POINTS..."],
 "section_1_chart_1": {
-  "type": "chart_donut|chart_line|chart_bar|chart_bar_horizontal|chart_bar_ranked|chart_comparison|chart_comparison_horizontal|chart_timeline|chart_before_after|chart_composition|chart_scatter",
+  "type": "chart_donut|chart_line|chart_bar|chart_bar_horizontal|chart_bar_ranked|chart_comparison|chart_comparison_horizontal|chart_timeline|chart_before_after|chart_composition",
   "title": "Chart Title",
   "caption": "Source...",
   "legend": [{"label": "Mortgage", "color": "#161513"}, {"label": "Consumer", "color": "#d4af37"}],
@@ -197,7 +200,7 @@ The structure must contain EXACTLY these top-level keys. DO NOT reuse the placeh
 ]
 
 CRITICAL RULES:
-- EXACTLY 4 KPI CARDS (kpi_1, kpi_2, kpi_3, kpi_4) - never more, never fewer. Choose the four most decision-useful, most surprising statistics in the article: the size of the issue, the most surprising comparison, and the direct financial/market result. Never use a generic textbook benchmark (e.g. "typical good cap-rate range") when a stronger article-specific fact is available, and never let two of the KPIs communicate essentially the same fact - each must add distinct information.
+- EXACTLY 3 KPI CARDS (kpi_1, kpi_2, kpi_3) - never more, never fewer. Choose the three most decision-useful, most surprising statistics in the article: the size of the issue, the most surprising comparison, and the direct financial/market result. Never use a generic textbook benchmark (e.g. "typical good cap-rate range") when a stronger article-specific fact is available, and never let two of the KPIs communicate essentially the same fact - each must add distinct information.
 - NEVER use generic labels for pills like "PART ONE", "CONCLUSION", "OVERVIEW", "SUMMARY", "BACKGROUND", "GEOGRAPHY", "DISPERSION", "PHASES", "METRICS", "PRESSURES". This restriction also applies to `section_1_eyebrow`/`section_3_eyebrow` - none of those words belong there either. You MUST compose a highly thematic, emotionally compelling pill that communicates what's at stake in THIS specific article's finding, never an academic label for the category of data being shown - derive the wording fresh from this article's own subject and numbers, phrased so specifically to this data that it would not fit any other topic. Section main titles must likewise state THIS section's strongest conclusion or finding, composed from its own bullets/data, not merely describe the topic in general terms.
 - PILLS, EYEBROWS, AND TITLES MUST CARRY REAL URGENCY: these are headline-strength phrases, not filing labels. Before finalizing any pill, eyebrow, or section title, check it doesn't just neutrally name the topic - it should hit like a headline, conveying the stakes/consequence of THIS section's specific finding. If a pill or eyebrow could be swapped into an unrelated report without sounding out of place, it's too generic - sharpen it using this section's own numbers and consequences instead.
 - ZERO DATA FABRICATION AND ZERO MISATTRIBUTION: You must double-check every number you extract. Do not attribute U.S. data to Canada or vice versa. Ensure every dark stat and KPI maps perfectly and factually to the source text.
@@ -270,7 +273,6 @@ CHART_FIELD_CHEAT_SHEET = """Required fields per chart type (a chart object must
 - chart_timeline: "events" (non-empty list of {"date","label"}), maximum 8 entries. ONLY valid in section_1_chart_1, section_1_chart_2, or section_4_chart - NEVER in section_3_chart_pair_1/section_3_chart_pair_2, since it always renders as a full-width vertical timeline.
 - chart_before_after: ALL FOUR of "before_label", "before_value", "after_label", "after_value" (all non-empty strings). CRITICAL: "before_value" and "after_value" MUST be extremely short metrics (max 10 chars, e.g. "$3,044" or "783 sqft"). DO NOT use sentences or phrases; the SVG does not text-wrap and they will overlap.
 - chart_composition: "segments" (non-empty list of {"label","value","color"}) - ONLY use this when the segment values are genuinely parts of ONE whole that sum to ~100% (e.g. mortgage 74.8% + consumer 25.2%). NEVER use it for independent per-category metrics like separate cities' own rates (those don't sum to 100 and will fail validation) - use chart_bar, chart_bar_ranked, or chart_comparison for that instead. NEVER give it a negative value.
-- chart_scatter: "points" (non-empty list of {"label","x","y"}, both x and y numeric). Use to show whether two numeric measurements are related.
 - chart_donut: give it at most a 2-entry legend (or none) - it only ever draws ONE percentage as a two-color ring, so a legend listing several categories/cities doesn't match what's drawn and will fail validation. Use chart_bar or chart_bar_ranked to compare more than one category.
 If you are not fully confident you can populate every required field for a chart type, choose a simpler type (chart_donut, chart_line, or chart_bar) instead - do not leave a required field out."""
 
@@ -337,7 +339,6 @@ _DATA_POINT_ITEM = _obj({"x_label": _s(), "y_value": _n()})
 _LINE_ITEM = _obj({"label": _s(), "color": _ns(), "values": _arr(_n())})
 _EVENT_ITEM = _obj({"date": _s(), "label": _s()})
 _SEGMENT_ITEM = _obj({"label": _s(), "value": _n(), "color": _ns()})
-_POINT_ITEM = _obj({"label": _s(), "x": _n(), "y": _n()})
 
 _CHART_DONUT = _obj({
     "type": _const_type("chart_donut"), "title": _s(), "caption": _s(), "legend": _LEGEND_FIELD,
@@ -380,10 +381,6 @@ _CHART_COMPOSITION = _obj({
     "type": _const_type("chart_composition"), "title": _s(), "caption": _s(), "legend": _LEGEND_FIELD,
     "segments": _arr(_SEGMENT_ITEM),
 })
-_CHART_SCATTER = _obj({
-    "type": _const_type("chart_scatter"), "title": _s(), "caption": _s(), "legend": _LEGEND_FIELD,
-    "points": _arr(_POINT_ITEM), "x_axis_label": _ns(), "y_axis_label": _ns(),
-})
 
 _TABLE = _obj({
     "headers": _arr(_s()),
@@ -394,7 +391,7 @@ _TABLE = _obj({
 _ANY_CHART = {"anyOf": [
     _CHART_DONUT, _CHART_LINE, _CHART_BAR, _CHART_BAR_HORIZONTAL, _CHART_BAR_RANKED,
     _CHART_COMPARISON, _CHART_COMPARISON_HORIZONTAL, _CHART_TIMELINE,
-    _CHART_BEFORE_AFTER, _CHART_COMPOSITION, _CHART_SCATTER,
+    _CHART_BEFORE_AFTER, _CHART_COMPOSITION,
 ]}
 
 _DARK_STAT_ITEM = _obj({"val": _s(), "lbl": _s()})
@@ -420,7 +417,6 @@ BLOG_JSON_SCHEMA = _obj({
     "kpi_1_label": _s(), "kpi_1_value": _s(), "kpi_1_context": _s(),
     "kpi_2_label": _s(), "kpi_2_value": _s(), "kpi_2_context": _s(),
     "kpi_3_label": _s(), "kpi_3_value": _s(), "kpi_3_context": _s(),
-    "kpi_4_label": _s(), "kpi_4_value": _s(), "kpi_4_context": _s(),
 
     "section_1_pill": _s(), "section_1_title": _s(), "section_1_eyebrow": _s(),
     "section_1_bullets": _BULLETS,
@@ -661,10 +657,12 @@ def render_html(json_data: dict, content_type: str = "eblast", article_url: str 
                     **width_kwargs
                 )
             elif t == "chart_scatter":
-                return svg_charts_module.generate_scatter_chart(
-                    c.get("points", []),
-                    x_label=c.get("x_axis_label", ""),
-                    y_label=c.get("y_axis_label", ""),
+                # Fallback scatter chart data into a ranked bar chart for better displayability
+                points = c.get("points", [])
+                bars = [{"label": p.get("label", f"Item {i+1}"), "value": float(p.get("y", 0))} for i, p in enumerate(points) if isinstance(p, dict)]
+                return svg_charts_module.generate_ranked_bar_chart(
+                    bars,
+                    value_unit=c.get("value_unit", "%"),
                     **width_kwargs
                 )
             return ""

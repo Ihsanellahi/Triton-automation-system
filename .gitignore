@@ -46,6 +46,7 @@ next-env.d.ts
 __pycache__/
 *.pyc
 *.db
+Output/
 backend/Output/
 backend/venv/
 frontend/node_modules/

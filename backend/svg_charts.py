@@ -452,6 +452,12 @@ def generate_comparison_chart(categories: List[str], series: List[Dict], width: 
     cluster_w = n_series * bar_w + (n_series - 1) * 4 * scale
 
     svg = f'<svg viewBox="0 0 {width} {height}" width="100%" height="{height}">\n'
+    # Light background grid lines for visual comparison
+    for grid_i in range(1, 4):
+        grid_y = padding_top + (graph_h * grid_i / 4.0)
+        grid_val = max_val * (1.0 - grid_i / 4.0)
+        svg += f'<line x1="{padding_x}" y1="{grid_y:.1f}" x2="{width-10}" y2="{grid_y:.1f}" stroke="#e8e5de" stroke-dasharray="3,3" stroke-width="1"/>\n'
+
     svg += f'<line x1="{padding_x}" y1="{height-padding_bottom}" x2="{width-10}" y2="{height-padding_bottom}" stroke="#161513" stroke-width="1.5"/>\n'
     svg += f'<line x1="{padding_x}" y1="{padding_top}" x2="{padding_x}" y2="{height-padding_bottom}" stroke="#161513" stroke-width="1.5"/>\n'
 
@@ -468,9 +474,9 @@ def generate_comparison_chart(categories: List[str], series: List[Dict], width: 
             y = height - padding_bottom - h
             color = s.get('color', '#161513')
             svg += f'<rect x="{x:.1f}" y="{y:.1f}" width="{bar_w:.1f}" height="{h:.1f}" fill="{color}"/>\n'
-            svg += f'<text x="{x+bar_w/2:.1f}" y="{y-6:.1f}" text-anchor="middle" font-family="Montserrat" font-size="9" font-weight="700" fill="#161513">{_format_chart_value(val, value_unit)}</text>\n'
+            svg += f'<text x="{x+bar_w/2:.1f}" y="{y-6:.1f}" text-anchor="middle" font-family="Montserrat" font-size="9.5" font-weight="700" fill="#11110f">{_format_chart_value(val, value_unit)}</text>\n'
         cat_center = group_x + cluster_w / 2
-        svg += f'<text x="{cat_center:.1f}" y="{height-12}" text-anchor="middle" font-family="Montserrat" font-size="10.5" fill="#6b6763">{cat}</text>\n'
+        svg += f'<text x="{cat_center:.1f}" y="{height-12}" text-anchor="middle" font-family="Montserrat" font-size="10.5" font-weight="600" fill="#6b6763">{cat}</text>\n'
 
     svg += '</svg>'
     return svg
