@@ -248,7 +248,7 @@ Allowed Social Block Types and their required JSON schemas:
     - {"type": "social_slide_trend", "kicker": "GTA CONDO RENTS FROM THE 2023 PEAK", "title": "Past the peak. <i>Still falling.</i>", "intro": "Average GTA condo rent has fallen in every year since the 2023 peak. Early 2026 is the lowest yet.", "chart": {"chart_type": "trend", "chart_title": "AVERAGE CONDO RENT · GTA", "data_points": [{"x_label": "2023", "value": 3044, "value_label": "$3,044"}, {"x_label": "2024", "value": 2900, "value_label": "$2,900"}, {"x_label": "2026", "value": 2636, "value_label": "$2,636"}]}, "bottom_metrics": [{"label": "LOST FROM THE 2023 PEAK", "value": "$408", "unit": "/ MONTH"}, {"label": "TOTAL DECLINE SINCE 2023", "value": "-13%", "unit": ""}]}
     - {"type": "social_slide_comparison", "kicker": "GTA RENTAL SUITES 2022 — 2026", "title": "Same price. <i>Less space.</i>", "intro": "Every year since 2022, the average GTA rental suite has gotten smaller. The rent has not.", "chart": {"chart_type": "size_comparison", "earlier_label": "2022", "earlier_value": 783, "later_label": "2026", "later_value": 671, "later_unit": "SQ FT"}, "bottom_metrics": [{"label": "SPACE LOST SINCE 2022", "value": "112 SQ FT", "unit": "-14%"}, {"label": "RENT GROWTH, TWO YEARS", "value": "+$9", "unit": "/ MONTH"}]}
     - {"type": "social_slide_stats", "kicker": "THE COST OF HOLDING", "title": "Margins are <i>evaporating.</i>", "intro": "While rents drop, carrying costs are surging to historic highs.", "bottom_metrics": [{"label": "MAINTENANCE FEES", "value": "+18%", "unit": ""}, {"label": "PROPERTY TAXES", "value": "+9.5%", "unit": ""}]}
-    - {"type": "social_slide_cta", "kicker": "TRITON CAPITAL INC.", "title": "Don't navigate this market <i>blind.</i>", "subtext": "Get exclusive access to off-market deals and institutional-grade market analysis."}
+    - {"type": "social_slide_cta", "kicker": "TRITON CAPITAL INC.", "title": "Don't manage this market <i>blind.</i>", "subtext": "Get exclusive access to off-market deals and institutional-grade market analysis."}
 
 CRITICAL INSTRUCTION - THE TWO CHART SLIDES:
 Exactly two slides (trend and comparison) carry a real data chart via a "chart" object rendered as controlled inline SVG.
@@ -684,7 +684,12 @@ def render_html(json_data: dict, content_type: str = "eblast", article_url: str 
         def _generate_social_chart_svg(chart):
             chart_type = chart.get("chart_type")
             if chart_type == "trend":
-                return svg_charts.generate_social_trend_chart(chart.get("data_points", []), width=760, height=320)
+                return svg_charts.generate_social_trend_chart(
+                    chart.get("data_points", []),
+                    chart_title=chart.get("chart_title", ""),
+                    width=760,
+                    height=340
+                )
             elif chart_type == "size_comparison":
                 return svg_charts.generate_social_size_comparison(
                     chart.get("earlier_label", ""), chart.get("earlier_value", ""),
@@ -698,7 +703,7 @@ def render_html(json_data: dict, content_type: str = "eblast", article_url: str 
             return ""
 
         for block in json_data.get("blocks", []):
-            if block.get("type") in ("social_slide_trend", "social_slide_comparison") and isinstance(block.get("chart"), dict):
+            if isinstance(block.get("chart"), dict):
                 block["chart"]["svg_html"] = _generate_social_chart_svg(block["chart"])
 
     template_dir = os.path.join(os.path.dirname(__file__), 'templates')

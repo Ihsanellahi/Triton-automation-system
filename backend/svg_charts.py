@@ -827,22 +827,20 @@ def generate_composition_chart(segments: List[Dict], width: int = 620) -> str:
     return svg
 
 
-def generate_social_trend_chart(data_points: List[Dict], width: int = 888, height: int = 380) -> str:
+def generate_social_trend_chart(data_points: List[Dict], chart_title: str = "", width: int = 888, height: int = 380) -> str:
     """Line chart for the locked social 'Trend' asset template (e.g. Triton's
     approved "Past the Peak. Still falling." reference graphic).
     data_points: [{"x_label": "2022", "value": 3044}, ...], max ~6 points.
     Peak = highest value in the series; latest = last point - these are the
-    only two labeled points, matching the reference design exactly (a social
-    graphic isn't a financial dashboard - only the peak and the latest value
-    matter to the reader).
+    only two labeled points, matching the reference design exactly.
     """
     valid = [p for p in data_points if isinstance(p, dict) and _is_numeric_like(p.get("value"))]
     if len(valid) < 2:
         return ""
 
-    pad_left = 4
-    pad_right = 4
-    pad_top = 56  # room for the peak's value label above the line
+    pad_left = 10
+    pad_right = 10
+    pad_top = 70  # room for chart title and peak/latest labels above the line
     pad_bottom = 40  # room for x-axis labels
     plot_w = width - pad_left - pad_right
     plot_h = height - pad_top - pad_bottom
@@ -869,12 +867,14 @@ def generate_social_trend_chart(data_points: List[Dict], width: int = 888, heigh
 
     svg = f'<svg viewBox="0 0 {width} {height}" width="100%" height="{height}">\n'
 
-    # Gold reference line at peak height, spanning the full chart width.
+    # Optional chart title / category eyebrow at top of chart area
+    if chart_title:
+        svg += f'<text x="{width/2:.1f}" y="24" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="13" letter-spacing="3" fill="#a07f1e">{chart_title.upper()}</text>\n'
+
+    # Gold reference line at peak height, spanning full chart width
     svg += f'<line x1="{pad_left}" y1="{peak_y:.1f}" x2="{width-pad_right}" y2="{peak_y:.1f}" stroke="#a07f1e" stroke-width="1.5"/>\n'
 
-    # Pale-gold fill: bounded above by the peak-height line, below by the
-    # descending trend line, only from the peak point rightward to the latest
-    # point (the reference design has no fill before the peak).
+    # Pale-gold fill bounded by peak line and trend curve
     if latest_idx > peak_idx:
         fill_path = f"M {peak_x:.1f} {peak_y:.1f} "
         for i in range(peak_idx, latest_idx + 1):
@@ -883,7 +883,7 @@ def generate_social_trend_chart(data_points: List[Dict], width: int = 888, heigh
         fill_path += f"L {latest_x:.1f} {peak_y:.1f} Z"
         svg += f'<path d="{fill_path}" fill="#f4ecd7"/>\n'
 
-    # The trend line itself, then dots on top.
+    # Trend line and markers
     line_path = "M " + " L ".join(f"{x:.1f} {y:.1f}" for x, y in points_px)
     svg += f'<path d="{line_path}" fill="none" stroke="#11110f" stroke-width="2.5"/>\n'
 
@@ -893,12 +893,6 @@ def generate_social_trend_chart(data_points: List[Dict], width: int = 888, heigh
         svg += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="#11110f"/>\n'
     svg += f'<circle cx="{latest_x:.1f}" cy="{latest_y:.1f}" r="9" fill="#fbfaf8" stroke="#a07f1e" stroke-width="4"/>\n'
 
-    # Text anchor by POSITION, not by which point is peak/latest: a centered
-    # label on the first or last point (a common case - the peak or latest
-    # value is often the very first/last point in the series) runs half its
-    # width past the SVG edge and gets clipped by the card's overflow:hidden.
-    # Anchoring outward (start at the left edge, end at the right edge) keeps
-    # every label fully on-canvas regardless of which point is being labeled.
     def _anchor_for(i):
         if i == 0:
             return "start"
@@ -906,15 +900,25 @@ def generate_social_trend_chart(data_points: List[Dict], width: int = 888, heigh
             return "end"
         return "middle"
 
-    # Peak value label (gold, above the peak dot) and latest value label
-    # (black, above the latest dot) - the only two values shown on the chart.
     peak_label = valid[peak_idx].get("value_label") or f"{valid[peak_idx]['value']:g}"
     latest_label = valid[latest_idx].get("value_label") or f"{valid[latest_idx]['value']:g}"
-    peak_label_y = max(peak_y - 20, 24)
-    svg += f'<text x="{peak_x:.1f}" y="{peak_label_y:.1f}" text-anchor="{_anchor_for(peak_idx)}" font-family="Cormorant Garamond" font-weight="600" font-size="26" fill="#a07f1e">{peak_label}</text>\n'
-    svg += f'<text x="{latest_x:.1f}" y="{latest_y-20:.1f}" text-anchor="{_anchor_for(latest_idx)}" font-family="Cormorant Garamond" font-weight="600" font-size="26" fill="#11110f">{latest_label}</text>\n'
+    
+    peak_label_y = max(peak_y - 24, 38)
+    
+    if peak_idx == latest_idx:
+        # The latest point IS the peak (e.g. upward growth series) - render a single gold label above marker
+        svg += f'<text x="{latest_x:.1f}" y="{peak_label_y:.1f}" text-anchor="{_anchor_for(latest_idx)}" font-family="Cormorant Garamond" font-weight="600" font-size="26" fill="#a07f1e">{latest_label}</text>\n'
+    else:
+        latest_label_y = max(latest_y - 32, 38)
+        latest_label_x = latest_x - 10
+        # Prevent overlap if peak and latest points are visually close
+        if abs(peak_x - latest_x) < 100 and abs(peak_label_y - latest_label_y) < 28:
+            latest_label_y = latest_y + 32
+            latest_label_x = latest_x
 
-    # X-axis labels: grey for every point except a bold black label on latest.
+        svg += f'<text x="{peak_x:.1f}" y="{peak_label_y:.1f}" text-anchor="{_anchor_for(peak_idx)}" font-family="Cormorant Garamond" font-weight="600" font-size="26" fill="#a07f1e">{peak_label}</text>\n'
+        svg += f'<text x="{latest_label_x:.1f}" y="{latest_label_y:.1f}" text-anchor="{_anchor_for(latest_idx)}" font-family="Cormorant Garamond" font-weight="600" font-size="26" fill="#11110f">{latest_label}</text>\n'
+
     label_y = height - 10
     for i, p in enumerate(valid):
         x, _ = points_px[i]
@@ -934,9 +938,6 @@ def generate_social_size_comparison(earlier_label: str, earlier_value: str, late
     template (e.g. Triton's approved "Same price. Less space." reference
     graphic) - a larger pale-gold square (the earlier, bigger measurement)
     offset behind a smaller white square (the current, smaller measurement).
-    Values are used only to size the squares relative to each other (area-like
-    metrics scale by sqrt of the ratio, not the raw ratio, since side length
-    grows with the square root of area) - the actual figures are the text.
     """
     def _leading_number(s):
         match = _numeric_prefix.search(str(s))
@@ -945,32 +946,39 @@ def generate_social_size_comparison(earlier_label: str, earlier_value: str, late
     earlier_num = _leading_number(earlier_value)
     later_num = _leading_number(later_value)
 
-    ratio = 1.15
+    ratio = 1.12
     if earlier_num and later_num and later_num > 0:
         raw_ratio = earlier_num / later_num
-        ratio = max(1.0, min(raw_ratio ** 0.5, 1.35)) if raw_ratio >= 1 else max(0.74, raw_ratio ** 0.5)
+        ratio = max(1.05, min(raw_ratio ** 0.5, 1.30)) if raw_ratio >= 1 else max(0.75, raw_ratio ** 0.5)
 
-    inner_side = 340
-    outer_side = inner_side * ratio
-    offset = 22  # how far the outer square peeks out bottom-right
+    inner_side = 320
+    outer_side = int(inner_side * ratio)
+    offset_x = 24  # how far outer square peeks right
+    offset_y = 24  # how far outer square peeks top
 
-    height = int(outer_side + offset + 90)  # + room for the label above
+    height = int(inner_side + offset_y + 90)
     center_x = width / 2
     inner_x = center_x - inner_side / 2
-    inner_y = 60
-    outer_x = inner_x + (inner_side - outer_side) / 2 + offset / 2
-    outer_y = inner_y + (inner_side - outer_side) / 2 + offset / 2
+    inner_y = 65
+    
+    outer_x = inner_x + offset_x
+    outer_y = inner_y - offset_y
+
+    unit_str = f" {later_unit}".rstrip() if later_unit and str(earlier_value).strip().isdigit() else ""
 
     svg = f'<svg viewBox="0 0 {width} {height}" width="100%" height="{height}">\n'
-    svg += f'<text x="{center_x:.1f}" y="24" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="15" letter-spacing="2" fill="#68645f"><tspan fill="#a07f1e">{earlier_label}</tspan> · {earlier_value}</text>\n'
-    svg += f'<rect x="{outer_x:.1f}" y="{outer_y:.1f}" width="{outer_side:.1f}" height="{outer_side:.1f}" fill="#f4ecd7"/>\n'
+    svg += f'<text x="{center_x:.1f}" y="26" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="15" letter-spacing="2" fill="#68645f"><tspan fill="#a07f1e">{earlier_label}</tspan> · {earlier_value}{unit_str}</text>\n'
+    
+    # Outer pale gold box peeking top-right
+    svg += f'<rect x="{outer_x:.1f}" y="{outer_y:.1f}" width="{outer_side:.1f}" height="{outer_side:.1f}" fill="#f4ecd7" stroke="#d4af37" stroke-width="1"/>\n'
+    # Inner white box with sharp black border
     svg += f'<rect x="{inner_x:.1f}" y="{inner_y:.1f}" width="{inner_side}" height="{inner_side}" fill="#fbfaf8" stroke="#11110f" stroke-width="2"/>\n'
 
     mid_y = inner_y + inner_side / 2
-    svg += f'<text x="{center_x:.1f}" y="{mid_y-70:.1f}" text-anchor="middle" font-family="Montserrat" font-size="15" fill="#68645f">{later_label}</text>\n'
-    svg += f'<text x="{center_x:.1f}" y="{mid_y+28:.1f}" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="88" fill="#11110f">{later_value}</text>\n'
+    svg += f'<text x="{center_x:.1f}" y="{mid_y-65:.1f}" text-anchor="middle" font-family="Montserrat" font-size="15" font-weight="500" letter-spacing="2" fill="#68645f">{later_label}</text>\n'
+    svg += f'<text x="{center_x:.1f}" y="{mid_y+30:.1f}" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="96" fill="#11110f">{later_value}</text>\n'
     if later_unit:
-        svg += f'<text x="{center_x:.1f}" y="{mid_y+68:.1f}" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="14" letter-spacing="2" fill="#68645f">{later_unit}</text>\n'
+        svg += f'<text x="{center_x:.1f}" y="{mid_y+72:.1f}" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="14" letter-spacing="2" fill="#68645f">{later_unit}</text>\n'
 
     svg += '</svg>'
     return svg

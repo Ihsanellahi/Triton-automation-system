@@ -36,7 +36,7 @@
         }
         .slide {
             width: 1080px;
-            height: 1080px;
+            height: 1350px;
             background-color: #fbfaf7;
             position: relative;
             box-shadow: 0 20px 50px rgba(0,0,0,0.5);
@@ -47,7 +47,7 @@
             color: #11110f;
         }
         .slide-content {
-            padding: 60px 80px 30px 80px;
+            padding: 85px 80px 30px 80px;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -59,7 +59,7 @@
             font-size: 17px;
             letter-spacing: 0.25em;
             text-transform: uppercase;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             flex-shrink: 0;
         }
         .title {
@@ -69,12 +69,20 @@
             line-height: 1.08;
             color: #11110f;
             letter-spacing: 0.01em;
-            margin-bottom: 20px;
+            margin-bottom: 0;
             flex-shrink: 0;
         }
         .title i { 
             color: #a07f1e; 
             font-style: italic; 
+        }
+        .title-divider {
+            width: 70px;
+            height: 2px;
+            background-color: #a07f1e;
+            margin-top: 18px;
+            margin-bottom: 24px;
+            flex-shrink: 0;
         }
         .intro {
             font-size: 20px;
@@ -91,11 +99,56 @@
             align-items: center;
             justify-content: center;
             min-height: 0;
+            margin-bottom: 24px;
+        }
+        .stats-visual-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+            min-height: 0;
+            margin-bottom: 24px;
+        }
+        .stats-card-grid {
+            width: 100%;
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+        }
+        .stats-card {
+            flex: 1;
+            background-color: #f4ecd7;
+            border: 1px solid #e0ddd5;
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .stats-card-label {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: #68645f;
+            text-transform: uppercase;
+        }
+        .stats-card-val {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 54px;
+            font-weight: 600;
+            color: #11110f;
+            line-height: 1;
+        }
+        .stats-card-sub {
+            font-size: 14px;
+            font-weight: 600;
+            color: #a07f1e;
+            letter-spacing: 0.05em;
         }
         .stats-table {
             margin-top: auto;
             border-top: 1px solid #e0ddd5;
-            padding-top: 12px;
+            padding-top: 8px;
             display: flex;
             flex-direction: column;
             flex-shrink: 0;
@@ -103,8 +156,8 @@
         .stat-row {
             display: flex;
             justify-content: space-between;
-            align-items: flex-end;
-            padding: 14px 0;
+            align-items: center;
+            padding: 16px 0;
             border-bottom: 1px solid #e0ddd5;
         }
         .stat-label {
@@ -128,7 +181,7 @@
             border-color: #e0ddd5;
         }
         .stat-value {
-            font-size: 44px;
+            font-size: 46px;
             font-family: 'Cormorant Garamond', serif;
             color: #11110f;
             line-height: 1;
@@ -140,44 +193,88 @@
             color: #a07f1e;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            margin-left: 8px;
+            margin-left: 10px;
         }
         
         .footer-bar {
-            padding: 24px 80px;
+            height: 80px;
+            padding: 0 80px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-top: 1px solid #e0ddd5;
             flex-shrink: 0;
         }
         .footer-brand { 
             font-weight: 700; 
             letter-spacing: 0.3em; 
             color: #11110f; 
-            font-size: 16px; 
+            font-size: 15px; 
             text-transform: uppercase;
         }
         .footer-details { 
             display: flex;
-            gap: 30px;
+            gap: 24px;
             color: #68645f; 
-            font-size: 15px; 
+            font-size: 14px; 
             font-weight: 500;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
         }
 
         /* Dark CTA slide */
         .slide.dark { background-color: #11110f; color: #fbfaf7; }
         .slide.dark .title { color: #fbfaf7; }
         .slide.dark .intro { color: #a8a29a; }
+        .slide.dark .footer-bar { border-top-color: #262420; }
         .slide.dark .footer-brand { color: #fbfaf7; }
         .slide.dark .footer-details { color: #a07f1e; }
         
-        .cta-box {
-            margin-top: auto;
+        .cta-container {
+            flex: 1;
             display: flex;
             flex-direction: column;
+            justify-content: center;
             gap: 40px;
+            margin: 20px 0;
+        }
+        .cta-feature-card {
+            background-color: #1a1916;
+            border: 1px solid #33302a;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .cta-feature-title {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: #a07f1e;
+            text-transform: uppercase;
+        }
+        .cta-feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            color: #d7d2c5;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        .cta-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .cta-feature-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #a07f1e;
+            border-radius: 50%;
+        }
+        .cta-box {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
         }
         .social-item {
             display: flex;
@@ -185,8 +282,8 @@
             gap: 16px;
         }
         .social-icon {
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
             border: 2px solid #fbfaf7;
             border-radius: 50%;
             display: flex;
@@ -195,7 +292,7 @@
             color: #fbfaf7;
         }
         .social-item span {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 600;
             letter-spacing: 0.05em;
         }
@@ -205,15 +302,18 @@
 
 {% for block in components %}
 <div class="slide{% if block.type == 'social_slide_cta' %} dark{% endif %}">
-  <div class="slide-content{% if block.type == 'social_slide_cta' %} justify-center{% endif %}">
+  <div class="slide-content{% if block.type == 'social_slide_cta' %} justify-between{% endif %}">
     
-    <div class="kicker">{{ block.kicker }}</div>
-    <div class="title">{{ block.title | safe }}</div>
-    {% if block.intro %}
-        <div class="intro">{{ block.intro }}</div>
-    {% elif block.subtext %}
-        <div class="intro">{{ block.subtext }}</div>
-    {% endif %}
+    <div>
+        <div class="kicker">{{ block.kicker }}</div>
+        <div class="title">{{ block.title | safe }}</div>
+        <div class="title-divider"></div>
+        {% if block.intro %}
+            <div class="intro">{{ block.intro }}</div>
+        {% elif block.subtext %}
+            <div class="intro">{{ block.subtext }}</div>
+        {% endif %}
+    </div>
 
     {% if block.type == 'social_slide_trend' or block.type == 'social_slide_comparison' %}
         <div class="chart-container">
@@ -222,15 +322,62 @@
     {% endif %}
     
     {% if block.type == 'social_slide_stats' %}
-        <div class="flex-1"></div>
+        <div class="stats-visual-container">
+            {% if block.chart and block.chart.svg_html %}
+                {{ block.chart.svg_html | safe }}
+            {% else %}
+                <div class="stats-card-grid">
+                    {% for m in block.bottom_metrics %}
+                    <div class="stats-card">
+                        <div class="stats-card-label">{{ m.label }}</div>
+                        <div class="stats-card-val">{{ m.value }}{% if m.unit %} <span class="text-2xl font-sans text-gold">{{ m.unit }}</span>{% endif %}</div>
+                        <div class="stats-card-sub">INSTITUTIONAL COST IMPACT</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
     {% endif %}
 
-    {% if block.bottom_metrics %}
+    {% if block.type == 'social_slide_cta' %}
+        <div class="cta-container">
+            <div class="cta-feature-card">
+                <div class="cta-feature-title">TRITON PRIVATE INTELLIGENCE</div>
+                <div class="cta-feature-list">
+                    <div class="cta-feature-item"><div class="cta-feature-dot"></div> Off-Market Multifamily & Commercial Opportunities</div>
+                    <div class="cta-feature-item"><div class="cta-feature-dot"></div> Quarterly Institutional Yield & Rent Analytics</div>
+                    <div class="cta-feature-item"><div class="cta-feature-dot"></div> Direct Access to Senior Deal Advisors</div>
+                </div>
+            </div>
+            
+            <div class="cta-box">
+                <div class="kicker" style="margin-bottom:0;">CONNECT WITH OUR DESK</div>
+                <div class="flex flex-row gap-12">
+                    <div class="social-item">
+                        <div class="social-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.5c0-.9.25-1.5 1.5-1.5H16.5V4.25C16.19 4.2 15.15 4.1 13.94 4.1c-2.53 0-4.26 1.54-4.26 4.38V10.5H7.16v3h2.52V21h3.82z"/></svg>
+                        </div>
+                        <span>Triton Capital</span>
+                    </div>
+                    <div class="social-item">
+                        <div class="social-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+                        </div>
+                        <span>tritoncapital</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if block.bottom_metrics and block.type != 'social_slide_cta' %}
         <div class="stats-table">
             {% for m in block.bottom_metrics %}
             <div class="stat-row">
                 <div class="stat-label">
-                    {% if loop.index == 1 %}<div class="square filled"></div>{% endif %}
+                    {% if loop.index == 1 and (block.type == 'social_slide_trend' or block.type == 'social_slide_comparison') %}
+                        <div class="square filled"></div>
+                    {% endif %}
                     {{ m.label }}
                 </div>
                 <div class="flex items-baseline">
@@ -241,26 +388,6 @@
                 </div>
             </div>
             {% endfor %}
-        </div>
-    {% endif %}
-
-    {% if block.type == 'social_slide_cta' %}
-        <div class="cta-box">
-            <div class="kicker" style="margin-bottom:0;">FOLLOW US ON</div>
-            <div class="flex flex-col gap-6">
-                <div class="social-item">
-                    <div class="social-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.5c0-.9.25-1.5 1.5-1.5H16.5V4.25C16.19 4.2 15.15 4.1 13.94 4.1c-2.53 0-4.26 1.54-4.26 4.38V10.5H7.16v3h2.52V21h3.82z"/></svg>
-                    </div>
-                    <span>Triton Capital</span>
-                </div>
-                <div class="social-item">
-                    <div class="social-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
-                    </div>
-                    <span>tritoncapital</span>
-                </div>
-            </div>
         </div>
     {% endif %}
 
@@ -281,3 +408,4 @@
 
 </body>
 </html>
+

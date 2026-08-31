@@ -262,7 +262,7 @@ def process_batch_background(batch_id: int):
             from playwright.sync_api import sync_playwright
             with sync_playwright() as p:
                 browser = p.chromium.launch()
-                page = browser.new_page(viewport={"width": 1200, "height": 1200})
+                page = browser.new_page(viewport={"width": 1200, "height": 1500})
                 page.set_content(batch.generatedSocialMedia, wait_until="networkidle")
                 page.evaluate("document.fonts.ready")
 
