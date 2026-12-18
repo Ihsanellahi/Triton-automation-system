@@ -4,6 +4,7 @@ import time
 from typing import List, Optional
 from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Form, BackgroundTasks
 from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy.orm import joinedload
 from database import engine, Base, get_db, SessionLocal
@@ -36,13 +37,29 @@ for _migration_sql in [
 
 app = FastAPI()
 
+# Allow the deployed frontend origin(s) to call this API directly, in addition
+# to being reached via the Next.js rewrite proxy. Comma-separated in env.
+_allowed_origins = os.environ.get("ALLOWED_ORIGINS", "*")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"] if _allowed_origins == "*" else [o.strip() for o in _allowed_origins.split(",")],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-OUTPUT_DIR = os.path.join(project_root, "Output")
+
+# Overridable via env vars so production deploys can point these at a
+# persistent volume instead of the local repo layout.
+OUTPUT_DIR = os.environ.get("OUTPUT_DIR", os.path.join(project_root, "Output"))
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 app.mount("/outputs", StaticFiles(directory=OUTPUT_DIR), name="outputs")
 
-# Setup paths based on the frontend structure so files are saved where frontend expects them
-FRONTEND_UPLOADS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "frontend", "uploads"))
+FRONTEND_UPLOADS_DIR = os.environ.get(
+    "UPLOADS_DIR", os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "frontend", "uploads"))
+)
+os.makedirs(FRONTEND_UPLOADS_DIR, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=FRONTEND_UPLOADS_DIR), name="uploads")
 
 PDFS_DIR = os.path.join(FRONTEND_UPLOADS_DIR, "pdfs")
@@ -239,10 +256,9 @@ def process_batch_background(batch_id: int):
         
         # 3. Save files to Output folder and generate PNGs
         try:
-            project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-            output_dir = os.path.join(project_root, "Output", str(batch_id))
+            output_dir = os.path.join(OUTPUT_DIR, str(batch_id))
             os.makedirs(output_dir, exist_ok=True)
-            
+
             print(f"[*] Saving HTML outputs to {output_dir}")
             with open(os.path.join(output_dir, "eblast.html"), "w", encoding="utf-8") as f:
                 f.write(batch.generatedNewsletter)
@@ -346,8 +362,7 @@ def update_article_url(batch_id: int, body: schemas.ArticleUrlUpdate, db: Sessio
         batch.generatedNewsletter = render_html(eblast_json_data, content_type="eblast", article_url=batch.articleUrl)
 
         try:
-            project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-            output_dir = os.path.join(project_root, "Output", str(batch_id))
+            output_dir = os.path.join(OUTPUT_DIR, str(batch_id))
             os.makedirs(output_dir, exist_ok=True)
             with open(os.path.join(output_dir, "eblast.html"), "w", encoding="utf-8") as f:
                 f.write(batch.generatedNewsletter)
